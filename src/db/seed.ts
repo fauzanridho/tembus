@@ -16,6 +16,41 @@ function hashQuestion(moduleId: string, prompt: string): string {
     .digest('hex');
 }
 
+interface SeedFileData {
+  passages?: Array<{
+    id: string;
+    title: string;
+    content_type?: string;
+    content: string;
+    image_url?: string | null;
+    audio_url?: string | null;
+    source_batch?: string;
+  }>;
+  questions: ImportQuestionPayload[];
+}
+
+function collectSeedFiles(): Array<{ name: string; fullPath: string }> {
+  const files: Array<{ name: string; fullPath: string }> = [
+    {
+      name: 'seed-questions.json',
+      fullPath: path.join(process.cwd(), 'src/data/seed-questions.json'),
+    },
+  ];
+
+  const banksDir = path.join(process.cwd(), 'src/data/banks');
+  if (fs.existsSync(banksDir)) {
+    const bankFiles = fs
+      .readdirSync(banksDir)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+    for (const f of bankFiles) {
+      files.push({ name: `banks/${f}`, fullPath: path.join(banksDir, f) });
+    }
+  }
+
+  return files;
+}
+
 async function seed() {
   const { db } = await import('./index');
   const { modules, passages, questions, targetProfiles, targetModules } =
@@ -87,75 +122,104 @@ async function seed() {
     }
   }
 
-  // 3. Seed Passages & Questions from JSON (idempotent via content_hash)
-  const raw = fs.readFileSync(
-    path.join(process.cwd(), 'src/data/seed-questions.json'),
-    'utf-8'
-  );
-  const data = JSON.parse(raw) as {
-    passages?: Array<{
-      id: string;
-      title: string;
-      content_type?: string;
-      content: string;
-      image_url?: string | null;
-      audio_url?: string | null;
-    }>;
-    questions: ImportQuestionPayload[];
-  };
+  // 3. Collect Passages & Questions from seed-questions.json + src/data/banks/*.json
+  const files = collectSeedFiles();
+  const allPassages: NonNullable<SeedFileData['passages']> = [];
+  const allQuestions: Array<{ file: string; q: ImportQuestionPayload }> = [];
 
-  for (const p of data.passages ?? []) {
-    await db
-      .insert(passages)
-      .values({
-        id: p.id,
-        title: p.title,
-        contentType: p.content_type ?? 'text',
-        content: p.content,
-        imageUrl: p.image_url ?? null,
-        audioUrl: p.audio_url ?? null,
-      })
-      .onConflictDoNothing();
+  for (const file of files) {
+    const raw = fs.readFileSync(file.fullPath, 'utf-8');
+    const data = JSON.parse(raw) as SeedFileData;
+    for (const p of data.passages ?? []) {
+      allPassages.push(p);
+    }
+    for (const q of data.questions ?? []) {
+      allQuestions.push({ file: file.name, q });
+    }
   }
 
-  let insertedCount = 0;
-  let skippedCount = 0;
-  for (let i = 0; i < data.questions.length; i++) {
-    const q = data.questions[i];
+  // Batch insert unique passages
+  const seenPassages = new Set<string>();
+  const passageValues = allPassages
+    .filter((p) => {
+      if (seenPassages.has(p.id)) return false;
+      seenPassages.add(p.id);
+      return true;
+    })
+    .map((p) => ({
+      id: p.id,
+      title: p.title,
+      contentType: p.content_type ?? 'text',
+      content: p.content,
+      imageUrl: p.image_url ?? null,
+      audioUrl: p.audio_url ?? null,
+      sourceBatch: p.source_batch ?? 'builtin-v1',
+    }));
+
+  if (passageValues.length > 0) {
+    await db.insert(passages).values(passageValues).onConflictDoNothing();
+  }
+
+  // Deduplicate questions in-memory by contentHash
+  const seenHashes = new Set<string>();
+  const questionRows: Array<typeof questions.$inferInsert> = [];
+  const perFileCount = new Map<string, number>();
+  let inMemoryDupes = 0;
+
+  for (const { file, q } of allQuestions) {
     const contentHash = hashQuestion(q.module, q.prompt);
+    if (seenHashes.has(contentHash)) {
+      inMemoryDupes++;
+      continue;
+    }
+    seenHashes.add(contentHash);
+    perFileCount.set(file, (perFileCount.get(file) ?? 0) + 1);
+
+    questionRows.push({
+      id: q.id ?? `q_${contentHash.slice(0, 12)}`,
+      moduleId: q.module,
+      passageId: q.passage_id ?? null,
+      questionType: q.question_type ?? 'single_choice',
+      subtopic: q.subtopic ?? 'Umum',
+      difficulty: q.difficulty ?? 'medium',
+      prompt: q.prompt,
+      codeSnippet: q.code_snippet ?? null,
+      imageUrl: q.image_url ?? null,
+      visualSvg: q.visual_svg ?? null,
+      audioScript: q.audio_script ?? null,
+      audioUrl: q.audio_url ?? null,
+      optionsJson: q.options ?? [],
+      correctKey: q.correct_key ?? null,
+      answerMetaJson: q.answer_meta ?? null,
+      explanation: q.explanation,
+      tags: q.tags ?? [],
+      sourceBatch: q.source_batch ?? 'builtin-v1',
+      contentHash,
+      status: q.status ?? 'published',
+    });
+  }
+
+  // Insert questions in fast chunks of 25
+  const CHUNK_SIZE = 25;
+  let insertedCount = 0;
+  for (let i = 0; i < questionRows.length; i += CHUNK_SIZE) {
+    const chunk = questionRows.slice(i, i + CHUNK_SIZE);
     const res = await db
       .insert(questions)
-      .values({
-        id: q.id ?? `q_${contentHash.slice(0, 12)}`,
-        moduleId: q.module,
-        passageId: q.passage_id ?? null,
-        questionType: q.question_type ?? 'single_choice',
-        subtopic: q.subtopic ?? 'Umum',
-        difficulty: q.difficulty ?? 'medium',
-        prompt: q.prompt,
-        codeSnippet: q.code_snippet ?? null,
-        imageUrl: q.image_url ?? null,
-        visualSvg: q.visual_svg ?? null,
-        audioScript: q.audio_script ?? null,
-        audioUrl: q.audio_url ?? null,
-        optionsJson: q.options ?? [],
-        correctKey: q.correct_key ?? null,
-        answerMetaJson: q.answer_meta ?? null,
-        explanation: q.explanation,
-        tags: q.tags ?? [],
-        sourceBatch: q.source_batch ?? 'builtin-v1',
-        contentHash,
-        status: q.status ?? 'published',
-      })
+      .values(chunk)
       .onConflictDoNothing()
       .returning({ id: questions.id });
-
-    if (res.length > 0) insertedCount++;
-    else skippedCount++;
+    insertedCount += res.length;
   }
 
+  const dbSkipped = questionRows.length - insertedCount;
+
+  console.log('--- Ringkasan File Sumber ---');
+  for (const [f, count] of perFileCount.entries()) {
+    console.log(`  ${f}: ${count} soal`);
+  }
   console.log(
-    `Seed selesai! (${MODULES.length} modul, ${PRESET_TARGETS.length} target, ${data.passages?.length ?? 0} passage, ${insertedCount} soal baru, ${skippedCount} duplikat dilewati).`
+    `Seed selesai! (${MODULES.length} modul, ${PRESET_TARGETS.length} target, ${passageValues.length} passage, ${insertedCount} soal baru masuk, ${dbSkipped + inMemoryDupes} duplikat dilewati).`
   );
 }
 

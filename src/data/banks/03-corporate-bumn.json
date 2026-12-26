@@ -1,0 +1,921 @@
+{
+  "passages": [
+    {
+      "id": "shl_bank_perf_2026",
+      "title": "Kinerja Kuartalan Bank Mitra Sejahtera Tahun 2025",
+      "content_type": "table",
+      "content": "| Kuartal | Total Kredit (Rp T) | Total DPK (Rp T) | Pendapatan Bunga Bersih (Rp M) | BOPO (%) |\n| Q1 2025 | 80 | 100 | 600 | 76% |\n| Q2 2025 | 88 | 110 | 660 | 74% |\n| Q3 2025 | 96 | 120 | 720 | 72% |\n| Q4 2025 | 108 | 120 | 810 | 70% |"
+    },
+    {
+      "id": "shl_payments_2026",
+      "title": "Volume & Nilai Transaksi Kanal Pembayaran (2024–2025)",
+      "content_type": "table",
+      "content": "| Kanal | Transaksi 2024 (Juta) | Transaksi 2025 (Juta) | Nilai 2025 (Rp T) |\n| Mobile Banking | 200 | 260 | 520 |\n| QRIS | 80 | 140 | 28 |\n| ATM | 150 | 120 | 180 |\n| Internet Banking | 50 | 50 | 200 |"
+    },
+    {
+      "id": "shl_verbal_esg_2026",
+      "title": "Kebijakan Pembiayaan Hijau & Transisi Energi",
+      "content_type": "text",
+      "content": "Perusahaan menetapkan target peningkatan porsi pembiayaan hijau hingga 30% dari total portofolio kredit korporasi dalam tiga tahun ke depan. Seluruh calon debitur di sektor industri manufaktur dengan plafon di atas Rp50 miliar wajib melampirkan kajian dampak lingkungan sebelum komite kredit memberikan persetujuan. Ketentuan kajian lingkungan ini dikecualikan bagi usaha mikro dan ritel di bawah Rp5 miliar. Divisi manajemen risiko akan meninjau kepatuhan kebijakan ini setiap enam bulan sekali."
+    },
+    {
+      "id": "shl_verbal_branch_2026",
+      "title": "Transformasi Jaringan Kantor Cabang Digital",
+      "content_type": "text",
+      "content": "Pada tahun mendatang, perseroan berencana mengubah 40 kantor cabang konvensional di kota besar menjadi digital lounge yang beroperasi dengan staf lebih ringkas dan mesin layanan mandiri 24 jam. Karyawan yang sebelumnya bertugas di loket transaksi tunai akan mengikuti program pelatihan ulang selama delapan minggu agar dapat beralih menjadi penasihat produk keuangan dan layanan nasabah prioritas. Langkah ini diambil tanpa melakukan pemutusan hubungan kerja terhadap karyawan tetap."
+    }
+  ],
+  "questions": [
+    {
+      "module": "akhlak",
+      "subtopic": "Amanah",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Panduan perilaku \"Memenuhi janji dan komitmen\" serta \"Berpegang teguh kepada nilai moral dan etika\" termasuk dalam nilai utama AKHLAK...",
+      "options": [
+        { "key": "A", "text": "Amanah", "score": 5 },
+        { "key": "B", "text": "Harmonis", "score": 0 },
+        { "key": "C", "text": "Loyal", "score": 0 },
+        { "key": "D", "text": "Adaptif", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Amanah berarti memegang teguh kepercayaan yang diberikan, dengan panduan perilaku memenuhi janji/komitmen, bertanggung jawab, dan berpegang pada moral & etika.",
+      "tags": ["akhlak", "amanah"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Amanah",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Anda menemukan selisih kecil pada pencatatan biaya perjalanan dinas yang justru menguntungkan Anda pribadi. Tindakan yang mencerminkan nilai Amanah adalah...",
+      "options": [
+        { "key": "A", "text": "Mengembalikan kelebihan dana dan mengoreksi laporan sesuai bukti transaksi asli", "score": 5 },
+        { "key": "B", "text": "Menyimpannya karena jumlahnya di bawah batas materialitas audit", "score": 0 },
+        { "key": "C", "text": "Menggunakannya untuk mentraktir makan siang tim tanpa mencatatnya", "score": 0 },
+        { "key": "D", "text": "Menunggu bagian keuangan menemukan selisih tersebut lebih dulu", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Amanah menuntut kejujuran, integritas moral, dan tanggung jawab penuh atas kepercayaan perusahaan tanpa melihat besar kecilnya nominal.",
+      "tags": ["akhlak", "amanah"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Kompeten",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Seorang analis senior rutin meluangkan waktu setiap Jumat sore untuk mengadakan sesi berbagi ilmu query SQL bagi pegawai baru. Perilaku tersebut mencerminkan nilai Kompeten pada panduan...",
+      "options": [
+        { "key": "A", "text": "Membantu orang lain belajar", "score": 5 },
+        { "key": "B", "text": "Menjaga nama baik pimpinan", "score": 0 },
+        { "key": "C", "text": "Menghargai perbedaan latar belakang", "score": 0 },
+        { "key": "D", "text": "Bertindak proaktif terhadap perubahan", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Tiga panduan perilaku Kompeten adalah: meningkatkan kompetensi diri, membantu orang lain belajar, dan menyelesaikan tugas dengan kualitas terbaik.",
+      "tags": ["akhlak", "kompeten"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Harmonis",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berikut ini yang merupakan tiga panduan perilaku resmi dari nilai HARMONIS dalam Core Values AKHLAK BUMN adalah...",
+      "options": [
+        { "key": "A", "text": "Menghargai setiap orang apa pun latar belakangnya, suka menolong orang lain, dan membangun lingkungan kerja yang kondusif", "score": 5 },
+        { "key": "B", "text": "Memenuhi janji, bertanggung jawab, dan berpegang pada etika", "score": 0 },
+        { "key": "C", "text": "Cepat menyesuaikan diri, terus berinovasi, dan bertindak proaktif", "score": 0 },
+        { "key": "D", "text": "Menjaga nama baik BUMN, rela berkorban, dan patuh kepada pimpinan", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Harmonis berfokus pada saling peduli dan menghargai perbedaan untuk membangun lingkungan kerja yang kondusif.",
+      "tags": ["akhlak", "harmonis"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Harmonis",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Ketegangan muncul antara dua rekan satu tim karena perbedaan gaya bekerja. Sebagai sesama anggota tim, langkah paling selaras dengan nilai Harmonis adalah...",
+      "options": [
+        { "key": "A", "text": "Memihak rekan yang lebih lama bekerja agar cepat selesai", "score": 0 },
+        { "key": "B", "text": "Menjadi pendengar netral dan memfasilitasi dialog terbuka agar tercapai kesepakatan kerja yang saling menghargai", "score": 5 },
+        { "key": "C", "text": "Menyebarkan cerita konflik tersebut ke tim lain sebagai bahan diskusi", "score": 0 },
+        { "key": "D", "text": "Membiarkan konflik berlarut selama target Anda pribadi tetap tercapai", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Membangun lingkungan kerja yang kondusif dilakukan dengan menjaga sikap netral, peduli, dan mendorong penyelesaian konstruktif.",
+      "tags": ["akhlak", "harmonis"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Loyal",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Panduan perilaku nilai LOYAL mengenai kepatuhan kepada pimpinan berbunyi...",
+      "options": [
+        { "key": "A", "text": "Patuh kepada pimpinan dalam segala kondisi tanpa syarat", "score": 0 },
+        { "key": "B", "text": "Patuh kepada pimpinan sepanjang tidak bertentangan dengan hukum dan etika", "score": 5 },
+        { "key": "C", "text": "Patuh kepada pimpinan hanya apabila ada insentif tambahan", "score": 0 },
+        { "key": "D", "text": "Patuh kepada pimpinan hanya jika satu divisi", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "SE Menteri BUMN SE-7/MBU/07/2020 menegaskan kepatuhan kepada pimpinan selalu dibatasi oleh hukum dan etika.",
+      "tags": ["akhlak", "loyal"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Loyal",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Saat melihat keluhan keliru tentang layanan perusahaan di media sosial pribadi, sikap terbaik yang sesuai nilai Loyal adalah...",
+      "options": [
+        { "key": "A", "text": "Berdebat emosional dengan warganet menggunakan akun pribadi", "score": 0 },
+        { "key": "B", "text": "Tidak membocorkan informasi internal, melaporkan isu ke tim komunikasi resmi, dan menjaga nama baik perusahaan", "score": 5 },
+        { "key": "C", "text": "Ikut berkomentar negatif agar terlihat objektif", "score": 0 },
+        { "key": "D", "text": "Mengunggah tangkapan layar data internal untuk membuktikan perusahaan benar", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Menjaga nama baik sesama karyawan, pimpinan, BUMN, dan Negara adalah panduan perilaku pertama nilai Loyal.",
+      "tags": ["akhlak", "loyal"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Adaptif",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Menyusun skrip otomatisasi untuk memangkas waktu rekap laporan mingguan dari 3 jam menjadi 10 menit paling tepat mencerminkan nilai...",
+      "options": [
+        { "key": "A", "text": "Adaptif", "score": 5 },
+        { "key": "B", "text": "Harmonis", "score": 0 },
+        { "key": "C", "text": "Loyal", "score": 0 },
+        { "key": "D", "text": "Amanah", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Terus-menerus melakukan perbaikan mengikuti perkembangan teknologi dan bertindak proaktif adalah wujud nyata nilai Adaptif.",
+      "tags": ["akhlak", "adaptif"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Kolaboratif",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Manakah di bawah ini yang merupakan panduan perilaku resmi nilai KOLABORATIF?",
+      "options": [
+        { "key": "A", "text": "Memberi kesempatan kepada berbagai pihak untuk berkontribusi", "score": 5 },
+        { "key": "B", "text": "Rela berkorban untuk mencapai tujuan yang lebih besar", "score": 0 },
+        { "key": "C", "text": "Menyelesaikan tugas dengan kualitas terbaik", "score": 0 },
+        { "key": "D", "text": "Bertanggung jawab atas keputusan yang dilakukan", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Kolaboratif terdiri dari: memberi kesempatan berbagai pihak berkontribusi, terbuka bekerja sama menghasilkan nilai tambah, dan menggerakkan pemanfaatan sumber daya bersama.",
+      "tags": ["akhlak", "kolaboratif"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Kolaboratif",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Divisi IT dan Divisi Bisnis merancang fitur tabungan baru bersama agar kebutuhan nasabah sekaligus keandalan sistem sama-sama terpenuhi. Hal ini menggambarkan nilai...",
+      "options": [
+        { "key": "A", "text": "Kolaboratif", "score": 5 },
+        { "key": "B", "text": "Amanah", "score": 0 },
+        { "key": "C", "text": "Loyal", "score": 0 },
+        { "key": "D", "text": "Harmonis", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Sinergi lintas unit untuk menghasilkan nilai tambah bersama merupakan inti nilai Kolaboratif.",
+      "tags": ["akhlak", "kolaboratif"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Rasio Kesehatan Bank",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berdasarkan ketentuan umum OJK, batas aman maksimal rasio NPL (Non-Performing Loan) bank adalah di bawah...",
+      "options": [
+        { "key": "A", "text": "2%", "score": 0 },
+        { "key": "B", "text": "5%", "score": 5 },
+        { "key": "C", "text": "8%", "score": 0 },
+        { "key": "D", "text": "12%", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "OJK menetapkan ambang batas sehat rasio kredit bermasalah (NPL) berada di bawah 5%.",
+      "tags": ["perbankan", "npl", "ojk"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Rasio Kesehatan Bank",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Rasio CAR (Capital Adequacy Ratio) atau KPMM digunakan untuk mengukur...",
+      "options": [
+        { "key": "A", "text": "Kecukupan modal bank dalam menyerap risiko kerugian dari aset tertimbang menurut risiko (ATMR)", "score": 5 },
+        { "key": "B", "text": "Perbandingan dana murah terhadap total simpanan nasabah", "score": 0 },
+        { "key": "C", "text": "Efisiensi biaya operasional terhadap pendapatan operasional", "score": 0 },
+        { "key": "D", "text": "Kecepatan pencairan kredit pemilikan rumah", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "CAR (KPMM) mengukur kecukupan modal bank (minimum dasar 8% ditambah buffer sesuai profil risiko) guna menanggung potensi kerugian aset.",
+      "tags": ["perbankan", "car"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Rasio Likuiditas",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Rentang ideal LDR (Loan to Deposit Ratio) bank umum menurut standar regulator umumnya berada pada kisaran...",
+      "options": [
+        { "key": "A", "text": "20% – 40%", "score": 0 },
+        { "key": "B", "text": "50% – 65%", "score": 0 },
+        { "key": "C", "text": "78% – 92%", "score": 5 },
+        { "key": "D", "text": "110% – 130%", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "LDR ideal berada di kisaran 78%–92% agar fungsi intermediasi kredit optimal tanpa mengorbankan kecukupan likuiditas.",
+      "tags": ["perbankan", "ldr"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Dana Pihak Ketiga & CASA",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Komponen simpanan yang membentuk rasio dana murah CASA (Current Account Saving Account) adalah...",
+      "options": [
+        { "key": "A", "text": "Deposito berjangka dan obligasi subordinasi", "score": 0 },
+        { "key": "B", "text": "Giro dan tabungan", "score": 5 },
+        { "key": "C", "text": "Kredit modal kerja dan KPR", "score": 0 },
+        { "key": "D", "text": "Modal disetor dan laba ditahan", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "CASA terdiri dari giro (current account) dan tabungan (saving account) yang biaya bunganya jauh lebih rendah daripada deposito sehingga menekan cost of fund.",
+      "tags": ["perbankan", "casa"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Efisiensi & Profitabilitas",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Apabila rasio BOPO (Biaya Operasional terhadap Pendapatan Operasional) sebuah bank turun dari 86% menjadi 72%, artinya...",
+      "options": [
+        { "key": "A", "text": "Bank semakin efisien dalam mengelola biaya operasional", "score": 5 },
+        { "key": "B", "text": "Kredit bermasalah bank meningkat tajam", "score": 0 },
+        { "key": "C", "text": "Modal inti bank menyusut", "score": 0 },
+        { "key": "D", "text": "Likuiditas bank berada di bawah batas aman", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Semakin rendah rasio BOPO, semakin kecil porsi pendapatan yang habis untuk biaya operasional, artinya efisiensi bank membaik.",
+      "tags": ["perbankan", "bopo"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Profitabilitas Bank",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Rasio yang mengukur kemampuan bank menghasilkan pendapatan bunga bersih dari rata-rata aset produktifnya disebut...",
+      "options": [
+        { "key": "A", "text": "NIM (Net Interest Margin)", "score": 5 },
+        { "key": "B", "text": "LDR (Loan to Deposit Ratio)", "score": 0 },
+        { "key": "C", "text": "NPL (Non-Performing Loan)", "score": 0 },
+        { "key": "D", "text": "CAR (Capital Adequacy Ratio)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "NIM membandingkan pendapatan bunga bersih terhadap rata-rata aset produktif yang menghasilkan bunga.",
+      "tags": ["perbankan", "nim"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Penjaminan LPS (3T)",
+      "difficulty": "medium",
+      "question_type": "multi_select",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Pilih DUA syarat dari prinsip 3T agar simpanan nasabah dijamin oleh Lembaga Penjamin Simpanan (LPS):",
+      "options": [
+        { "key": "A", "text": "Tercatat pada pembukuan bank", "score": 0 },
+        { "key": "B", "text": "Tingkat bunga simpanan tidak melebihi tingkat bunga penjaminan LPS", "score": 0 },
+        { "key": "C", "text": "Nasabah wajib memiliki kartu kredit aktif di bank tersebut", "score": 0 },
+        { "key": "D", "text": "Simpanan wajib dalam bentuk valuta asing", "score": 0 }
+      ],
+      "correct_key": null,
+      "answer_meta": { "acceptedKeys": ["A", "B"] },
+      "explanation": "Syarat 3T LPS: (1) Tercatat pada pembukuan bank, (2) Tingkat bunga tidak melebihi penjaminan LPS, (3) Tidak melakukan tindakan yang merugikan bank.",
+      "tags": ["perbankan", "lps", "3t"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Analisis Kredit 5C",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Dalam prinsip analisis kelayakan kredit 5C, pemeriksaan riwayat pembayaran debitur melalui SLIK OJK termasuk penilaian aspek...",
+      "options": [
+        { "key": "A", "text": "Character", "score": 5 },
+        { "key": "B", "text": "Collateral", "score": 0 },
+        { "key": "C", "text": "Condition", "score": 0 },
+        { "key": "D", "text": "Capital", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "SLIK OJK menggambarkan rekam jejak, itikad baik, dan disiplin pembayaran masa lalu calon debitur, yaitu aspek Character.",
+      "tags": ["perbankan", "kredit", "5c"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Analisis Kredit 5C",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Penilaian atas aset jaminan (misalnya sertifikat rumah) sebagai perlindungan bank apabila debitur gagal bayar disebut...",
+      "options": [
+        { "key": "A", "text": "Capacity", "score": 0 },
+        { "key": "B", "text": "Capital", "score": 0 },
+        { "key": "C", "text": "Collateral", "score": 5 },
+        { "key": "D", "text": "Character", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Collateral adalah agunan atau jaminan yang dapat dieksekusi bank sebagai sumber pelunasan sekunder jika terjadi wanprestasi.",
+      "tags": ["perbankan", "kredit", "5c"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Sistem Pembayaran Digital",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Infrastruktur sistem pembayaran ritel nasional dari Bank Indonesia yang memungkinkan transfer antarbank real-time 24/7 dengan biaya terjangkau adalah...",
+      "options": [
+        { "key": "A", "text": "BI-FAST", "score": 5 },
+        { "key": "B", "text": "SKNBI Batch Sore", "score": 0 },
+        { "key": "C", "text": "Giro Wajib Minimum", "score": 0 },
+        { "key": "D", "text": "Sertifikat Deposito", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "BI-FAST dikembangkan Bank Indonesia untuk melayani pembayaran ritel cepat (real-time), aman, efisien, dan tersedia 24/7.",
+      "tags": ["perbankan", "bi-fast"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Kebanksentralan",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Tugas utama Bank Indonesia sesuai UU Bank Indonesia berfokus pada tiga pilar kebijakan, yaitu...",
+      "options": [
+        { "key": "A", "text": "Kebijakan moneter, sistem pembayaran, dan stabilitas sistem keuangan (makroprudensial)", "score": 5 },
+        { "key": "B", "text": "Penyaluran KPR subsidi, pajak daerah, dan bursa efek", "score": 0 },
+        { "key": "C", "text": "Pengawasan koperasi, asuransi mikro, dan pegadaian", "score": 0 },
+        { "key": "D", "text": "Penjaminan simpanan individu dan likuidasi bank gagal", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "BI mengelola moneter, sistem pembayaran, serta stabilitas makroprudensial. Pengawasan mikroprudensial berada di OJK dan penjaminan simpanan di LPS.",
+      "tags": ["perbankan", "bi"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Perbankan Digital & Keamanan",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Dalam kebijakan moneter, jika Bank Indonesia menaikkan GWM (Giro Wajib Minimum), dampak langsungnya terhadap bank umum adalah...",
+      "options": [
+        { "key": "A", "text": "Dana likuid yang dapat disalurkan menjadi kredit berkurang", "score": 5 },
+        { "key": "B", "text": "Limit penjaminan LPS otomatis naik dua kali lipat", "score": 0 },
+        { "key": "C", "text": "Seluruh pinjaman nasabah langsung lunas", "score": 0 },
+        { "key": "D", "text": "Bank wajib menghapus seluruh produk tabungan", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Kenaikan GWM mengharuskan bank menahan porsi DPK lebih besar di BI sehingga likuiditas untuk ekspansi kredit menjadi lebih ketat.",
+      "tags": ["perbankan", "gwm", "moneter"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_bank_perf_2026",
+      "subtopic": "Rasio LDR",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berdasarkan tabel kinerja Bank Mitra Sejahtera, berapa rasio LDR (Total Kredit ÷ Total DPK) pada Q1 2025?",
+      "options": [
+        { "key": "A", "text": "75%", "score": 0 },
+        { "key": "B", "text": "80%", "score": 5 },
+        { "key": "C", "text": "85%", "score": 0 },
+        { "key": "D", "text": "90%", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "LDR Q1 2025 = 80 ÷ 100 = 80%.",
+      "tags": ["shl", "rasio"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_bank_perf_2026",
+      "subtopic": "Rasio LDR",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa rasio LDR Bank Mitra Sejahtera pada Q4 2025?",
+      "options": [
+        { "key": "A", "text": "82%", "score": 0 },
+        { "key": "B", "text": "86%", "score": 0 },
+        { "key": "C", "text": "90%", "score": 5 },
+        { "key": "D", "text": "92%", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "LDR Q4 2025 = 108 ÷ 120 = 0,90 = 90%.",
+      "tags": ["shl", "rasio"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_bank_perf_2026",
+      "subtopic": "Persentase Pertumbuhan",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa persen pertumbuhan Total Kredit dari Q1 2025 ke Q4 2025?",
+      "options": [
+        { "key": "A", "text": "28%", "score": 0 },
+        { "key": "B", "text": "32%", "score": 0 },
+        { "key": "C", "text": "35%", "score": 5 },
+        { "key": "D", "text": "38%", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Pertumbuhan = (108 − 80) ÷ 80 = 28 ÷ 80 = 0,35 = 35%.",
+      "tags": ["shl", "pertumbuhan"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_bank_perf_2026",
+      "subtopic": "Persentase Pertumbuhan",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa persen kenaikan Pendapatan Bunga Bersih dari Q1 2025 ke Q2 2025?",
+      "options": [
+        { "key": "A", "text": "8%", "score": 0 },
+        { "key": "B", "text": "10%", "score": 5 },
+        { "key": "C", "text": "12%", "score": 0 },
+        { "key": "D", "text": "15%", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kenaikan = (660 − 600) ÷ 600 = 60 ÷ 600 = 10%.",
+      "tags": ["shl", "pertumbuhan"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_bank_perf_2026",
+      "subtopic": "Rata-rata",
+      "difficulty": "medium",
+      "question_type": "short_answer",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapakah rata-rata Total Kredit (dalam Rp T) selama empat kuartal Q1–Q4 2025? (Ketik angkanya saja)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": { "acceptedTexts": ["93"] },
+      "explanation": "Rata-rata = (80 + 88 + 96 + 108) ÷ 4 = 372 ÷ 4 = 93 (Rp T).",
+      "tags": ["shl", "rata-rata"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_payments_2026",
+      "subtopic": "Persentase Pertumbuhan",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa persen pertumbuhan jumlah transaksi QRIS dari tahun 2024 ke 2025?",
+      "options": [
+        { "key": "A", "text": "50%", "score": 0 },
+        { "key": "B", "text": "60%", "score": 0 },
+        { "key": "C", "text": "75%", "score": 5 },
+        { "key": "D", "text": "80%", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Pertumbuhan = (140 − 80) ÷ 80 = 60 ÷ 80 = 75%.",
+      "tags": ["shl", "qris"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_payments_2026",
+      "subtopic": "Total & Agregasi",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa total seluruh transaksi (dalam juta) dari keempat kanal pembayaran pada tahun 2025?",
+      "options": [
+        { "key": "A", "text": "480 juta", "score": 0 },
+        { "key": "B", "text": "540 juta", "score": 0 },
+        { "key": "C", "text": "570 juta", "score": 5 },
+        { "key": "D", "text": "610 juta", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Total = 260 + 140 + 120 + 50 = 570 juta transaksi.",
+      "tags": ["shl", "total"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_payments_2026",
+      "subtopic": "Nilai Rata-rata Transaksi",
+      "difficulty": "hard",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa rata-rata nilai rupiah per transaksi QRIS pada tahun 2025?",
+      "options": [
+        { "key": "A", "text": "Rp150.000", "score": 0 },
+        { "key": "B", "text": "Rp200.000", "score": 5 },
+        { "key": "C", "text": "Rp250.000", "score": 0 },
+        { "key": "D", "text": "Rp500.000", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Nilai total = Rp28 triliun = Rp28.000.000 juta. Dibagi 140 juta transaksi = Rp200.000 per transaksi.",
+      "tags": ["shl", "rata-rata"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_payments_2026",
+      "subtopic": "Persentase Penurunan",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa persen penurunan jumlah transaksi kanal ATM dari tahun 2024 ke 2025?",
+      "options": [
+        { "key": "A", "text": "15%", "score": 0 },
+        { "key": "B", "text": "20%", "score": 5 },
+        { "key": "C", "text": "25%", "score": 0 },
+        { "key": "D", "text": "30%", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Penurunan = (150 − 120) ÷ 150 = 30 ÷ 150 = 20%.",
+      "tags": ["shl", "penurunan"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_bank_perf_2026",
+      "subtopic": "Perubahan Poin Persentase",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Berapa poin persentase perbaikan (penurunan) BOPO dari Q1 2025 ke Q4 2025?",
+      "options": [
+        { "key": "A", "text": "4 poin persentase", "score": 0 },
+        { "key": "B", "text": "6 poin persentase", "score": 5 },
+        { "key": "C", "text": "8 poin persentase", "score": 0 },
+        { "key": "D", "text": "10 poin persentase", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Selisih BOPO = 76% − 70% = 6 poin persentase.",
+      "tags": ["shl", "bopo"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_esg_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Perusahaan menargetkan pembiayaan hijau mencapai 30% dari total kredit korporasi dalam tiga tahun mendatang.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 5 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TRUE — sesuai langsung dengan kalimat pertama teks.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_esg_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Usaha mikro dengan pengajuan kredit Rp2 miliar wajib melampirkan kajian dampak lingkungan.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 5 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "FALSE — teks secara tegas menyebutkan kewajiban kajian lingkungan dikecualikan bagi usaha mikro dan ritel di bawah Rp5 miliar.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_esg_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Saat ini porsi pembiayaan hijau perusahaan baru mencapai 12% dari portofolio.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "CANNOT SAY — teks hanya menyebutkan target 30%, tidak menyebut persentase realisasi saat ini.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_esg_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Kepatuhan terhadap kebijakan pembiayaan hijau ditinjau dua kali dalam setahun oleh divisi manajemen risiko.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 5 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TRUE — peninjauan setiap enam bulan sekali setara dengan dua kali dalam setahun.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_esg_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Debitur industri manufaktur dengan plafon Rp30 miliar juga diwajibkan melampirkan kajian dampak lingkungan.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "CANNOT SAY — teks hanya mengatur wajib untuk plafon di atas Rp50 miliar dan pengecualian di bawah Rp5 miliar; rentang Rp5–50 miliar tidak dijelaskan.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_branch_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Transformasi cabang menjadi digital lounge akan disertai pemutusan hubungan kerja terhadap karyawan tetap.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 5 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "FALSE — kalimat terakhir eksplisit menyatakan langkah ini diambil tanpa PHK terhadap karyawan tetap.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_branch_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Program pelatihan ulang bagi mantan petugas loket tunai berlangsung selama dua bulan.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 5 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TRUE — delapan minggu setara dengan kurang lebih dua bulan sesuai informasi teks.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_branch_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Digital lounge hanya dibangun di kota besar di Pulau Jawa.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "CANNOT SAY — teks hanya menyebut 'kota besar' tanpa membatasi wilayah geografis di Pulau Jawa saja.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_branch_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Biaya sewa gedung digital lounge lebih murah 50% dibanding cabang konvensional.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "CANNOT SAY — tidak ada data perbandingan biaya sewa di dalam bacaan.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_branch_2026",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Evaluasi pernyataan: \"Karyawan loket tunai diarahkan beralih peran menjadi penasihat produk keuangan dan layanan nasabah prioritas.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 5 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TRUE — sesuai langsung dengan kalimat kedua bacaan.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Manajemen Prioritas",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Anda menerima tiga permintaan mendesak sekaligus: keluhan nasabah prioritas, perbaikan bug minor pada halaman internal, dan laporan mingguan direksi yang jatuh tempo sore ini. Urutan prioritas paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Tangani keluhan nasabah prioritas, tuntaskan laporan direksi sebelum tenggat, lalu jadwalkan perbaikan bug minor", "score": 5 },
+        { "key": "B", "text": "Kerjakan bug minor dulu karena paling cepat selesai", "score": 0 },
+        { "key": "C", "text": "Tunda semua tugas sampai keesokan pagi", "score": 0 },
+        { "key": "D", "text": "Kerjakan ketiganya sambil rapat informal dengan tim", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Prioritas tinggi diberikan pada dampak bisnis/nasabah dan tenggat pimpinan, sedangkan tugas berdampak kecil dijadwalkan berikutnya.",
+      "tags": ["sjt", "prioritas"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Learning Agility",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Anda ditugaskan memimpin proyek dengan alat analitik baru yang belum pernah Anda pakai sebelumnya. Tindakan paling mencerminkan learning agility adalah...",
+      "options": [
+        { "key": "A", "text": "Menolak penugasan sampai ada pelatihan tatap muka bulan depan", "score": 0 },
+        { "key": "B", "text": "Mempelajari dokumentasi dan praktik mandiri, berdiskusi dengan pengguna berpengalaman, lalu membuat prototipe kecil untuk diuji", "score": 5 },
+        { "key": "C", "text": "Menyuruh rekan magang mengerjakan seluruh proyek tanpa supervisi", "score": 0 },
+        { "key": "D", "text": "Tetap memakai metode lama dan berharap tidak ada yang mempermasalahkan", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Mental agility dan experiment-driven learning terlihat dari inisiatif belajar cepat sambil meminimalkan risiko lewat prototipe kecil.",
+      "tags": ["sjt", "agility"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Keputusan Berbasis Data",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Manajer mengusulkan kampanye promosi berdasarkan asumsi pribadi, namun data historis menunjukkan konversi kanal tersebut terus turun 3 bulan terakhir. Sikap profesional Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Menyajikan data tren secara objektif dan mengusulkan uji coba A/B skala kecil sebelum anggaran penuh digelontorkan", "score": 5 },
+        { "key": "B", "text": "Diam saja dan mengikuti keputusan tanpa memberi masukan", "score": 0 },
+        { "key": "C", "text": "Menolak ide manajer secara keras di depan tim", "score": 0 },
+        { "key": "D", "text": "Membocorkan ketidaksetujuan Anda ke divisi lain", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Komunikasi berbasis fakta dan solusi eksperimen terkontrol menjaga rasa hormat sekaligus kualitas keputusan bisnis.",
+      "tags": ["sjt", "data-driven"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Resolusi Konflik",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Tim Produk menginginkan rilis fitur cepat, sedangkan Tim Risiko meminta penguatan verifikasi keamanan tambahan. Langkah paling konstruktif adalah...",
+      "options": [
+        { "key": "A", "text": "Memfasilitasi pertemuan untuk memisahkan fitur inti aman dirilis lebih dulu dan menjadwalkan kontrol tambahan pada modul berisiko", "score": 5 },
+        { "key": "B", "text": "Melewati review keamanan sepenuhnya demi mengejar jadwal", "score": 0 },
+        { "key": "C", "text": "Menunda seluruh proyek tanpa batas waktu", "score": 0 },
+        { "key": "D", "text": "Membiarkan kedua tim saling beradu argumen di email", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Kompromi berbasis risiko memungkinkan bisnis tetap bergerak sambil mempertahankan standar kepatuhan dan keamanan.",
+      "tags": ["sjt", "konflik"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Kepemimpinan & Delegasi",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Seorang anggota tim baru menunjukkan semangat tinggi namun masih sering keliru memformat laporan. Bagaimana cara membimbingnya yang paling efektif?",
+      "options": [
+        { "key": "A", "text": "Mengambil alih semua pekerjaannya tanpa memberi umpan balik", "score": 0 },
+        { "key": "B", "text": "Memberi contoh templat standar, menjelaskan alasan tiap bagian, lalu meninjau bersama hasil perbaikannya", "score": 5 },
+        { "key": "C", "text": "Menegurnya di depan rapat mingguan agar jera", "score": 0 },
+        { "key": "D", "text": "Membiarkan saja agar ia mencari tahu sendiri tanpa panduan", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Coaching yang jelas, suportif, dan terstruktur mempercepat kemandirian sekaligus menjaga mutu output tim.",
+      "tags": ["sjt", "coaching"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Etika Kerja",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Rekan Anda meminta kata sandi akun admin sementara Anda sedang cuti agar dapat mengubah data produksi dengan cepat. Tindakan terbaik adalah...",
+      "options": [
+        { "key": "A", "text": "Menolak berbagi kata sandi pribadi dan mengarahkan ke prosedur delegasi akses resmi sementara melalui tim TI", "score": 5 },
+        { "key": "B", "text": "Memberikan kata sandi lewat pesan singkat lalu mengubahnya minggu depan", "score": 0 },
+        { "key": "C", "text": "Menuliskan kata sandi di catatan meja kerja", "score": 0 },
+        { "key": "D", "text": "Mematikan ponsel selama cuti tanpa membantu prosedur pengganti", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Berbagi kredensial merusak akuntabilitas audit. Solusi yang tepat adalah memberikan jalur delegasi akses resmi yang tercatat.",
+      "tags": ["sjt", "etika", "keamanan"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Adaptasi Perubahan",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Di tengah pengerjaan proyek kuartalan, manajemen mengubah arah sasaran pasar karena perubahan regulasi. Sikap terbaik Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Mengklarifikasi prioritas baru bersama tim, menghentikan aktivitas yang tidak relevan, dan menyusun ulang rencana kerja secara cepat", "score": 5 },
+        { "key": "B", "text": "Tetap menjalankan rencana lama sampai kuartal selesai", "score": 0 },
+        { "key": "C", "text": "Mengeluhkan ketidakkonsistenan pimpinan di grup tidak resmi", "score": 0 },
+        { "key": "D", "text": "Menunggu tim lain bergerak lebih dulu", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Change agility menuntut penyelarasan cepat ke prioritas baru tanpa membuang sumber daya pada target usang.",
+      "tags": ["sjt", "adaptasi"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Komunikasi Stakeholder",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Sebuah ketergantungan dari vendor luar berpotensi menunda jadwal rilis Anda selama 4 hari. Kapan dan bagaimana Anda memberi tahu pimpinan?",
+      "options": [
+        { "key": "A", "text": "Segera sampaikan potensi keterlambatan, penyebabnya, dampak terhadap target, dan dua opsi mitigasi yang sudah disiapkan", "score": 5 },
+        { "key": "B", "text": "Sembunyikan dulu sampai hari H berharap vendor tiba-tiba selesai", "score": 0 },
+        { "key": "C", "text": "Kirim email singkat 'proyek telat' tanpa solusi", "score": 0 },
+        { "key": "D", "text": "Salin email kemarahan kepada vendor ke direktur utama", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Transparansi dini disertai opsi solusi membantu pimpinan membuat keputusan tepat waktu tanpa kejutan di akhir jadwal.",
+      "tags": ["sjt", "komunikasi"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Kolaborasi Lintas Budaya",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Anda bekerja dalam proyek regional dengan rekan dari zona waktu dan budaya komunikasi berbeda yang cenderung sangat tidak langsung saat menolak ide. Bagaimana Anda menyesuaikan diri?",
+      "options": [
+        { "key": "A", "text": "Ajukan pertanyaan klarifikasi spesifik dan rangkum poin kesepakatan tertulis setelah rapat untuk memastikan pemahaman sama", "score": 5 },
+        { "key": "B", "text": "Menuntut mereka mengubah gaya bicara agar sama dengan budaya Anda", "score": 0 },
+        { "key": "C", "text": "Mengabaikan masukan mereka karena dianggap tidak tegas", "score": 0 },
+        { "key": "D", "text": "Berhenti melibatkan mereka dalam diskusi proyek", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Konfirmasi tertulis dan pertanyaan terbuka menjembatani perbedaan gaya komunikasi lintas budaya secara efektif.",
+      "tags": ["sjt", "kolaborasi"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Inisiatif & Perbaikan",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-bumn-corp-2026",
+      "prompt": "Anda melihat antrean persetujuan dokumen sering tersendat pada satu tahap pemeriksaan berulang. Apa yang paling baik Anda lakukan?",
+      "options": [
+        { "key": "A", "text": "Catat data waktu tunggu bottleneck lalu ajukan usulan penyederhanaan alur atau otomatisasi ringan kepada atasan", "score": 5 },
+        { "key": "B", "text": "Terima saja karena alur itu sudah berjalan bertahun-tahun", "score": 0 },
+        { "key": "C", "text": "Langsung melewati tahap pemeriksaan tersebut tanpa izin", "score": 0 },
+        { "key": "D", "text": "Mengeluh kepada rekan kerja setiap kali dokumen terlambat", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Continuous improvement berbasis bukti data menunjukkan inisiatif tinggi tanpa melanggar tata kelola organisasi.",
+      "tags": ["sjt", "inisiatif"]
+    }
+  ]
+}

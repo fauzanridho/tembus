@@ -1,0 +1,941 @@
+{
+  "passages": [
+    {
+      "id": "toefl_cloud_fintech_2026",
+      "title": "Cloud Adoption in Financial Services",
+      "content_type": "text",
+      "content": "Over the past decade, cloud computing has shifted from an experimental technology to a foundational pillar of modern financial services. By moving non-critical workloads such as analytics dashboards and customer service portals to elastic cloud platforms, banks gain the ability to scale computing capacity within minutes during peak transaction periods. Nevertheless, regulators in many jurisdictions still require strict oversight of data residency, third-party vendor concentration risk, and encryption key ownership. As a result, most established lenders deploy hybrid architectures that keep sensitive ledger records on-premises while running customer-facing applications in compliant cloud regions."
+    },
+    {
+      "id": "toefl_mangrove_2026",
+      "title": "Coastal Mangroves and Blue Carbon",
+      "content_type": "text",
+      "content": "Mangrove forests thrive along tropical coastlines where saltwater and freshwater meet. Unlike terrestrial forests that store most of their carbon in trunks and leaves, mangroves sequester the majority of their carbon underground within waterlogged soils that slow decomposition. Researchers estimate that preserving one hectare of intact mangrove forest can store up to four times more carbon than an equivalent area of tropical rainforest. Beyond climate mitigation, their tangled root systems dissipate wave energy, shielding coastal communities from storm surges and erosion while serving as vital nurseries for commercial fish species."
+    },
+    {
+      "id": "ielts_ai_workplace_2026",
+      "title": "Automation and Skills Reskilling in Southeast Asia",
+      "content_type": "text",
+      "content": "A recent regional labor study found that workplace automation is reshaping administrative roles far faster than technical engineering roles. Rather than eliminating entire departments overnight, software tools typically absorb repetitive data-entry tasks, allowing staff to devote more hours to client advisory and quality control. Surveys across 420 mid-sized firms revealed that companies investing at least 3 percent of annual payroll in employee reskilling reported higher retention rates than peers relying strictly on external hiring. However, the researchers cautioned that smaller enterprises often lack the training infrastructure required to transition workers rapidly."
+    },
+    {
+      "id": "ielts_transit_2026",
+      "title": "Bus Rapid Transit and Urban Commuting",
+      "content_type": "text",
+      "content": "To ease severe rush-hour congestion, several Asian capitals have expanded Bus Rapid Transit (BRT) corridors featuring dedicated lanes, off-board fare collection, and elevated boarding platforms. Because construction costs average roughly one-tenth of an underground metro line, BRT systems can be launched within two to four years instead of a decade. Independent passenger surveys in three pilot cities recorded a 28 percent reduction in average commute times along upgraded routes. Critics point out that lane enforcement remains inconsistent during heavy rainfall, which occasionally disrupts schedule reliability."
+    },
+    {
+      "id": "toeic_vendor_email_2026",
+      "title": "Email — Revised Delivery Schedule for Server Racks",
+      "content_type": "text",
+      "content": "FROM: Hendra Wijaya <hendra@nusatech-supply.co.id>\nTO: Procurement Department\nSUBJECT: Updated Shipment Date — PO #4821\n\nThank you for your recent order of twelve modular server racks. Due to a brief port congestion delay, shipment will move from Tuesday, October 6, to Thursday, October 8. All items have passed factory inspection and will arrive with mounting kits included. To compensate for the two-day delay, we have waived the express unloading fee on this order. Please reply by Monday noon to confirm your warehouse dock availability."
+    },
+    {
+      "id": "toeic_training_notice_2026",
+      "title": "Notice — Mandatory Cybersecurity Workshop",
+      "content_type": "text",
+      "content": "All newly hired technology analysts are required to attend the Data Privacy and Phishing Defense Workshop on Friday, November 20, from 09:00 AM to 11:30 AM in Training Room B (4th Floor). Participants should bring their company-issued laptops to complete a short interactive exercise. Employees who have an unavoidable client meeting may register for the recorded online session held the following Wednesday instead by emailing learning@corpbank.co.id before November 18."
+    }
+  ],
+  "questions": [
+    {
+      "module": "toefl-structure",
+      "subtopic": "Conditional Sentences",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Had the security team detected the misconfigured firewall earlier, the service outage _____.",
+      "options": [
+        { "key": "A", "text": "will be avoided", "score": 0 },
+        { "key": "B", "text": "would have been avoided", "score": 5 },
+        { "key": "C", "text": "is avoided", "score": 0 },
+        { "key": "D", "text": "would avoid", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Inversi conditional type 3 ('Had + S + V3') membutuhkan main clause berbentuk 'would have + V3/been V3'.",
+      "tags": ["toefl", "conditional"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Parallel Structure",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The new onboarding program emphasizes technical accuracy, clear communication, and _____.",
+      "options": [
+        { "key": "A", "text": "solving problems collaboratively", "score": 0 },
+        { "key": "B", "text": "collaborative problem-solving", "score": 5 },
+        { "key": "C", "text": "how to solve problems collaboratively", "score": 0 },
+        { "key": "D", "text": "to solve problems collaboratively", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Struktur paralel memerlukan kelas kata seragam: noun phrase ('technical accuracy'), noun phrase ('clear communication'), dan noun phrase ('collaborative problem-solving').",
+      "tags": ["toefl", "parallel"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Reduced Relative Clause",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The transactions _____ after midnight are processed in the next day's settlement batch.",
+      "options": [
+        { "key": "A", "text": "initiating", "score": 0 },
+        { "key": "B", "text": "initiated", "score": 5 },
+        { "key": "C", "text": "were initiated", "score": 0 },
+        { "key": "D", "text": "they initiate", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Bentuk ringkas pasif dari 'which are initiated after midnight' adalah past participle 'initiated'.",
+      "tags": ["toefl", "participle"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Subjunctive",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The compliance officer recommended that every database backup _____ encrypted with AES-256.",
+      "options": [
+        { "key": "A", "text": "is", "score": 0 },
+        { "key": "B", "text": "be", "score": 5 },
+        { "key": "C", "text": "was", "score": 0 },
+        { "key": "D", "text": "being", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kata kerja 'recommend that...' memicu subjunctive mood yang menggunakan bare infinitive ('be').",
+      "tags": ["toefl", "subjunctive"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Correlative Conjunctions",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Neither the regional branch manager nor the regional auditors _____ received the revised memo yet.",
+      "options": [
+        { "key": "A", "text": "has", "score": 0 },
+        { "key": "B", "text": "have", "score": 5 },
+        { "key": "C", "text": "was", "score": 0 },
+        { "key": "D", "text": "is", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pada pola 'neither...nor...', kata kerja mengikuti subjek terdekat ('auditors' jamak → 'have').",
+      "tags": ["toefl", "sva"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Adverb Clause Connectors",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "_____ the strong growth in digital transactions, operating costs remained well below budget.",
+      "options": [
+        { "key": "A", "text": "Although", "score": 0 },
+        { "key": "B", "text": "Despite", "score": 5 },
+        { "key": "C", "text": "Even though", "score": 0 },
+        { "key": "D", "text": "Because", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Setelah bagian kosong adalah noun phrase ('the strong growth...'), bukan klausa lengkap, sehingga preposisi 'Despite' yang tepat.",
+      "tags": ["toefl", "connector"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Comparatives",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The more indexed columns a table contains, _____ each write operation becomes.",
+      "options": [
+        { "key": "A", "text": "slower", "score": 0 },
+        { "key": "B", "text": "the slower", "score": 5 },
+        { "key": "C", "text": "the slowest", "score": 0 },
+        { "key": "D", "text": "slowly", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Struktur double comparative wajib berpasangan: 'The more..., the + comparative...'.",
+      "tags": ["toefl", "comparative"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Noun Clause",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The engineering lead could not explain _____ the payment queue stalled during peak hours.",
+      "options": [
+        { "key": "A", "text": "why did", "score": 0 },
+        { "key": "B", "text": "why", "score": 5 },
+        { "key": "C", "text": "because", "score": 0 },
+        { "key": "D", "text": "for what did", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Noun clause dalam kalimat berita memakai urutan normal (connector + subject + verb), tanpa inversi 'did'.",
+      "tags": ["toefl", "noun-clause"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Appositive",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "PostgreSQL, _____ relational database system, is widely deployed for enterprise workloads.",
+      "options": [
+        { "key": "A", "text": "it is an open-source", "score": 0 },
+        { "key": "B", "text": "an open-source", "score": 5 },
+        { "key": "C", "text": "which an open-source", "score": 0 },
+        { "key": "D", "text": "because open-source", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Frasa di antara dua koma berfungsi sebagai appositive noun phrase yang menjelaskan subjek 'PostgreSQL' tanpa menggandakan kata kerja.",
+      "tags": ["toefl", "appositive"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Written Expression (Error ID)",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Identify the grammatical error: \"Each of the regional directors (A) have submitted (B) their quarterly forecast (C) before Friday's deadline (D).\"",
+      "options": [
+        { "key": "A", "text": "(A) directors", "score": 0 },
+        { "key": "B", "text": "(B) have submitted → should be 'has submitted'", "score": 5 },
+        { "key": "C", "text": "(C) quarterly forecast", "score": 0 },
+        { "key": "D", "text": "(D) deadline", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Subjek inti adalah 'Each' (singular), sehingga auxiliary verb seharusnya 'has submitted', bukan 'have submitted'.",
+      "tags": ["toefl", "written-expression"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Written Expression (Error ID)",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Identify the grammatical error: \"The committee (A) discussed about (B) the proposed budget (C) for nearly two hours (D).\"",
+      "options": [
+        { "key": "A", "text": "(A) committee", "score": 0 },
+        { "key": "B", "text": "(B) discussed about → should be 'discussed'", "score": 5 },
+        { "key": "C", "text": "(C) proposed budget", "score": 0 },
+        { "key": "D", "text": "(D) two hours", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "'Discuss' adalah transitive verb yang langsung diikuti objek tanpa preposisi 'about'.",
+      "tags": ["toefl", "written-expression"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Gerund vs Infinitive",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The IT team is committed to _____ the migration before the end of the quarter.",
+      "options": [
+        { "key": "A", "text": "complete", "score": 0 },
+        { "key": "B", "text": "completing", "score": 5 },
+        { "key": "C", "text": "completed", "score": 0 },
+        { "key": "D", "text": "completion of to", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Frasa 'be committed to' memakai 'to' sebagai preposisi sehingga harus diikuti gerund (V-ing): 'completing'.",
+      "tags": ["toefl", "gerund"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_cloud_fintech_2026",
+      "subtopic": "Main Idea",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "What is the main idea of the passage?",
+      "options": [
+        { "key": "A", "text": "Cloud computing has completely replaced on-premises hardware at every bank", "score": 0 },
+        { "key": "B", "text": "Banks balance cloud scalability with regulatory safeguards through hybrid architectures", "score": 5 },
+        { "key": "C", "text": "Regulators prohibit any financial institution from using customer portals", "score": 0 },
+        { "key": "D", "text": "Analytics dashboards require physical mainframes to operate", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Paragraf menjelaskan manfaat skalabilitas cloud, kekhawatiran regulasi, dan solusi arsitektur hibrida yang dipilih bank.",
+      "tags": ["toefl", "reading", "main-idea"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_cloud_fintech_2026",
+      "subtopic": "Factual Detail",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "According to the passage, where do most established lenders typically keep sensitive ledger records?",
+      "options": [
+        { "key": "A", "text": "On public social media platforms", "score": 0 },
+        { "key": "B", "text": "On-premises", "score": 5 },
+        { "key": "C", "text": "In third-party marketing tools", "score": 0 },
+        { "key": "D", "text": "On customer smartphones", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kalimat terakhir menyatakan bank mapan menjaga sensitive ledger records secara on-premises.",
+      "tags": ["toefl", "reading", "detail"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_cloud_fintech_2026",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The word \"oversight\" in the passage is closest in meaning to...",
+      "options": [
+        { "key": "A", "text": "supervision", "score": 5 },
+        { "key": "B", "text": "abandonment", "score": 0 },
+        { "key": "C", "text": "expansion", "score": 0 },
+        { "key": "D", "text": "replacement", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Dalam konteks regulasi ('require strict oversight'), 'oversight' berarti pengawasan (supervision).",
+      "tags": ["toefl", "reading", "vocabulary"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_cloud_fintech_2026",
+      "subtopic": "Inference",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Which of the following can be inferred about elastic cloud platforms?",
+      "options": [
+        { "key": "A", "text": "They help banks handle sudden spikes in transaction traffic quickly", "score": 5 },
+        { "key": "B", "text": "They eliminate all encryption requirements", "score": 0 },
+        { "key": "C", "text": "They operate without internet connectivity", "score": 0 },
+        { "key": "D", "text": "They are illegal in all jurisdictions", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Teks menyebut bank dapat menambah kapasitas komputasi dalam hitungan menit saat periode transaksi puncak.",
+      "tags": ["toefl", "reading", "inference"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_cloud_fintech_2026",
+      "subtopic": "Negative Factual Detail",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Which of the following is NOT mentioned as a regulatory concern in the passage?",
+      "options": [
+        { "key": "A", "text": "Data residency", "score": 0 },
+        { "key": "B", "text": "Third-party vendor concentration risk", "score": 0 },
+        { "key": "C", "text": "Encryption key ownership", "score": 0 },
+        { "key": "D", "text": "Branch office architecture design", "score": 5 }
+      ],
+      "correct_key": "D",
+      "explanation": "Tiga hal yang disebutkan adalah data residency, vendor concentration risk, dan encryption key ownership — bukan desain arsitektur kantor cabang.",
+      "tags": ["toefl", "reading"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_mangrove_2026",
+      "subtopic": "Factual Detail",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Where do mangrove forests store the majority of their carbon?",
+      "options": [
+        { "key": "A", "text": "In their leaves only", "score": 0 },
+        { "key": "B", "text": "Underground in waterlogged soils", "score": 5 },
+        { "key": "C", "text": "Inside coral reefs", "score": 0 },
+        { "key": "D", "text": "Above the cloud layer", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Teks menyatakan mangrove menyimpan mayoritas karbon di bawah tanah pada tanah tergenang air yang memperlambat dekomposisi.",
+      "tags": ["toefl", "reading"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_mangrove_2026",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The word \"dissipate\" in the passage is closest in meaning to...",
+      "options": [
+        { "key": "A", "text": "weaken and disperse", "score": 5 },
+        { "key": "B", "text": "intensify rapidly", "score": 0 },
+        { "key": "C", "text": "freeze", "score": 0 },
+        { "key": "D", "text": "measure", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Sistem akar mangrove memecah/melemahkan energi gelombang ('dissipate wave energy') sehingga melindungi pantai.",
+      "tags": ["toefl", "reading", "vocabulary"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_mangrove_2026",
+      "subtopic": "Comparison",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "According to researchers cited in the passage, how does mangrove carbon storage compare to tropical rainforests?",
+      "options": [
+        { "key": "A", "text": "Up to four times greater per hectare", "score": 5 },
+        { "key": "B", "text": "Roughly half as much per hectare", "score": 0 },
+        { "key": "C", "text": "Identical across all ecosystems", "score": 0 },
+        { "key": "D", "text": "Only effective in desert regions", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Satu hektare hutan mangrove utuh dapat menyimpan hingga empat kali lebih banyak karbon dibanding hutan hujan tropis.",
+      "tags": ["toefl", "reading"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_mangrove_2026",
+      "subtopic": "Factual Detail",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Besides climate mitigation and storm protection, what additional role do mangrove roots serve?",
+      "options": [
+        { "key": "A", "text": "Nurseries for commercial fish species", "score": 5 },
+        { "key": "B", "text": "Generating solar electricity", "score": 0 },
+        { "key": "C", "text": "Desalinating drinking water for inland cities", "score": 0 },
+        { "key": "D", "text": "Preventing earthquakes", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Bagian akhir teks menyebutkan akar mangrove menjadi tempat berkembang biak (nurseries) bagi spesies ikan komersial.",
+      "tags": ["toefl", "reading"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_mangrove_2026",
+      "subtopic": "Pronoun Reference",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "In the last sentence, the word \"their\" in \"their tangled root systems\" refers to...",
+      "options": [
+        { "key": "A", "text": "coastal communities", "score": 0 },
+        { "key": "B", "text": "mangroves", "score": 5 },
+        { "key": "C", "text": "researchers", "score": 0 },
+        { "key": "D", "text": "commercial fish species", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "'Their tangled root systems' merujuk pada sistem akar jalin-menjalin milik hutan mangrove.",
+      "tags": ["toefl", "reading", "reference"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Short Conversation",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Man: Are we still holding the design review in Conference Room 3? Woman: Actually, the air conditioning broke down there this morning, so Facilities moved us to the auditorium across the hall.",
+      "prompt": "Where will the design review take place?",
+      "options": [
+        { "key": "A", "text": "In Conference Room 3", "score": 0 },
+        { "key": "B", "text": "In the auditorium across the hall", "score": 5 },
+        { "key": "C", "text": "At a local coffee shop", "score": 0 },
+        { "key": "D", "text": "It has been canceled until next week", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Wanita tersebut menjelaskan rapat dipindahkan ke auditorium di seberang lorong karena AC Ruang Konferensi 3 rusak.",
+      "tags": ["toefl", "listening"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Idiomatic Expression",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Woman: Did you finish rewriting that legacy billing script before the deadline? Man: Barely! I had to burn the midnight oil, but it finally passed every test case this morning.",
+      "prompt": "What does the man mean when he says he had to \"burn the midnight oil\"?",
+      "options": [
+        { "key": "A", "text": "He worked very late into the night", "score": 5 },
+        { "key": "B", "text": "He turned off the server room lights", "score": 0 },
+        { "key": "C", "text": "He delegated the script to a coworker", "score": 0 },
+        { "key": "D", "text": "He deleted the billing database", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Idiom 'burn the midnight oil' berarti bekerja atau belajar hingga larut malam.",
+      "tags": ["toefl", "listening", "idiom"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Implied Meaning",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Man: I heard the bank is hiring twelve new data engineers this quarter. Woman: Don't get your hopes up too fast—HR told me most of those roles are reserved for internal transfers first.",
+      "prompt": "What does the woman imply?",
+      "options": [
+        { "key": "A", "text": "External applicants may face limited openings", "score": 5 },
+        { "key": "B", "text": "The bank has canceled all technology projects", "score": 0 },
+        { "key": "C", "text": "She wants to resign from HR", "score": 0 },
+        { "key": "D", "text": "Data engineers are no longer needed", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Sebagian besar posisi diprioritaskan untuk transfer internal, artinya peluang bagi pelamar luar kemungkinan terbatas.",
+      "tags": ["toefl", "listening", "inference"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Short Conversation",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Woman: Should I print fifty copies of the quarterly slides? Man: Let's save paper this time. Just upload the PDF to the shared folder and share the link before we start.",
+      "prompt": "What does the man suggest?",
+      "options": [
+        { "key": "A", "text": "Printing a hundred copies instead", "score": 0 },
+        { "key": "B", "text": "Sharing a digital PDF link rather than printing copies", "score": 5 },
+        { "key": "C", "text": "Postponing the quarterly presentation", "score": 0 },
+        { "key": "D", "text": "Sending the slides by postal mail", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pria tersebut menyarankan menghemat kertas dengan mengunggah PDF ke folder bersama dan membagikan tautannya.",
+      "tags": ["toefl", "listening"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Short Conversation",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Man: Why didn't you join the lunch seminar on database indexing? Woman: I really wanted to, but the production cluster threw an alert right at noon and I had to stay on call.",
+      "prompt": "Why did the woman miss the seminar?",
+      "options": [
+        { "key": "A", "text": "She forgot the room number", "score": 0 },
+        { "key": "B", "text": "She had to handle a production alert", "score": 5 },
+        { "key": "C", "text": "She already mastered the topic", "score": 0 },
+        { "key": "D", "text": "She was out of town on vacation", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Ia tidak hadir karena harus memantau dan menangani peringatan gangguan di cluster produksi saat jam makan siang.",
+      "tags": ["toefl", "listening"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Mini-Talk",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Speaker: Attention all passengers on the airport shuttle bus. Due to road maintenance near Terminal 2, our next stop will be the South Parking Plaza. Passengers heading to Terminal 2 can take the covered walkway located directly behind the plaza, which takes approximately four minutes on foot.",
+      "prompt": "How can passengers reach Terminal 2 after exiting at South Parking Plaza?",
+      "options": [
+        { "key": "A", "text": "By taking a train downstairs", "score": 0 },
+        { "key": "B", "text": "By using the covered walkway behind the plaza", "score": 5 },
+        { "key": "C", "text": "By waiting two hours on the bus", "score": 0 },
+        { "key": "D", "text": "By crossing the highway directly", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pembicara mengarahkan penumpang berjalan melalui lorong beratap (covered walkway) di belakang plaza sekitar 4 menit.",
+      "tags": ["toefl", "listening", "mini-talk"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Academic Mini-Talk",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Professor: Today we will compare fiscal policy and monetary policy. Remember, fiscal policy is managed by the government through taxation and public spending, whereas monetary policy is conducted by the central bank, usually by adjusting benchmark interest rates and reserve requirements.",
+      "prompt": "Who typically conducts monetary policy according to the professor?",
+      "options": [
+        { "key": "A", "text": "The central bank", "score": 5 },
+        { "key": "B", "text": "Local retail stores", "score": 0 },
+        { "key": "C", "text": "Private universities", "score": 0 },
+        { "key": "D", "text": "Commercial airlines", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Profesor menyebutkan kebijakan moneter dijalankan oleh bank sentral melalui suku bunga acuan dan cadangan wajib.",
+      "tags": ["toefl", "listening", "lecture"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Short Conversation",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Woman: Have you read the candidate's portfolio yet? Man: Yes, her backend projects are impressive, though we should ask her more about system monitoring during the interview tomorrow.",
+      "prompt": "What does the man suggest asking during tomorrow's interview?",
+      "options": [
+        { "key": "A", "text": "About her favorite vacation spots", "score": 0 },
+        { "key": "B", "text": "About her experience with system monitoring", "score": 5 },
+        { "key": "C", "text": "About relocating to another continent", "score": 0 },
+        { "key": "D", "text": "About her high school grades", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pria tersebut mengusulkan menggali topik system monitoring saat wawancara esok hari.",
+      "tags": ["toefl", "listening"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Idiomatic Expression",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Man: I'm nervous about giving the presentation to the executive board. Woman: Take a deep breath—you know the numbers inside out. You're going to ace it.",
+      "prompt": "What does the woman mean by \"you know the numbers inside out\"?",
+      "options": [
+        { "key": "A", "text": "He memorized only the first slide", "score": 0 },
+        { "key": "B", "text": "He understands the data very thoroughly", "score": 5 },
+        { "key": "C", "text": "He forgot to calculate the total", "score": 0 },
+        { "key": "D", "text": "He printed the wrong spreadsheet", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Idiom 'know something inside out' berarti menguasai sesuatu dengan sangat mendalam.",
+      "tags": ["toefl", "listening", "idiom"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Next Action",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "audio_script": "Woman: The projector isn't recognizing my laptop HDMI cable. Man: Try using the USB-C adapter in the top drawer right next to the whiteboard.",
+      "prompt": "What will the woman probably do next?",
+      "options": [
+        { "key": "A", "text": "Look for the USB-C adapter in the top drawer", "score": 5 },
+        { "key": "B", "text": "Restart the building's electricity", "score": 0 },
+        { "key": "C", "text": "Leave the office immediately", "score": 0 },
+        { "key": "D", "text": "Paint the whiteboard blue", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Respon wajar berikutnya adalah mencoba adaptor USB-C di laci atas dekat papan tulis seperti saran rekannya.",
+      "tags": ["toefl", "listening"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_ai_workplace_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"Workplace automation is changing technical engineering roles faster than administrative roles.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 0 },
+        { "key": "B", "text": "FALSE", "score": 5 },
+        { "key": "C", "text": "NOT GIVEN", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "FALSE — kalimat pertama menyatakan otomatisasi mengubah peran administratif jauh lebih cepat dibanding peran teknis engineering.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_ai_workplace_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"Companies that invest at least 3 percent of annual payroll in reskilling reported higher retention rates.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 5 },
+        { "key": "B", "text": "FALSE", "score": 0 },
+        { "key": "C", "text": "NOT GIVEN", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TRUE — sesuai langsung dengan temuan survei atas 420 perusahaan menengah.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_ai_workplace_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"All 420 surveyed firms were headquartered in Singapore.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 0 },
+        { "key": "B", "text": "FALSE", "score": 0 },
+        { "key": "C", "text": "NOT GIVEN", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "NOT GIVEN — teks hanya menyebut studi regional Asia Tenggara tanpa merinci lokasi kantor pusat perusahaan.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_ai_workplace_2026",
+      "subtopic": "Short Answer Completion",
+      "difficulty": "easy",
+      "question_type": "short_answer",
+      "source_batch": "bank-english-2026",
+      "prompt": "How many mid-sized firms participated in the survey mentioned in the passage? (Write the number only)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": { "acceptedTexts": ["420"] },
+      "explanation": "Teks menyebutkan 'Surveys across 420 mid-sized firms'.",
+      "tags": ["ielts", "short-answer"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_ai_workplace_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"Smaller enterprises always find it easy to rapidly transition workers using internal training centers.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 0 },
+        { "key": "B", "text": "FALSE", "score": 5 },
+        { "key": "C", "text": "NOT GIVEN", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "FALSE — peneliti justru memperingatkan perusahaan kecil sering kekurangan infrastruktur pelatihan untuk transisi cepat.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_transit_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"Constructing a BRT corridor is generally far less expensive than building an underground metro line.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 5 },
+        { "key": "B", "text": "FALSE", "score": 0 },
+        { "key": "C", "text": "NOT GIVEN", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TRUE — biaya pembangunan BRT rata-rata sekitar sepersepuluh (one-tenth) dari jalur kereta bawah tanah.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_transit_2026",
+      "subtopic": "Short Answer Completion",
+      "difficulty": "medium",
+      "question_type": "short_answer",
+      "source_batch": "bank-english-2026",
+      "prompt": "By what percentage did average commute times drop along upgraded pilot routes? (Write the number only)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": { "acceptedTexts": ["28", "28%"] },
+      "explanation": "Survei mencatat penurunan rata-rata waktu tempuh sebesar 28 persen.",
+      "tags": ["ielts", "short-answer"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_transit_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"Heavy rainfall never affects BRT schedule reliability.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 0 },
+        { "key": "B", "text": "FALSE", "score": 5 },
+        { "key": "C", "text": "NOT GIVEN", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "FALSE — teks menyebut penegakan jalur khusus tidak konsisten saat hujan deras sehingga kadang mengganggu ketepatan jadwal.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_transit_2026",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"All BRT buses mentioned in the passage are powered by hydrogen fuel cells.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 0 },
+        { "key": "B", "text": "FALSE", "score": 0 },
+        { "key": "C", "text": "NOT GIVEN", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "NOT GIVEN — jenis bahan bakar atau mesin bus tidak dibahas sama sekali di teks.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_transit_2026",
+      "subtopic": "Short Answer Completion",
+      "difficulty": "easy",
+      "question_type": "short_answer",
+      "source_batch": "bank-english-2026",
+      "prompt": "How many pilot cities were included in the independent passenger surveys? (Write one word or number)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": { "acceptedTexts": ["3", "three"] },
+      "explanation": "Teks menyebut 'Independent passenger surveys in three pilot cities'.",
+      "tags": ["ielts", "short-answer"]
+    },
+    {
+      "module": "toeic-business",
+      "passage_id": "toeic_vendor_email_2026",
+      "subtopic": "Reading Business Email",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Why was the shipment date moved to Thursday, October 8?",
+      "options": [
+        { "key": "A", "text": "The server racks failed factory inspection", "score": 0 },
+        { "key": "B", "text": "Because of brief port congestion", "score": 5 },
+        { "key": "C", "text": "The buyer reduced the order quantity", "score": 0 },
+        { "key": "D", "text": "The warehouse was closed permanently", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Email menyatakan keterlambatan pengiriman disebabkan oleh kepadatan singkat di pelabuhan (port congestion).",
+      "tags": ["toeic", "email"]
+    },
+    {
+      "module": "toeic-business",
+      "passage_id": "toeic_vendor_email_2026",
+      "subtopic": "Reading Business Email",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "What did the supplier offer to compensate for the two-day delay?",
+      "options": [
+        { "key": "A", "text": "A 50% refund on the entire order", "score": 0 },
+        { "key": "B", "text": "Waiving the express unloading fee", "score": 5 },
+        { "key": "C", "text": "Four extra server racks for free", "score": 0 },
+        { "key": "D", "text": "A one-year warranty extension", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Vendor menghapus biaya bongkar muat ekspres (express unloading fee) sebagai kompensasi.",
+      "tags": ["toeic", "email"]
+    },
+    {
+      "module": "toeic-business",
+      "passage_id": "toeic_training_notice_2026",
+      "subtopic": "Reading Notice",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "What should participants bring to the Friday workshop?",
+      "options": [
+        { "key": "A", "text": "Printed bank statements", "score": 0 },
+        { "key": "B", "text": "Their company-issued laptops", "score": 5 },
+        { "key": "C", "text": "Two passport photographs", "score": 0 },
+        { "key": "D", "text": "Personal USB drives", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pengumuman meminta peserta membawa laptop kantor untuk menyelesaikan latihan interaktif singkat.",
+      "tags": ["toeic", "notice"]
+    },
+    {
+      "module": "toeic-business",
+      "passage_id": "toeic_training_notice_2026",
+      "subtopic": "Reading Notice",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "How can an employee with a conflicting client meeting attend the workshop instead?",
+      "options": [
+        { "key": "A", "text": "By skipping the training completely", "score": 0 },
+        { "key": "B", "text": "By registering for the recorded online session before November 18", "score": 5 },
+        { "key": "C", "text": "By sending a family member in their place", "score": 0 },
+        { "key": "D", "text": "By paying a rescheduling fee", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Peserta yang berhalangan dapat mendaftar sesi daring rekaman melalui email sebelum 18 November.",
+      "tags": ["toeic", "notice"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Word Forms",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Our customer support team responds to urgent inquiries very _____.",
+      "options": [
+        { "key": "A", "text": "prompt", "score": 0 },
+        { "key": "B", "text": "promptly", "score": 5 },
+        { "key": "C", "text": "promptness", "score": 0 },
+        { "key": "D", "text": "prompted", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Diperlukan adverb ('promptly') untuk menerangkan kata kerja 'responds'.",
+      "tags": ["toeic", "word-form"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Business Vocabulary",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Employees wishing to request travel _____ must attach all original receipts to the portal.",
+      "options": [
+        { "key": "A", "text": "reimbursement", "score": 5 },
+        { "key": "B", "text": "resignation", "score": 0 },
+        { "key": "C", "text": "retirement", "score": 0 },
+        { "key": "D", "text": "relocation fee waiver", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "'Reimbursement' adalah istilah bisnis resmi untuk penggantian biaya perjalanan atau pengeluaran kantor.",
+      "tags": ["toeic", "vocabulary"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Business Grammar",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Please review the attached contract carefully _____ signing the final page.",
+      "options": [
+        { "key": "A", "text": "before", "score": 5 },
+        { "key": "B", "text": "until to", "score": 0 },
+        { "key": "C", "text": "during", "score": 0 },
+        { "key": "D", "text": "although", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Preposisi waktu 'before' diikuti gerund ('signing') dan tepat secara makna bisnis.",
+      "tags": ["toeic", "grammar"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Business Grammar",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "Because the quarterly audit starts next week, all department heads are asked to keep their records _____.",
+      "options": [
+        { "key": "A", "text": "accessible", "score": 5 },
+        { "key": "B", "text": "access", "score": 0 },
+        { "key": "C", "text": "accessedly", "score": 0 },
+        { "key": "D", "text": "accessing", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Pola 'keep + object + adjective' membutuhkan kata sifat 'accessible' (mudah diakses).",
+      "tags": ["toeic", "word-form"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Prepositions",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The board meeting has been postponed _____ Monday afternoon due to scheduling conflicts.",
+      "options": [
+        { "key": "A", "text": "until", "score": 5 },
+        { "key": "B", "text": "at", "score": 0 },
+        { "key": "C", "text": "of", "score": 0 },
+        { "key": "D", "text": "from", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "'Postponed until [time]' adalah kolokasi standar untuk menunda acara hingga waktu tertentu.",
+      "tags": ["toeic", "preposition"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Business Vocabulary",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-english-2026",
+      "prompt": "The updated payment terms will take _____ on the first day of the next fiscal year.",
+      "options": [
+        { "key": "A", "text": "affect", "score": 0 },
+        { "key": "B", "text": "effect", "score": 5 },
+        { "key": "C", "text": "effective", "score": 0 },
+        { "key": "D", "text": "effectively", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Idiom bisnis 'take effect' berarti mulai berlaku secara resmi.",
+      "tags": ["toeic", "vocabulary"]
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "passages": [],
+  "questions": [
+    {
+      "module": "it-sql",
+      "subtopic": "HAVING vs WHERE",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "code_snippet": "SELECT cabang_id, SUM(nominal) AS total\nFROM transaksi\nWHERE status = 'SUCCESS'\nGROUP BY cabang_id\nHAVING SUM(nominal) > 100000000;",
+      "prompt": "Apa perbedaan utama fungsi klausa WHERE dan HAVING pada query SQL di atas?",
+      "options": [
+        { "key": "A", "text": "WHERE menyaring baris sebelum pengelompokan, sedangkan HAVING menyaring hasil setelah GROUP BY", "score": 5 },
+        { "key": "B", "text": "HAVING selalu dieksekusi sebelum WHERE", "score": 0 },
+        { "key": "C", "text": "WHERE hanya boleh dipakai pada kolom angka", "score": 0 },
+        { "key": "D", "text": "Keduanya identik dan dapat ditukar tanpa syarat", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "WHERE memfilter baris individu sebelum agregasi, sedangkan HAVING memfilter kelompok (group) berdasarkan hasil fungsi agregat seperti SUM() atau COUNT().",
+      "tags": ["sql", "group-by", "having"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Window Functions",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "code_snippet": "SELECT nama, gaji,\n  RANK() OVER (ORDER BY gaji DESC) AS r,\n  DENSE_RANK() OVER (ORDER BY gaji DESC) AS dr\nFROM pegawai;",
+      "prompt": "Jika dua pegawai teratas sama-sama bergaji 20 juta dan pegawai ketiga bergaji 15 juta, berapa nilai r (RANK) dan dr (DENSE_RANK) untuk pegawai ketiga?",
+      "options": [
+        { "key": "A", "text": "r = 2, dr = 2", "score": 0 },
+        { "key": "B", "text": "r = 3, dr = 2", "score": 5 },
+        { "key": "C", "text": "r = 3, dr = 3", "score": 0 },
+        { "key": "D", "text": "r = 2, dr = 3", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "RANK() melompati angka peringkat setelah seri (1, 1, 3), sedangkan DENSE_RANK() tidak melompati angka (1, 1, 2).",
+      "tags": ["sql", "window-function"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Window Functions",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Keunggulan utama SQL Window Function dibandingkan GROUP BY adalah...",
+      "options": [
+        { "key": "A", "text": "Menghitung agregasi atau peringkat tanpa menggabungkan/menghilangkan identitas tiap baris asli", "score": 5 },
+        { "key": "B", "text": "Menghapus seluruh duplikat tabel secara permanen", "score": 0 },
+        { "key": "C", "text": "Menggantikan kebutuhan primary key", "score": 0 },
+        { "key": "D", "text": "Selalu berjalan tanpa memindai data", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Window function (OVER (...)) mempertahankan seluruh baris individual sambil menyertakan perhitungan analitik seperti running total, lag/lead, atau ranking.",
+      "tags": ["sql", "window-function"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Isolation Levels",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Apa transaction isolation level bawaan (default) pada PostgreSQL?",
+      "options": [
+        { "key": "A", "text": "Read Uncommitted", "score": 0 },
+        { "key": "B", "text": "Read Committed", "score": 5 },
+        { "key": "C", "text": "Repeatable Read", "score": 0 },
+        { "key": "D", "text": "Serializable", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "PostgreSQL menggunakan Read Committed sebagai default isolation level sehingga dirty read selalu dicegah.",
+      "tags": ["sql", "postgresql", "isolation"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Isolation Levels",
+      "difficulty": "hard",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Isolation level tertinggi yang menjamin hasil eksekusi transaksi konkuren setara dengan eksekusi berurutan (serial) pada PostgreSQL menggunakan SSI adalah...",
+      "options": [
+        { "key": "A", "text": "Read Uncommitted", "score": 0 },
+        { "key": "B", "text": "Read Committed", "score": 0 },
+        { "key": "C", "text": "Serializable", "score": 5 },
+        { "key": "D", "text": "Snapshot Only", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Serializable (di PostgreSQL memakai Serializable Snapshot Isolation / SSI) mencegah anomali write skew dan seluruh anomali konkurensi.",
+      "tags": ["sql", "isolation", "acid"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Indexing",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Pada composite B-Tree index (cabang_id, tanggal), query mana yang paling optimal memanfaatkan index tersebut (aturan leftmost prefix)?",
+      "options": [
+        { "key": "A", "text": "WHERE tanggal = '2026-01-01' saja", "score": 0 },
+        { "key": "B", "text": "WHERE cabang_id = 10 AND tanggal = '2026-01-01'", "score": 5 },
+        { "key": "C", "text": "WHERE keterangan LIKE '%transfer%'", "score": 0 },
+        { "key": "D", "text": "WHERE LOWER(keterangan) = 'lunas'", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Composite B-Tree index diurutkan dari kolom paling kiri (cabang_id terlebih dahulu, lalu tanggal).",
+      "tags": ["sql", "index"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Indexing Trade-off",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Dampak negatif dari membuat terlalu banyak index pada satu tabel dengan trafik transaksi tulis tinggi adalah...",
+      "options": [
+        { "key": "A", "text": "Operasi INSERT, UPDATE, dan DELETE melambat serta penggunaan ruang disk meningkat", "score": 5 },
+        { "key": "B", "text": "Operasi SELECT tidak bisa memakai WHERE lagi", "score": 0 },
+        { "key": "C", "text": "Primary key otomatis terhapus", "score": 0 },
+        { "key": "D", "text": "Foreign key menjadi tidak valid", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Setiap perubahan data harus memperbarui seluruh index terkait sehingga beban tulis dan ukuran penyimpanan bertambah.",
+      "tags": ["sql", "index"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Normalisasi",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Sebuah tabel transaksi menyimpan kode_cabang dan juga nama_cabang serta alamat_cabang. Menghilangkan ketergantungan transitif tersebut adalah syarat mencapai...",
+      "options": [
+        { "key": "A", "text": "1NF", "score": 0 },
+        { "key": "B", "text": "3NF (Third Normal Form)", "score": 5 },
+        { "key": "C", "text": "Denormalisasi penuh", "score": 0 },
+        { "key": "D", "text": "Star Schema OLAP", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "3NF mensyaratkan tabel sudah 2NF dan tidak ada atribut non-kunci yang bergantung secara transitif pada atribut non-kunci lainnya.",
+      "tags": ["sql", "normalisasi"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "JOIN & Set Operations",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Apa perbedaan antara UNION dan UNION ALL?",
+      "options": [
+        { "key": "A", "text": "UNION menghapus baris duplikat (lebih lambat), sedangkan UNION ALL mempertahankan seluruh baris termasuk duplikat", "score": 5 },
+        { "key": "B", "text": "UNION hanya menggabungkan kolom, bukan baris", "score": 0 },
+        { "key": "C", "text": "UNION ALL wajib memiliki foreign key", "score": 0 },
+        { "key": "D", "text": "UNION tidak memerlukan jumlah kolom yang sama", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "UNION melakukan deduplikasi implisit seperti DISTINCT, sedangkan UNION ALL langsung menggabungkan hasil sehingga lebih cepat bila tidak perlu deduplikasi.",
+      "tags": ["sql", "union"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "NULL Handling",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Fungsi SQL standar yang paling tepat untuk mengganti nilai NULL menjadi 0 pada hasil perhitungan saldo adalah...",
+      "options": [
+        { "key": "A", "text": "COALESCE(saldo, 0)", "score": 5 },
+        { "key": "B", "text": "saldo = NULL", "score": 0 },
+        { "key": "C", "text": "DISTINCT(saldo, 0)", "score": 0 },
+        { "key": "D", "text": "HAVING(saldo, 0)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "COALESCE mengembalikan argumen non-NULL pertama dari daftar argumennya.",
+      "tags": ["sql", "coalesce"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "DDL & Data Safety",
+      "difficulty": "easy",
+      "question_type": "multi_select",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Pilih DUA pernyataan yang benar mengenai perintah DELETE dan TRUNCATE:",
+      "options": [
+        { "key": "A", "text": "DELETE dapat memakai klausa WHERE untuk menghapus baris tertentu", "score": 0 },
+        { "key": "B", "text": "TRUNCATE menghapus seluruh isi tabel dengan cepat tanpa filter WHERE", "score": 0 },
+        { "key": "C", "text": "TRUNCATE hanya menghapus satu baris teratas", "score": 0 },
+        { "key": "D", "text": "DELETE selalu menghapus definisi struktur kolom tabel", "score": 0 }
+      ],
+      "correct_key": null,
+      "answer_meta": { "acceptedKeys": ["A", "B"] },
+      "explanation": "DELETE memproses baris per baris dan mendukung WHERE, sedangkan TRUNCATE mengosongkan seluruh tabel secara efisien (dan struktur tabel tetap utuh).",
+      "tags": ["sql", "ddl", "dml"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Query Optimization",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Perintah PostgreSQL untuk memeriksa rencana eksekusi query sekaligus waktu aktual eksekusinya adalah...",
+      "options": [
+        { "key": "A", "text": "EXPLAIN ANALYZE", "score": 5 },
+        { "key": "B", "text": "SHOW TABLES", "score": 0 },
+        { "key": "C", "text": "DESCRIBE INDEX", "score": 0 },
+        { "key": "D", "text": "VACUUM QUERY", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "EXPLAIN hanya menampilkan estimasi planner, sedangkan EXPLAIN ANALYZE benar-benar mengeksekusi query dan menampilkan metrik aktual.",
+      "tags": ["sql", "postgresql", "explain"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "OWASP Top 10 (2025)",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Pada daftar OWASP Top 10 (edisi 2025), risiko keamanan nomor satu (A01) yang terjadi ketika pengguna dapat mengakses data milik pengguna lain karena tidak ada pengecekan otorisasi disebut...",
+      "options": [
+        { "key": "A", "text": "Broken Access Control", "score": 5 },
+        { "key": "B", "text": "Weak Wi-Fi Signal", "score": 0 },
+        { "key": "C", "text": "DNS Propagation Delay", "score": 0 },
+        { "key": "D", "text": "Missing Favicon", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "A01: Broken Access Control (termasuk IDOR) tetap berada di puncak risiko OWASP Top 10 2025.",
+      "tags": ["security", "owasp"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "OWASP & XSS",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Mitigasi utama untuk mencegah serangan Cross-Site Scripting (XSS) di aplikasi web adalah...",
+      "options": [
+        { "key": "A", "text": "Melakukan context-aware output encoding/escaping, sanitasi HTML, dan menerapkan Content-Security-Policy (CSP)", "score": 5 },
+        { "key": "B", "text": "Mengganti database dari MySQL ke PostgreSQL", "score": 0 },
+        { "key": "C", "text": "Menambah kapasitas RAM server", "score": 0 },
+        { "key": "D", "text": "Menonaktifkan HTTPS pada halaman login", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "XSS dicegah dengan tidak merender input tak terpercaya sebagai HTML/JS mentah, melakukan sanitasi, serta memperketat CSP.",
+      "tags": ["security", "xss", "owasp"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Password Hashing",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Algoritma mana yang paling direkomendasikan untuk menyimpan hash kata sandi pengguna di database produksi?",
+      "options": [
+        { "key": "A", "text": "MD5 tanpa salt", "score": 0 },
+        { "key": "B", "text": "SHA-1 cepat", "score": 0 },
+        { "key": "C", "text": "Argon2id atau bcrypt dengan salt unik per pengguna", "score": 5 },
+        { "key": "D", "text": "Base64 encoding", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Algoritma hashing khusus password (Argon2id/bcrypt/scrypt) sengaja dirancang lambat dan memory-hard untuk menahan serangan brute-force GPU.",
+      "tags": ["security", "cryptography"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Enkripsi vs Hashing",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Perbedaan mendasar antara enkripsi (encryption) dan hashing adalah...",
+      "options": [
+        { "key": "A", "text": "Enkripsi bersifat dua arah (bisa didekripsi dengan kunci), sedangkan hashing bersifat satu arah", "score": 5 },
+        { "key": "B", "text": "Hashing bisa dikembalikan ke teks asli tanpa kunci", "score": 0 },
+        { "key": "C", "text": "Enkripsi hanya menghasilkan angka biner sepanjang 4 bit", "score": 0 },
+        { "key": "D", "text": "Keduanya sama persis dan hanya beda istilah", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Enkripsi (AES/RSA) dirancang untuk dikembalikan menjadi plaintext memakai kunci, sedangkan cryptographic hash (SHA-256) tidak dapat dibalik.",
+      "tags": ["security", "cryptography"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Jaringan TCP vs UDP",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Mengapa protokol TCP lebih cocok digunakan untuk transaksi transfer perbankan dibanding UDP?",
+      "options": [
+        { "key": "A", "text": "TCP bersifat connection-oriented dengan jaminan urutan dan pengiriman ulang paket yang hilang", "score": 5 },
+        { "key": "B", "text": "UDP selalu mengenkripsi data secara bawaan", "score": 0 },
+        { "key": "C", "text": "TCP tidak memerlukan alamat IP", "score": 0 },
+        { "key": "D", "text": "UDP hanya bekerja di dalam kabel USB", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "TCP menjamin keandalan (reliability), pengecekan error, dan urutan paket melalui three-way handshake serta acknowledgment.",
+      "tags": ["network", "tcp-udp"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Model OSI",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Protokol HTTP/HTTPS dan DNS bekerja pada layer ke berapa dalam model OSI?",
+      "options": [
+        { "key": "A", "text": "Layer 2 (Data Link)", "score": 0 },
+        { "key": "B", "text": "Layer 3 (Network)", "score": 0 },
+        { "key": "C", "text": "Layer 4 (Transport)", "score": 0 },
+        { "key": "D", "text": "Layer 7 (Application)", "score": 5 }
+      ],
+      "correct_key": "D",
+      "explanation": "HTTP, HTTPS, DNS, dan SMTP berada di Layer 7 (Application). IP berada di Layer 3, sedangkan TCP/UDP di Layer 4.",
+      "tags": ["network", "osi"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Subnetting CIDR",
+      "difficulty": "medium",
+      "question_type": "short_answer",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Berapa jumlah alamat IP host yang dapat digunakan (usable hosts) pada subnet IPv4 /26? (Ketik angkanya saja)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": { "acceptedTexts": ["62"] },
+      "explanation": "Subnet /26 menyisakan 32 − 26 = 6 bit host → 2⁶ = 64 total alamat. Dikurangi 2 (network & broadcast) = 62 usable hosts.",
+      "tags": ["network", "subnetting"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Cookie & Session Security",
+      "difficulty": "medium",
+      "question_type": "multi_select",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Pilih DUA atribut cookie sesi yang wajib diaktifkan di lingkungan produksi untuk memitigasi pencurian sesi:",
+      "options": [
+        { "key": "A", "text": "HttpOnly (mencegah akses cookie lewat document.cookie JavaScript)", "score": 0 },
+        { "key": "B", "text": "Secure (cookie hanya dikirim melalui koneksi HTTPS)", "score": 0 },
+        { "key": "C", "text": "Simpan password asli user di dalam cookie tanpa enkripsi", "score": 0 },
+        { "key": "D", "text": "Matikan SameSite agar semua domain bebas mengirim request lintas situs", "score": 0 }
+      ],
+      "correct_key": null,
+      "answer_meta": { "acceptedKeys": ["A", "B"] },
+      "explanation": "HttpOnly melindungi dari pencurian via XSS dan Secure mencegah pengiriman lewat HTTP plaintext (ditambah SameSite=Lax/Strict untuk mitigasi CSRF).",
+      "tags": ["security", "session", "cookie"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "CSRF & SSRF",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Serangan di mana penyerang memanipulasi server agar mengirim permintaan HTTP ke endpoint metadata internal cloud (mis. 169.254.169.254) disebut...",
+      "options": [
+        { "key": "A", "text": "SSRF (Server-Side Request Forgery)", "score": 5 },
+        { "key": "B", "text": "Phishing SMS", "score": 0 },
+        { "key": "C", "text": "Defragmentation", "score": 0 },
+        { "key": "D", "text": "Keylogging", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "SSRF mengeksploitasi kemampuan server melakukan request HTTP ke alamat jaringan internal yang tidak dapat diakses langsung oleh penyerang.",
+      "tags": ["security", "ssrf"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Port Umum",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Nomor port standar untuk protokol HTTPS dan SSH berturut-turut adalah...",
+      "options": [
+        { "key": "A", "text": "80 dan 21", "score": 0 },
+        { "key": "B", "text": "443 dan 22", "score": 5 },
+        { "key": "C", "text": "5432 dan 3306", "score": 0 },
+        { "key": "D", "text": "53 dan 25", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "HTTPS berjalan di TCP port 443, SSH di port 22, HTTP di 80, DNS di 53, PostgreSQL di 5432.",
+      "tags": ["network", "ports"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Supply Chain Security",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Pada OWASP Top 10 (2025), risiko akibat penggunaan library pihak ketiga yang disusupi malware atau pipeline CI/CD yang dikompromikan termasuk kategori...",
+      "options": [
+        { "key": "A", "text": "Software Supply Chain Failures (A03)", "score": 5 },
+        { "key": "B", "text": "Hardware Overheating", "score": 0 },
+        { "key": "C", "text": "Responsive Layout Bugs", "score": 0 },
+        { "key": "D", "text": "Low Contrast Font", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "OWASP Top 10 2025 menyoroti Software Supply Chain Failures (dependensi, lockfile, build pipeline) sebagai salah satu ancaman paling kritis.",
+      "tags": ["security", "owasp", "supply-chain"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "Zero Trust & Least Privilege",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Prinsip Principle of Least Privilege (PoLP) dalam manajemen akses TI berarti...",
+      "options": [
+        { "key": "A", "text": "Setiap pengguna atau layanan hanya diberi hak akses minimum yang dibutuhkan untuk menjalankan tugasnya", "score": 5 },
+        { "key": "B", "text": "Semua karyawan magang wajib menjadi super admin produksi", "score": 0 },
+        { "key": "C", "text": "Firewall hanya dinyalakan pada hari libur", "score": 0 },
+        { "key": "D", "text": "Semua microservice memakai satu akun database bersama dengan akses penuh", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Least Privilege membatasi dampak kebocoran kredensial dengan memastikan akun tidak memiliki izin melebihi kebutuhan tugasnya.",
+      "tags": ["security", "iam"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Kompleksitas Big-O",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Berapa kompleksitas waktu rata-rata pencarian nilai berdasarkan key pada Hash Map / Hash Table?",
+      "options": [
+        { "key": "A", "text": "O(1)", "score": 5 },
+        { "key": "B", "text": "O(log n)", "score": 0 },
+        { "key": "C", "text": "O(n)", "score": 0 },
+        { "key": "D", "text": "O(n²)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Dengan fungsi hash yang baik dan distribusi merata, lookup pada Hash Table berlangsung konstan O(1) secara rata-rata.",
+      "tags": ["algoritma", "big-o", "hash-map"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Kompleksitas Sorting",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Berapa kompleksitas waktu kasus terburuk (worst-case) dari algoritma Merge Sort?",
+      "options": [
+        { "key": "A", "text": "O(n)", "score": 0 },
+        { "key": "B", "text": "O(n log n)", "score": 5 },
+        { "key": "C", "text": "O(n²)", "score": 0 },
+        { "key": "D", "text": "O(2ⁿ)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Merge Sort selalu membagi array menjadi dua bagian seimbang (log n tingkat) dan menggabungkannya dalam waktu O(n), sehingga worst-case tetap O(n log n).",
+      "tags": ["algoritma", "sorting"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Struktur Data",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Struktur data yang paling tepat untuk menerapkan fitur 'Undo' pada editor teks (LIFO — Last In, First Out) adalah...",
+      "options": [
+        { "key": "A", "text": "Stack", "score": 5 },
+        { "key": "B", "text": "Queue", "score": 0 },
+        { "key": "C", "text": "Linked List melingkar", "score": 0 },
+        { "key": "D", "text": "Graph tak berarah", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Aksi terakhir yang dilakukan harus dibatalkan terlebih dahulu — cocok dengan sifat LIFO pada Stack.",
+      "tags": ["struktur-data", "stack"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Struktur Data & Graph",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Untuk menemukan jalur terpendek (jumlah langkah paling sedikit) pada graph tak berbobot, algoritma penelusuran yang tepat adalah...",
+      "options": [
+        { "key": "A", "text": "BFS (Breadth-First Search) menggunakan Queue", "score": 5 },
+        { "key": "B", "text": "Bubble Sort", "score": 0 },
+        { "key": "C", "text": "Binary Search pada array acak", "score": 0 },
+        { "key": "D", "text": "Linear Scan mundur", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "BFS menjelajahi simpul lapis demi lapis dari jarak terdekat sehingga kunjungan pertama ke target pada graph tak berbobot pasti jalur terpendek.",
+      "tags": ["algoritma", "bfs", "graph"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Teorema CAP",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Menurut Teorema CAP pada sistem terdistribusi, ketika terjadi network partition (P), arsitek sistem harus memilih mengorbankan salah satu antara...",
+      "options": [
+        { "key": "A", "text": "Consistency (C) atau Availability (A)", "score": 5 },
+        { "key": "B", "text": "CPU atau RAM", "score": 0 },
+        { "key": "C", "text": "Indexing atau Backup", "score": 0 },
+        { "key": "D", "text": "HTTP atau CSS", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Saat jaringan terputus (partition), sistem hanya dapat menjamin konsistensi ketat (CP) atau ketersediaan respons dari setiap node (AP).",
+      "tags": ["system-design", "cap"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Caching Strategy",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Pada pola caching Cache-Aside (Lazy Loading), apa yang dilakukan aplikasi ketika terjadi cache miss?",
+      "options": [
+        { "key": "A", "text": "Membaca data dari database utama, menyimpannya ke cache (mis. Redis) dengan TTL, lalu mengembalikan ke klien", "score": 5 },
+        { "key": "B", "text": "Langsung menghapus seluruh database utama", "score": 0 },
+        { "key": "C", "text": "Mengembalikan error HTTP 500 permanen", "score": 0 },
+        { "key": "D", "text": "Me-restart server load balancer", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Di pola Cache-Aside, aplikasi bertanggung jawab mengisi cache dari sumber data utama saat cache miss terjadi.",
+      "tags": ["system-design", "caching"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Idempotency API",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Mengapa Idempotency Key sangat penting pada endpoint API transfer dana?",
+      "options": [
+        { "key": "A", "text": "Mencegah pendebetan saldo ganda apabila klien melakukan retry akibat timeout jaringan", "score": 5 },
+        { "key": "B", "text": "Membuat warna tombol UI berubah otomatis", "score": 0 },
+        { "key": "C", "text": "Menggantikan sertifikat TLS", "score": 0 },
+        { "key": "D", "text": "Menghapus histori transaksi setiap malam", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Idempotency memastikan pengiriman request berulang dengan kunci transaksi sama hanya dieksekusi sekali di backend.",
+      "tags": ["system-design", "api", "fintech"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Load Balancing",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Manfaat utama menempatkan Load Balancer di depan beberapa instance server aplikasi adalah...",
+      "options": [
+        { "key": "A", "text": "Mendistribusikan trafik secara merata, meningkatkan skalabilitas horizontal, dan menghindari single point of failure", "score": 5 },
+        { "key": "B", "text": "Menggabungkan semua server menjadi satu hard disk fisik", "score": 0 },
+        { "key": "C", "text": "Menonaktifkan pencatatan log server", "score": 0 },
+        { "key": "D", "text": "Mengurangi jumlah kabel listrik secara otomatis", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Load Balancer membagi request ke server sehat (dengan health check) sehingga sistem tahan gangguan dan mudah di-scale horizontal.",
+      "tags": ["system-design", "load-balancer"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Message Queue",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Kapan sebaiknya menggunakan Message Queue (mis. Kafka/RabbitMQ) dibandingkan pemanggilan HTTP sinkron antar layanan?",
+      "options": [
+        { "key": "A", "text": "Saat memproses tugas asinkron yang berat atau lonjakan trafik seperti kirim notifikasi email, audit log, dan settlement batch", "score": 5 },
+        { "key": "B", "text": "Saat halaman web hanya menampilkan teks statis 1 kalimat", "score": 0 },
+        { "key": "C", "text": "Saat aplikasi tidak memiliki server backend", "score": 0 },
+        { "key": "D", "text": "Untuk menghindari penggunaan memori sama sekali", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Message Queue melakukan decoupling produser dan konsumer serta meredam lonjakan beban (load leveling).",
+      "tags": ["system-design", "queue"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Resilience Pattern",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Fungsi pola Circuit Breaker pada arsitektur microservices adalah...",
+      "options": [
+        { "key": "A", "text": "Memutus sementara panggilan ke layanan hilir yang terus gagal agar kegagalan tidak merembet (cascading failure) ke seluruh sistem", "score": 5 },
+        { "key": "B", "text": "Mematikan aliran listrik gedung data center secara acak", "score": 0 },
+        { "key": "C", "text": "Mengompresi gambar PNG menjadi JPEG", "score": 0 },
+        { "key": "D", "text": "Menggandakan jumlah baris di tabel pengguna", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "Circuit Breaker gagal cepat (fail fast) saat dependensi bermasalah, menjaga stabilitas resource layanan utama, lalu menguji pemulihan secara bertahap (half-open).",
+      "tags": ["system-design", "microservices"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Disaster Recovery",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Dalam Disaster Recovery (DR), batas maksimal waktu sistem boleh tidak tersedia (downtime) sampai layanan kembali pulih disebut...",
+      "options": [
+        { "key": "A", "text": "RTO (Recovery Time Objective)", "score": 5 },
+        { "key": "B", "text": "RPO (Recovery Point Objective)", "score": 0 },
+        { "key": "C", "text": "TTL (Time to Live)", "score": 0 },
+        { "key": "D", "text": "MTU (Maximum Transmission Unit)", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "RTO mengukur durasi maksimal pemulihan layanan (downtime), sedangkan RPO mengukur batas toleransi kehilangan data.",
+      "tags": ["system-design", "dr", "rto"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Rate Limiting",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-teknis-it-2026",
+      "prompt": "Kode status HTTP standar yang dikembalikan API saat klien melampaui batas request (rate limit) adalah...",
+      "options": [
+        { "key": "A", "text": "200 OK", "score": 0 },
+        { "key": "B", "text": "404 Not Found", "score": 0 },
+        { "key": "C", "text": "429 Too Many Requests", "score": 5 },
+        { "key": "D", "text": "502 Bad Gateway", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "HTTP 429 Too Many Requests menandakan klien melewati kuota laju permintaan yang diizinkan dalam jendela waktu tertentu.",
+      "tags": ["system-design", "http", "api"]
+    }
+  ]
+}

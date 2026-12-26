@@ -1,0 +1,437 @@
+{
+  "passages": [],
+  "questions": [
+    {
+      "module": "twk",
+      "subtopic": "Pancasila & Nilai Dasar",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Program pemerintah memperluas layanan BPJS Kesehatan dan akses pendidikan gratis hingga daerah 3T (Tertinggal, Terdepan, Terluar) paling tepat mencerminkan pengamalan Pancasila sila ke-...",
+      "options": [
+        { "key": "A", "text": "Kedua", "score": 0 },
+        { "key": "B", "text": "Ketiga", "score": 0 },
+        { "key": "C", "text": "Keempat", "score": 0 },
+        { "key": "D", "text": "Kelima", "score": 5 },
+        { "key": "E", "text": "Pertama", "score": 0 }
+      ],
+      "correct_key": "D",
+      "explanation": "Pemerataan akses layanan dasar dan kesejahteraan bagi seluruh rakyat Indonesia merupakan perwujudan sila ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia.",
+      "tags": ["pancasila", "sila-5", "twk"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Pancasila & Nilai Dasar",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Dalam musyawarah desa, usulan Anda mengenai pembangunan jalan tidak terpilih karena mayoritas warga lebih memprioritaskan perbaikan saluran irigasi. Sikap yang paling sesuai dengan sila ke-4 Pancasila adalah...",
+      "options": [
+        { "key": "A", "text": "Mengajukan keberatan tertulis ke kecamatan agar usulan tetap dibiayai", "score": 0 },
+        { "key": "B", "text": "Menerima keputusan bersama dengan lapang dada dan ikut menyukseskan pelaksanaannya", "score": 5 },
+        { "key": "C", "text": "Tidak menghadiri kerja bakti karena program bukan pilihan Anda", "score": 0 },
+        { "key": "D", "text": "Mengumpulkan tanda tangan ulang agar dilakukan pemungutan suara kedua", "score": 0 },
+        { "key": "E", "text": "Tetap mendahulukan pembangunan jalan dengan dana pribadi", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Sila ke-4 menekankan penghormatan dan tanggung jawab melaksanakan setiap keputusan yang telah dicapai melalui musyawarah mufakat.",
+      "tags": ["pancasila", "musyawarah"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "UUD 1945 & Lembaga Negara",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Berdasarkan Pasal 24B ayat (1) UUD 1945 hasil amandemen, lembaga yang berwenang mengusulkan pengangkatan hakim agung serta menjaga kehormatan hakim adalah...",
+      "options": [
+        { "key": "A", "text": "Mahkamah Konstitusi", "score": 0 },
+        { "key": "B", "text": "Mahkamah Agung", "score": 0 },
+        { "key": "C", "text": "Komisi Yudisial", "score": 5 },
+        { "key": "D", "text": "Majelis Permusyawaratan Rakyat", "score": 0 },
+        { "key": "E", "text": "Kementerian Hukum", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Pasal 24B ayat (1) UUD 1945 menetapkan Komisi Yudisial sebagai lembaga mandiri yang mengusulkan pengangkatan hakim agung dan menjaga perilaku hakim.",
+      "tags": ["uud-1945", "komisi-yudisial"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "UUD 1945 & Lembaga Negara",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Menurut Pasal 23E ayat (1) UUD 1945, pemeriksaan pengelolaan dan tanggung jawab keuangan negara dilaksanakan oleh lembaga yang bebas dan mandiri, yaitu...",
+      "options": [
+        { "key": "A", "text": "Kementerian Keuangan", "score": 0 },
+        { "key": "B", "text": "Badan Pemeriksa Keuangan (BPK)", "score": 5 },
+        { "key": "C", "text": "Komisi Pemberantasan Korupsi (KPK)", "score": 0 },
+        { "key": "D", "text": "Otoritas Jasa Keuangan (OJK)", "score": 0 },
+        { "key": "E", "text": "Dewan Perwakilan Daerah (DPD)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "BPK diamanatkan Pasal 23E UUD 1945 untuk memeriksa pengelolaan dan tanggung jawab keuangan negara serta menyerahkan hasilnya ke DPR, DPD, dan DPRD.",
+      "tags": ["uud-1945", "bpk"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "UUD 1945 & Hak Asasi Manusia",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Hak warga negara untuk memperoleh pendidikan tercantum dalam UUD 1945 Pasal...",
+      "options": [
+        { "key": "A", "text": "Pasal 27 ayat (3)", "score": 0 },
+        { "key": "B", "text": "Pasal 29 ayat (2)", "score": 0 },
+        { "key": "C", "text": "Pasal 30 ayat (1)", "score": 0 },
+        { "key": "D", "text": "Pasal 31 ayat (1)", "score": 5 },
+        { "key": "E", "text": "Pasal 34 ayat (1)", "score": 0 }
+      ],
+      "correct_key": "D",
+      "explanation": "Pasal 31 ayat (1) menyatakan setiap warga negara berhak mendapat pendidikan, sedangkan Pasal 27(3) tentang bela negara dan Pasal 30(1) tentang pertahanan-keamanan.",
+      "tags": ["uud-1945", "pasal-31"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Bela Negara & Nasionalisme",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Seorang pengembang perangkat lunak sipil membantu pemerintah menutup celah keamanan pada portal layanan publik dari serangan siber. Tindakan tersebut termasuk wujud bela negara melalui jalur...",
+      "options": [
+        { "key": "A", "text": "Pelatihan dasar kemiliteran wajib", "score": 0 },
+        { "key": "B", "text": "Pengabdian sebagai prajurit TNI", "score": 0 },
+        { "key": "C", "text": "Pengabdian sesuai profesi", "score": 5 },
+        { "key": "D", "text": "Pendidikan kewarganegaraan formal", "score": 0 },
+        { "key": "E", "text": "Mobilisasi cadangan pertahanan", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Berdasarkan UU Pengelolaan Sumber Daya Nasional (PSDN), keikutsertaan warga negara dalam bela negara salah satunya dilakukan melalui pengabdian sesuai profesi.",
+      "tags": ["bela-negara", "non-militer"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Sejarah & Nasionalisme",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Makna historis paling mendasar dari peristiwa Sumpah Pemuda tanggal 28 Oktober 1928 adalah...",
+      "options": [
+        { "key": "A", "text": "Berakhirnya seluruh bentuk perlawanan bersenjata di daerah", "score": 0 },
+        { "key": "B", "text": "Peleburan kepentingan kedaerahan menuju cita-cita persatuan Indonesia", "score": 5 },
+        { "key": "C", "text": "Penyerahan kedaulatan secara resmi oleh pemerintah kolonial", "score": 0 },
+        { "key": "D", "text": "Pembentukan tentara kebangsaan pertama di Nusantara", "score": 0 },
+        { "key": "E", "text": "Pengesahan UUD 1945 sebagai konstitusi negara", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Sumpah Pemuda menegaskan komitmen satu tanah air, satu bangsa, dan satu bahasa persatuan Indonesia melampaui sekat kesukuan dan organisasi daerah.",
+      "tags": ["sejarah", "nasionalisme"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Bhinneka Tunggal Ika",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Sikap yang berpotensi melemahkan semangat Bhinneka Tunggal Ika dalam kehidupan bermasyarakat majemuk adalah...",
+      "options": [
+        { "key": "A", "text": "Menggunakan bahasa Indonesia saat rapat lintas daerah", "score": 0 },
+        { "key": "B", "text": "Memandang budaya kelompok sendiri paling unggul dan merendahkan budaya lain (etnosentrisme)", "score": 5 },
+        { "key": "C", "text": "Menghormati jadwal ibadah rekan kerja yang berbeda agama", "score": 0 },
+        { "key": "D", "text": "Mendukung pelestarian kesenian tradisional berbagai provinsi", "score": 0 },
+        { "key": "E", "text": "Membuka ruang dialog saat muncul perbedaan adat di lingkungan kerja", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Etnosentrisme berlebihan menimbulkan prasangka dan memecah belah persatuan, bertentangan dengan prinsip Bhinneka Tunggal Ika.",
+      "tags": ["bhinneka", "toleransi"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Integritas & Antikorupsi",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Sesuai ketentuan pelaporan gratifikasi oleh KPK, apabila seorang ASN terpaksa menerima pemberian yang diduga gratifikasi karena kondisi tertentu, ia wajib melaporkannya paling lambat dalam waktu...",
+      "options": [
+        { "key": "A", "text": "7 hari kerja sejak diterima", "score": 0 },
+        { "key": "B", "text": "14 hari kerja sejak diterima", "score": 0 },
+        { "key": "C", "text": "30 hari kerja sejak diterima", "score": 5 },
+        { "key": "D", "text": "60 hari kalender sejak diterima", "score": 0 },
+        { "key": "E", "text": "Akhir tahun anggaran berjalan", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Berdasarkan UU Nomor 20 Tahun 2001 Pasal 12C, laporan gratifikasi wajib disampaikan kepada KPK paling lambat 30 hari kerja terhitung sejak tanggal diterima.",
+      "tags": ["integritas", "gratifikasi", "kpk"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Integritas & Nilai ASN",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Sembilan nilai antikorupsi yang disosialisasikan KPK dikenal dalam tiga kelompok: Inti, Sikap, dan Etos Kerja. Nilai yang termasuk kelompok Sikap adalah...",
+      "options": [
+        { "key": "A", "text": "Jujur, Peduli, Mandiri", "score": 0 },
+        { "key": "B", "text": "Adil, Berani, Peduli", "score": 5 },
+        { "key": "C", "text": "Kerja keras, Sederhana, Berani", "score": 0 },
+        { "key": "D", "text": "Disiplin, Tanggung jawab, Kerja keras", "score": 0 },
+        { "key": "E", "text": "Jujur, Disiplin, Tanggung jawab", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kelompok Inti: Jujur, Disiplin, Tanggung jawab. Kelompok Sikap: Adil, Berani, Peduli. Kelompok Etos Kerja: Kerja keras, Mandiri, Sederhana.",
+      "tags": ["integritas", "antikorupsi"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Bahasa Indonesia",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Manakah di antara kalimat berikut yang merupakan kalimat efektif sesuai kaidah Bahasa Indonesia baku?",
+      "options": [
+        { "key": "A", "text": "Bagi seluruh peserta diwajibkan hadir tepat waktu di ruang ujian.", "score": 0 },
+        { "key": "B", "text": "Rapat koordinasi itu membahas tentang efisiensi belanja operasional daerah.", "score": 0 },
+        { "key": "C", "text": "Para tamu-tamu undangan dipersilakan memasuki aula utama.", "score": 0 },
+        { "key": "D", "text": "Pemerintah daerah meningkatkan mutu layanan digital bagi seluruh warga.", "score": 5 },
+        { "key": "E", "text": "Surat ini diajukan agar supaya mendapat persetujuan dari pimpinan.", "score": 0 }
+      ],
+      "correct_key": "D",
+      "explanation": "Pilihan D memiliki struktur S-P-O-Pel lengkap tanpa pemborosan kata. Opsi A menghilangkan subjek ('Bagi'), B memakai 'membahas tentang', C memakai 'para tamu-tamu', dan E pleonasme 'agar supaya'.",
+      "tags": ["bahasa-indonesia", "kalimat-efektif"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Bahasa Indonesia",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Penulisan kata depan dan imbuhan di bawah ini yang sesuai dengan EYD V adalah...",
+      "options": [
+        { "key": "A", "text": "Dokumen itu di simpan didalam laci meja.", "score": 0 },
+        { "key": "B", "text": "Dokumen itu disimpan di dalam laci meja.", "score": 5 },
+        { "key": "C", "text": "Dokumen itu disimpan didalam laci meja.", "score": 0 },
+        { "key": "D", "text": "Dokumen itu di simpan di dalam laci meja.", "score": 0 },
+        { "key": "E", "text": "Dokumen itu di-simpan didalam laci meja.", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Awalan pasif 'di-' dirangkai ('disimpan'), sedangkan kata depan penunjuk tempat 'di' ditulis terpisah ('di dalam').",
+      "tags": ["bahasa-indonesia", "eyd"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Pelayanan Publik",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Antrean loket pelayanan sedang padat dan seorang warga datang dengan nada tinggi karena berkasnya dinyatakan kurang lengkap untuk kedua kalinya. Sikap Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Mendengarkan keluhannya dengan tenang, meminta maaf atas ketidaknyamanan, lalu memeriksa dan menuliskan daftar kekurangan berkas secara rinci agar tidak terulang", "score": 5 },
+        { "key": "B", "text": "Menjelaskan bahwa daftar syarat sudah terpampang di papan pengumuman dan memintanya membaca dengan teliti", "score": 2 },
+        { "key": "C", "text": "Meminta petugas keamanan menenangkan warga tersebut sebelum melanjutkan layanan", "score": 1 },
+        { "key": "D", "text": "Tetap ramah dan menunjukkan kekurangan berkasnya sambil meminta ia kembali setelah melengkapi", "score": 4 },
+        { "key": "E", "text": "Menyarankannya menyampaikan keluhan ke kotak saran agar antrean tidak terhambat", "score": 3 }
+      ],
+      "correct_key": "A",
+      "explanation": "Nilai 5 menunjukkan empati, ketenangan menghadapi komplain, dan solusi konkret berupa pencatatan tertulis agar warga tidak bolak-balik.",
+      "tags": ["tkp", "pelayanan-publik"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Pelayanan Publik",
+      "difficulty": "easy",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Lima menit sebelum jam layanan berakhir, seorang pemohon yang menempuh perjalanan jauh dari luar kota baru tiba membawa seluruh dokumen lengkap. Tindakan Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Tetap memproses permohonannya dengan ramah hingga tuntas sesuai prosedur standar", "score": 5 },
+        { "key": "B", "text": "Menerima berkasnya saja dan menjanjikan akan diproses keesokan paginya", "score": 4 },
+        { "key": "C", "text": "Menyarankannya datang kembali esok hari karena waktu layanan hampir habis", "score": 2 },
+        { "key": "D", "text": "Memproses dengan cepat namun melewati beberapa langkah verifikasi agar segera selesai", "score": 3 },
+        { "key": "E", "text": "Menolak secara tegas karena petugas juga berhak pulang tepat waktu", "score": 1 }
+      ],
+      "correct_key": "A",
+      "explanation": "Pemohon tiba saat jam layanan masih buka dan dokumen lengkap. Nilai tertinggi diberikan pada penyelesaian layanan secara tuntas tanpa mengorbankan prosedur.",
+      "tags": ["tkp", "pelayanan-publik"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Jejaring Kerja",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Anda ditugaskan mengoordinasikan kegiatan lintas bidang yang melibatkan beberapa unit dengan jadwal sangat berbeda. Langkah awal paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Membuat jadwal versi Anda sendiri lalu mengirimkan lewat email sebagai keputusan final", "score": 2 },
+        { "key": "B", "text": "Menyusun rapat koordinasi singkat untuk menyepakati tujuan, pembagian peran, dan lini masa bersama perwakilan tiap unit", "score": 5 },
+        { "key": "C", "text": "Menyerahkan penyusunan jadwal sepenuhnya kepada unit yang paling senior", "score": 3 },
+        { "key": "D", "text": "Menghubungi masing-masing pimpinan unit secara terpisah lalu menunggu instruksi balasan", "score": 4 },
+        { "key": "E", "text": "Mengerjakan bagian unit Anda dulu dan membiarkan unit lain menyusul sendiri", "score": 1 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kolaborasi lintas unit membutuhkan keselarasan tujuan dan peran sejak awal melalui komunikasi terbuka agar eksekusi efektif.",
+      "tags": ["tkp", "jejaring-kerja"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Jejaring Kerja",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Seorang rekan dari divisi lain meminta bantuan data pendukung untuk presentasi penting, sedangkan tugas rutin Anda juga sedang berjalan. Respons Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Menolak karena bukan tanggung jawab divisi Anda", "score": 1 },
+        { "key": "B", "text": "Menyampaikan kapan Anda bisa membantu secara realistis setelah menyelesaikan prioritas mendesak, atau mengarahkan ke sumber data resminya", "score": 5 },
+        { "key": "C", "text": "Langsung meninggalkan tugas utama Anda tanpa koordinasi demi membantu rekan", "score": 3 },
+        { "key": "D", "text": "Memintanya mengirim surat resmi ke kepala divisi terlebih dahulu baru diproses", "score": 2 },
+        { "key": "E", "text": "Menjanjikan membantu nanti sore jika masih ada sisa waktu", "score": 4 }
+      ],
+      "correct_key": "B",
+      "explanation": "Skor 5 menyeimbangkan semangat kolaborasi dengan manajemen prioritas dan komunikasi waktu yang jelas serta solutif.",
+      "tags": ["tkp", "jejaring-kerja"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Sosial Budaya",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Anda dipindahtugaskan ke daerah baru dengan tradisi, bahasa lokal, dan gaya komunikasi masyarakat yang sangat berbeda. Cara terbaik Anda beradaptasi adalah...",
+      "options": [
+        { "key": "A", "text": "Tetap mempertahankan kebiasaan daerah asal agar masyarakat menghormati Anda", "score": 1 },
+        { "key": "B", "text": "Aktif mempelajari adat setempat, bersikap terbuka, dan menyesuaikan gaya komunikasi tanpa melanggar aturan kerja", "score": 5 },
+        { "key": "C", "text": "Membatasi pergaulan hanya dengan rekan yang berasal dari daerah sama", "score": 2 },
+        { "key": "D", "text": "Mengamati saja dari jauh hingga ada rekan yang mengajak berinteraksi", "score": 3 },
+        { "key": "E", "text": "Mengikuti kegiatan masyarakat saat diundang secara resmi saja", "score": 4 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kepekaan sosial budaya menuntut sikap proaktif memahami keragaman lokal sembari tetap menjaga profesionalisme dan aturan kedinasan.",
+      "tags": ["tkp", "sosial-budaya"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Sosial Budaya",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Saat bekerja dalam tim yang beragam latar belakang, terjadi candaan yang menyinggung asal suku salah satu anggota tim. Sikap Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Ikut tertawa kecil agar suasana tidak terasa kaku", "score": 1 },
+        { "key": "B", "text": "Diam saja karena hal itu bukan urusan pribadi Anda", "score": 2 },
+        { "key": "C", "text": "Mengingatkan secara sopan dan tegas bahwa candaan tersebut tidak pantas serta menjaga suasana tim tetap saling menghormati", "score": 5 },
+        { "key": "D", "text": "Menghibur rekan yang tersinggung secara pribadi tanpa menegur pelaku", "score": 4 },
+        { "key": "E", "text": "Mengalihkan pembicaraan ke topik pekerjaan lain agar suasana mencair", "score": 3 }
+      ],
+      "correct_key": "C",
+      "explanation": "Skor tertinggi diberikan pada keberanian menegur perilaku tidak inklusif secara santun demi menjaga lingkungan kerja yang sehat.",
+      "tags": ["tkp", "sosial-budaya"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "TIK & Adaptasi Digital",
+      "difficulty": "easy",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Instansi Anda meluncurkan aplikasi persuratan elektronik baru untuk menggantikan arsip kertas. Beberapa rekan senior tampak kesulitan menggunakannya. Langkah Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Mempelajari aplikasi tersebut hingga mahir, lalu berinisiatif membuat panduan singkat dan mendampingi rekan senior saat berlatih", "score": 5 },
+        { "key": "B", "text": "Langsung menggunakannya sendiri dan membiarkan rekan lain mengikuti pelatihan resmi saja", "score": 3 },
+        { "key": "C", "text": "Tetap mencetak surat di kertas sebagai cadangan karena aplikasi baru sering membingungkan", "score": 2 },
+        { "key": "D", "text": "Membantu rekan yang bertanya saja tanpa perlu membuat panduan bersama", "score": 4 },
+        { "key": "E", "text": "Mengeluhkan perubahan sistem karena menambah beban adaptasi pegawai", "score": 1 }
+      ],
+      "correct_key": "A",
+      "explanation": "Aspek TIK menilai kesiapan mengadopsi teknologi sekaligus kesediaan membagikan keterampilan untuk meningkatkan efisiensi tim secara menyeluruh.",
+      "tags": ["tkp", "tik"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "TIK & Keamanan Informasi",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Anda menerima pesan berantai berisi tautan formulir yang mengatasnamakan instansi resmi dan meminta data login akun kerja. Apa tindakan Anda?",
+      "options": [
+        { "key": "A", "text": "Tidak mengklik tautan tersebut, memverifikasi ke tim TI resmi, dan mengingatkan rekan di grup kerja agar waspada phishing", "score": 5 },
+        { "key": "B", "text": "Menghapus pesan tersebut dan tidak mengisinya", "score": 4 },
+        { "key": "C", "text": "Mengabaikannya karena merasa akun sendiri aman", "score": 3 },
+        { "key": "D", "text": "Meneruskan pesan ke grup kantor untuk menanyakan kebenarannya tanpa memberi peringatan", "score": 2 },
+        { "key": "E", "text": "Mengisi data seadanya untuk melihat apakah situs tersebut benar-benar resmi", "score": 1 }
+      ],
+      "correct_key": "A",
+      "explanation": "Nilai 5 mencerminkan literasi keamanan siber yang menyeluruh: tidak terjebak phishing, melapor ke kanal resmi, dan melindungi rekan lain.",
+      "tags": ["tkp", "tik", "keamanan"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Profesionalisme",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Anda baru menyadari terdapat kesalahan perhitungan kecil pada laporan yang akan dipresentasikan atasan dalam waktu satu jam. Tindakan Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Segera memperbaiki perhitungannya, menyampaikan koreksi dengan jujur kepada atasan beserta ringkasan dampaknya, dan mengganti berkas presentasi", "score": 5 },
+        { "key": "B", "text": "Memperbaiki angka di berkas terbaru diam-diam agar tidak mendapat teguran", "score": 3 },
+        { "key": "C", "text": "Melaporkan kesalahan tersebut kepada atasan lalu menunggu instruksi selanjutnya", "score": 4 },
+        { "key": "D", "text": "Membiarkannya karena selisihnya kecil dan kemungkinan tidak disadari", "score": 1 },
+        { "key": "E", "text": "Mencari tahu siapa rekan yang memberikan data mentah agar kesalahan tidak sepenuhnya dibebankan kepada Anda", "score": 2 }
+      ],
+      "correct_key": "A",
+      "explanation": "Profesionalisme memadukan kejujuran, tanggung jawab cepat, dan solusi konkret sebelum kesalahan merugikan pengambilan keputusan.",
+      "tags": ["tkp", "profesionalisme"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Profesionalisme",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Seorang kenalan dekat meminta agar berkas permohonannya didahulukan dari antrean resmi karena alasan kesibukan pribadi. Sikap Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Menolak secara halus dan profesional, lalu tetap memprosesnya sesuai urutan antrean yang berlaku bagi semua orang", "score": 5 },
+        { "key": "B", "text": "Menyarankannya datang di luar jam sibuk agar cepat dilayani tanpa melanggar antrean", "score": 4 },
+        { "key": "C", "text": "Membantunya sedikit lebih cepat namun hanya sekali ini saja", "score": 2 },
+        { "key": "D", "text": "Mengalihkan berkasnya ke rekan lain agar Anda tidak merasa canggung", "score": 3 },
+        { "key": "E", "text": "Langsung memproses lebih dulu karena hubungan baik perlu dijaga", "score": 1 }
+      ],
+      "correct_key": "A",
+      "explanation": "Menjaga keadilan antrean dan menolak perlakuan istimewa merupakan inti integritas dan profesionalisme aparatur maupun pegawai.",
+      "tags": ["tkp", "integritas", "profesionalisme"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Anti-Radikalisme",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Di grup obrolan alumni, seseorang membagikan artikel yang mengajak membenci kelompok tertentu dan menyebarkan narasi anti-Pancasila. Respons Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Mengajak anggota grup berdiskusi sehat dengan meluruskan fakta secara santun dan menolak narasi kebencian tersebut", "score": 5 },
+        { "key": "B", "text": "Keluar dari grup tanpa berkomentar agar tidak ikut terpengaruh", "score": 3 },
+        { "key": "C", "text": "Mengingatkan pengirim lewat pesan pribadi agar lebih berhati-hati membagikan informasi", "score": 4 },
+        { "key": "D", "text": "Mendiamkan saja karena itu dianggap sekadar kebebasan berpendapat", "score": 2 },
+        { "key": "E", "text": "Ikut meneruskan ke grup lain agar banyak orang membaca dan menilai sendiri", "score": 1 }
+      ],
+      "correct_key": "A",
+      "explanation": "Nilai tertinggi pada aspek Anti-Radikalisme menunjukkan sikap aktif menangkal paham intoleran dan disinformasi secara dialogis, santun, dan berwawasan kebangsaan.",
+      "tags": ["tkp", "anti-radikalisme"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Anti-Radikalisme",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "bank-cpns-2026",
+      "prompt": "Seorang rekan kerja baru sering menolak mengikuti upacara kebangsaan dan mengajak pegawai lain meragukan keabsahan dasar negara. Tindakan paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Melakukan pendekatan dialog secara tenang untuk meluruskan pemahaman serta melaporkan kepada atasan/unit pembinaan kepegawaian jika ajakan terus berlanjut", "score": 5 },
+        { "key": "B", "text": "Langsung memarahinya di depan ruang kerja agar ia berhenti", "score": 2 },
+        { "key": "C", "text": "Menjauhinya dan tidak mengajaknya berbicara sama sekali", "score": 3 },
+        { "key": "D", "text": "Mengajaknya berdiskusi sambil tetap mengingatkan kewajiban sebagai pegawai", "score": 4 },
+        { "key": "E", "text": "Membiarkannya karena meyakini setiap pegawai memiliki pandangan pribadi", "score": 1 }
+      ],
+      "correct_key": "A",
+      "explanation": "Penanganan radikalisme di lingkungan kerja perlu mengedepankan edukasi/dialog awal yang terukur sekaligus eskalasi resmi apabila membahayakan ideologi instansi.",
+      "tags": ["tkp", "anti-radikalisme"]
+    }
+  ]
+}
