@@ -1,0 +1,134 @@
+import { NextResponse } from 'next/server';
+import { db } from '@/db';
+import { modules, passages, questions } from '@/db/schema';
+import { computeQuestionHash } from '@/lib/hash';
+import type { ImportQuestionPayload } from '@/lib/types';
+
+interface ImportPassageInput {
+  id: string;
+  title: string;
+  content_type?: string;
+  content: string;
+  image_url?: string | null;
+  audio_url?: string | null;
+  source_batch?: string;
+}
+
+export async function POST(req: Request) {
+  try {
+    const body = (await req.json()) as
+      | ImportQuestionPayload[]
+      | { passages?: ImportPassageInput[]; questions?: ImportQuestionPayload[]; source_batch?: string };
+
+    const items: ImportQuestionPayload[] = Array.isArray(body)
+      ? body
+      : Array.isArray(body?.questions)
+        ? body.questions
+        : [];
+    const passageItems: ImportPassageInput[] = Array.isArray(body)
+      ? []
+      : Array.isArray(body?.passages)
+        ? body.passages
+        : [];
+    const defaultBatch =
+      !Array.isArray(body) && body?.source_batch?.trim()
+        ? body.source_batch.trim()
+        : `import-${new Date().toISOString().slice(0, 10)}`;
+
+    if (items.length === 0) {
+      return NextResponse.json(
+        { error: 'Format JSON kosong. Kirim array soal atau objek { questions: [...] }.' },
+        { status: 400 }
+      );
+    }
+
+    const validModules = await db.select({ id: modules.id }).from(modules);
+    const validModuleSet = new Set(validModules.map((m) => m.id));
+
+    for (const p of passageItems) {
+      if (!p.id || !p.title || !p.content) continue;
+      await db
+        .insert(passages)
+        .values({
+          id: p.id,
+          title: p.title,
+          contentType: p.content_type ?? 'text',
+          content: p.content,
+          imageUrl: p.image_url ?? null,
+          audioUrl: p.audio_url ?? null,
+          sourceBatch: p.source_batch ?? defaultBatch,
+        })
+        .onConflictDoNothing();
+    }
+
+    let inserted = 0;
+    let skippedDuplicates = 0;
+    const errors: string[] = [];
+    const seenInPayload = new Set<string>();
+
+    for (let i = 0; i < items.length; i++) {
+      const q = items[i];
+      if (!q || !q.module || !q.prompt || !q.explanation) {
+        errors.push(`Baris #${i + 1}: wajib memiliki module, prompt, dan explanation.`);
+        continue;
+      }
+      if (!validModuleSet.has(q.module)) {
+        errors.push(`Baris #${i + 1}: modul '${q.module}' tidak terdaftar.`);
+        continue;
+      }
+
+      const contentHash = computeQuestionHash(q.module, q.prompt);
+      if (seenInPayload.has(contentHash)) {
+        skippedDuplicates += 1;
+        continue;
+      }
+      seenInPayload.add(contentHash);
+
+      const res = await db
+        .insert(questions)
+        .values({
+          id: q.id?.trim() || `q_${contentHash.slice(0, 12)}`,
+          moduleId: q.module,
+          passageId: q.passage_id ?? null,
+          questionType: q.question_type ?? 'single_choice',
+          subtopic: q.subtopic?.trim() || 'Umum',
+          difficulty: q.difficulty ?? 'medium',
+          prompt: q.prompt.trim(),
+          codeSnippet: q.code_snippet ?? null,
+          imageUrl: q.image_url ?? null,
+          visualSvg: q.visual_svg ?? null,
+          audioScript: q.audio_script ?? null,
+          audioUrl: q.audio_url ?? null,
+          optionsJson: Array.isArray(q.options) ? q.options : [],
+          correctKey: q.correct_key ?? null,
+          answerMetaJson: q.answer_meta ?? null,
+          explanation: q.explanation.trim(),
+          tags: Array.isArray(q.tags) ? q.tags : [],
+          sourceBatch: q.source_batch?.trim() || defaultBatch,
+          contentHash,
+          status: q.status === 'draft' ? 'draft' : 'published',
+        })
+        .onConflictDoNothing()
+        .returning({ id: questions.id });
+
+      if (res.length > 0) {
+        inserted += 1;
+      } else {
+        skippedDuplicates += 1;
+      }
+    }
+
+    return NextResponse.json({
+      total: items.length,
+      inserted,
+      skippedDuplicates,
+      errors,
+    });
+  } catch (err) {
+    console.error('POST /api/questions/import error:', err);
+    return NextResponse.json(
+      { error: 'Gagal memproses bulk import JSON.' },
+      { status: 500 }
+    );
+  }
+}

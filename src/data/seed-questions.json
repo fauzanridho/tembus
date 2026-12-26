@@ -1,0 +1,663 @@
+{
+  "passages": [
+    {
+      "id": "toefl_bank_digital",
+      "title": "The Evolution of Core Banking Systems",
+      "content_type": "text",
+      "content": "Traditional retail banks have relied on monolithic mainframe and midrange architectures for decades due to their unmatched reliability during End-of-Day (EOD) batch processing. However, the rise of real-time digital payments and mobile banking has forced financial institutions to modernize. Rather than replacing legacy core systems overnight—a high-risk move known as a \"rip-and-replace\" strategy—most major banks adopt a hollow-the-core approach. By wrapping legacy cores with modern API gateways and microservices, banks preserve transaction integrity while delivering 24/7 digital experiences to customers."
+    },
+    {
+      "id": "ielts_urban_heat",
+      "title": "Mitigating Urban Heat Islands in Southeast Asia",
+      "content_type": "text",
+      "content": "Rapid urbanization across Southeast Asian megacities has intensified the Urban Heat Island (UHI) effect, where concrete and asphalt surfaces absorb solar radiation and raise nighttime temperatures by up to 4°C compared to surrounding rural areas. Recent municipal pilots in Singapore and Jakarta demonstrate that combining cool-roof coatings with vertical green corridors can lower localized street temperatures by 1.5°C to 2.2°C. Critics argue that retrofitting older buildings is prohibitively expensive, yet lifecycle analyses indicate that reduced air-conditioning demand typically offsets installation costs within five to seven years."
+    },
+    {
+      "id": "shl_table_q1",
+      "title": "Data Kinerja Divisi Digital Bank Nusantara (dalam Miliar Rp)",
+      "content_type": "table",
+      "content": "| Kuartal | Transaksi Mobile (Juta) | Pendapatan Fee-Based (Rp M) | Biaya Infrastruktur IT (Rp M) |\n| Q1 2025 | 42,0 | 120 | 48 |\n| Q2 2025 | 50,4 | 150 | 52 |\n| Q3 2025 | 55,0 | 165 | 55 |\n| Q4 2025 | 66,0 | 210 | 60 |"
+    },
+    {
+      "id": "shl_verbal_p1",
+      "title": "Kebijakan Kerja Hibrida & Keamanan Data Perusahaan",
+      "content_type": "text",
+      "content": "Mulai kuartal ketiga, PT FinTech Nusantara mewajibkan seluruh karyawan divisi pengembangan aplikasi yang bekerja jarak jauh untuk mengakses server produksi hanya melalui VPN perusahaan dengan autentikasi dua faktor (2FA). Karyawan yang mengakses sistem dari jaringan Wi-Fi publik tanpa VPN akan otomatis terblokir oleh firewall dan tercatat dalam log audit keamanan. Kebijakan ini tidak berlaku bagi staf pemasaran yang hanya menggunakan aplikasi kolaborasi berbasis cloud publik."
+    },
+    {
+      "id": "toeic_memo_q1",
+      "title": "Internal Memo — Server Maintenance Window",
+      "content_type": "text",
+      "content": "TO: All Regional Branch Managers\nFROM: IT Infrastructure Team\nDATE: November 12, 2026\nSUBJECT: Scheduled Core Network Upgrade\n\nPlease be advised that scheduled maintenance on the regional payment gateway will take place this Saturday, November 14, from 01:00 AM to 04:00 AM WIB. During this three-hour window, interbank transfers may experience intermittent delays of up to 10 minutes. ATM cash withdrawals within our own network will remain fully operational. Kindly notify shift supervisors before Friday at 05:00 PM."
+    }
+  ],
+  "questions": [
+    {
+      "module": "twk",
+      "subtopic": "UUD 1945 & Lembaga Negara",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "Dalam UUD 1945 hasil amandemen, lembaga yang berwenang memutus perselisihan tentang hasil pemilihan umum adalah...",
+      "options": [
+        { "key": "A", "text": "Mahkamah Agung", "score": 0 },
+        { "key": "B", "text": "Mahkamah Konstitusi", "score": 5 },
+        { "key": "C", "text": "Komisi Yudisial", "score": 0 },
+        { "key": "D", "text": "Dewan Perwakilan Rakyat", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pasal 24C ayat (1) UUD 1945 menyatakan Mahkamah Konstitusi berwenang memutus perselisihan tentang hasil pemilihan umum.",
+      "tags": ["uud-1945", "mk"]
+    },
+    {
+      "module": "twk",
+      "subtopic": "Integritas & Pancasila",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Seorang ASN menolak hadiah parsel dari vendor setelah proses lelang selesai meskipun tidak ada perjanjian sebelumnya. Sikap tersebut paling tepat mencerminkan nilai...",
+      "options": [
+        { "key": "A", "text": "Keterbukaan informasi publik", "score": 0 },
+        { "key": "B", "text": "Integritas dan pencegahan gratifikasi", "score": 5 },
+        { "key": "C", "text": "Efisiensi anggaran negara", "score": 0 },
+        { "key": "D", "text": "Solidaritas antar pegawai", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Penerimaan hadiah dari pihak terkait pekerjaan berpotensi menjadi gratifikasi yang merusak independensi. Menolaknya adalah wujud integritas ASN.",
+      "tags": ["integritas", "gratifikasi"]
+    },
+    {
+      "module": "tiu-verbal",
+      "subtopic": "Analogi Kata",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "KOMPAS : ARAH = TERMOMETER : ...",
+      "options": [
+        { "key": "A", "text": "Cuaca", "score": 0 },
+        { "key": "B", "text": "Suhu", "score": 5 },
+        { "key": "C", "text": "Tekanan", "score": 0 },
+        { "key": "D", "text": "Kelembapan", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Hubungan alat dan hal yang diukur/ditunjukkan: kompas menunjukkan arah, termometer mengukur suhu.",
+      "tags": ["analogi", "verbal"]
+    },
+    {
+      "module": "tiu-verbal",
+      "subtopic": "Silogisme",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Semua analis kredit mengikuti pelatihan manajemen risiko. Sebagian peserta ODP adalah analis kredit. Kesimpulan yang paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Semua peserta ODP mengikuti pelatihan manajemen risiko", "score": 0 },
+        { "key": "B", "text": "Sebagian peserta ODP mengikuti pelatihan manajemen risiko", "score": 5 },
+        { "key": "C", "text": "Tidak ada peserta ODP yang mengikuti pelatihan manajemen risiko", "score": 0 },
+        { "key": "D", "text": "Semua peserta pelatihan manajemen risiko adalah peserta ODP", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Karena sebagian peserta ODP termasuk analis kredit, dan seluruh analis kredit wajib pelatihan risiko, maka sebagian peserta ODP pasti mengikutinya.",
+      "tags": ["silogisme", "logika"]
+    },
+    {
+      "module": "tiu-numerik",
+      "subtopic": "Deret Angka",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "Lanjutkan deret angka berikut: 3, 7, 15, 31, 63, ...",
+      "options": [
+        { "key": "A", "text": "95", "score": 0 },
+        { "key": "B", "text": "125", "score": 0 },
+        { "key": "C", "text": "127", "score": 5 },
+        { "key": "D", "text": "129", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Polanya adalah (×2) + 1 pada setiap suku: 63 × 2 + 1 = 127.",
+      "tags": ["deret", "aritmatika"]
+    },
+    {
+      "module": "tiu-numerik",
+      "subtopic": "Aritmatika Cerita",
+      "difficulty": "medium",
+      "question_type": "short_answer",
+      "source_batch": "builtin-v2",
+      "prompt": "Sebuah server memproses 240 transaksi dalam 3 menit. Dengan kecepatan yang sama, berapa jumlah transaksi yang diproses dalam 7 menit? (Ketik angkanya saja)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": {
+        "acceptedTexts": ["560"]
+      },
+      "explanation": "Kecepatan per menit = 240 ÷ 3 = 80 transaksi/menit. Dalam 7 menit = 80 × 7 = 560 transaksi.",
+      "tags": ["perbandingan", "short-answer"]
+    },
+    {
+      "module": "tiu-figural",
+      "subtopic": "Rotasi & Deret Bentuk",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Perhatikan pola rotasi panah di atas (dari kiri ke kanan). Setiap langkah berputar searah jarum jam sebesar 90°. Ke arah mana panah ke-4 seharusnya menunjuk?",
+      "visual_svg": "<svg viewBox='0 0 420 110' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='110' rx='12' fill='#F8FAFC'/><rect x='14' y='16' width='78' height='78' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/><path d='M53 72V38M53 38L41 50M53 38L65 50' stroke='#4C3EE8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/><rect x='118' y='16' width='78' height='78' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/><path d='M140 55H174M174 55L162 43M174 55L162 67' stroke='#4C3EE8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/><rect x='222' y='16' width='78' height='78' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/><path d='M261 38V72M261 72L249 60M261 72L273 60' stroke='#4C3EE8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/><rect x='326' y='16' width='78' height='78' rx='10' fill='#F4F3FF' stroke='#4C3EE8' stroke-width='2' stroke-dasharray='5 4'/><text x='365' y='62' text-anchor='middle' font-size='26' font-weight='700' fill='#4C3EE8'>?</text></svg>",
+      "options": [
+        { "key": "A", "text": "Atas (Utara)", "score": 0 },
+        { "key": "B", "text": "Kanan (Timur)", "score": 0 },
+        { "key": "C", "text": "Kiri (Barat)", "score": 5 },
+        { "key": "D", "text": "Bawah (Selatan)", "score": 0 }
+      ],
+      "correct_key": "C",
+      "explanation": "Urutan rotasi searah jarum jam 90°: Atas → Kanan → Bawah → Kiri.",
+      "tags": ["figural", "rotasi"]
+    },
+    {
+      "module": "tiu-figural",
+      "subtopic": "Pola Jumlah Sisi",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Amati deret poligon berikut (segitiga, persegi, segilima). Bangun datar apakah yang seharusnya mengisi kotak ke-4?",
+      "visual_svg": "<svg viewBox='0 0 420 110' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='110' rx='12' fill='#F8FAFC'/><rect x='14' y='16' width='78' height='78' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/><polygon points='53,34 73,70 33,70' fill='#CCFBF1' stroke='#0D9488' stroke-width='2.5'/><rect x='118' y='16' width='78' height='78' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/><rect x='139' y='37' width='36' height='36' fill='#E0DEFF' stroke='#4C3EE8' stroke-width='2.5'/><rect x='222' y='16' width='78' height='78' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/><polygon points='261,32 281,47 273,71 249,71 241,47' fill='#FEF3C7' stroke='#D97706' stroke-width='2.5'/><rect x='326' y='16' width='78' height='78' rx='10' fill='#F4F3FF' stroke='#4C3EE8' stroke-width='2' stroke-dasharray='5 4'/><text x='365' y='62' text-anchor='middle' font-size='26' font-weight='700' fill='#4C3EE8'>?</text></svg>",
+      "options": [
+        { "key": "A", "text": "Lingkaran", "score": 0 },
+        { "key": "B", "text": "Segienam (Heksagon)", "score": 5 },
+        { "key": "C", "text": "Belah ketupat (4 sisi)", "score": 0 },
+        { "key": "D", "text": "Segitujuh (Heptagon)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Jumlah sisi bertambah 1 setiap langkah: 3 sisi → 4 sisi → 5 sisi → 6 sisi (heksagon).",
+      "tags": ["figural", "poligon"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Jejaring Kerja & Profesionalisme",
+      "difficulty": "medium",
+      "question_type": "weighted_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "Saat proses End-of-Day sistem berjalan kritis, rekan satu shift Anda melakukan kesalahan input perintah yang menyebabkan antrean job tertunda. Sikap Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Segera bantu menstabilkan sistem bersama sesuai SOP, lalu evaluasi pencegahannya secara konstruktif setelah beres", "score": 5 },
+        { "key": "B", "text": "Melaporkan kesalahan rekan ke atasan dulu sebelum menyentuh sistem agar tanggung jawab jelas", "score": 2 },
+        { "key": "C", "text": "Mengambil alih seluruh pekerjaan tanpa berbicara dengannya agar cepat selesai", "score": 4 },
+        { "key": "D", "text": "Membiarkannya menyelesaikan sendiri agar ia belajar dari kesalahannya", "score": 1 },
+        { "key": "E", "text": "Menanyakan penyebab kesalahannya sambil mencari dokumentasi SOP bersama", "score": 3 }
+      ],
+      "correct_key": "A",
+      "explanation": "Nilai tertinggi (5) mengutamakan penyelesaian masalah operasional secara kolaboratif sesuai SOP tanpa menyalahkan secara destruktif.",
+      "tags": ["tkp", "profesionalisme"]
+    },
+    {
+      "module": "tkp",
+      "subtopic": "Pelayanan Publik",
+      "difficulty": "easy",
+      "question_type": "weighted_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Seorang nasabah lansia tampak kebingungan saat mencoba mengaktifkan aplikasi mobile banking di ruang layanan. Apa tindakan Anda?",
+      "options": [
+        { "key": "A", "text": "Menyuruhnya membaca brosur panduan di meja depan", "score": 2 },
+        { "key": "B", "text": "Menghampiri dengan ramah dan memandu langkah demi langkah hingga nasabah paham tanpa mengambil alih PIN-nya", "score": 5 },
+        { "key": "C", "text": "Meminta satpam untuk membantu karena antrean sedang ramai", "score": 3 },
+        { "key": "D", "text": "Memintanya datang kembali bersama anggota keluarga yang lebih muda", "score": 1 },
+        { "key": "E", "text": "Membantu mengaktifkan aplikasi dengan sabar meski sedikit melewati waktu istirahat", "score": 4 }
+      ],
+      "correct_key": "B",
+      "explanation": "Skor 5 menggabungkan empati pelayanan publik yang proaktif sekaligus tetap menjaga keamanan privasi (PIN) nasabah.",
+      "tags": ["tkp", "pelayanan"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_table_q1",
+      "subtopic": "Persentase Pertumbuhan",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "Berdasarkan tabel kinerja di samping, berapa persen pertumbuhan jumlah Transaksi Mobile dari Q1 2025 ke Q2 2025?",
+      "options": [
+        { "key": "A", "text": "15%", "score": 0 },
+        { "key": "B", "text": "20%", "score": 5 },
+        { "key": "C", "text": "25%", "score": 0 },
+        { "key": "D", "text": "18,5%", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pertumbuhan = (50,4 - 42,0) / 42,0 = 8,4 / 42,0 = 20%.",
+      "tags": ["shl", "tabel"]
+    },
+    {
+      "module": "shl-numerical",
+      "passage_id": "shl_table_q1",
+      "subtopic": "Rasio Efisiensi",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Pada Q4 2025, berapa rasio Biaya Infrastruktur IT terhadap Pendapatan Fee-Based?",
+      "options": [
+        { "key": "A", "text": "25,0%", "score": 0 },
+        { "key": "B", "text": "28,6%", "score": 5 },
+        { "key": "C", "text": "33,3%", "score": 0 },
+        { "key": "D", "text": "35,0%", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pada Q4 2025, Biaya IT = 60 dan Pendapatan Fee-Based = 210. Rasio = 60 / 210 ≈ 0,2857 atau 28,6%.",
+      "tags": ["shl", "rasio"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_p1",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Evaluasi pernyataan berikut: \"Staf pemasaran yang bekerja dari Wi-Fi publik tanpa VPN wajib menggunakan autentikasi dua faktor untuk mengakses server produksi.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 5 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kalimat terakhir secara eksplisit menyatakan bahwa kebijakan tersebut tidak berlaku bagi staf pemasaran yang hanya memakai aplikasi kolaborasi cloud publik.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "shl-verbal",
+      "passage_id": "shl_verbal_p1",
+      "subtopic": "True / False / Cannot Say",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Evaluasi pernyataan berikut: \"Semua pelanggaran akses tanpa VPN akan dilaporkan secara otomatis ke direktur utama perusahaan.\"",
+      "options": [
+        { "key": "A", "text": "TRUE (Benar)", "score": 0 },
+        { "key": "B", "text": "FALSE (Salah)", "score": 0 },
+        { "key": "C", "text": "CANNOT SAY (Tidak Dapat Disimpulkan)", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "Teks hanya menyebutkan akses akan diblokir firewall dan tercatat di log audit keamanan, tetapi tidak menyebutkan apakah otomatis dilaporkan ke direktur utama.",
+      "tags": ["shl-verbal", "tfc"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Amanah & Kompeten",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Dalam Core Values AKHLAK BUMN, perilaku \"Meningkatkan kompetensi diri untuk menjawab tantangan yang selalu berubah\" merupakan panduan perilaku dari nilai...",
+      "options": [
+        { "key": "A", "text": "Amanah", "score": 0 },
+        { "key": "B", "text": "Kompeten", "score": 5 },
+        { "key": "C", "text": "Adaptif", "score": 0 },
+        { "key": "D", "text": "Kolaboratif", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Nilai Kompeten memiliki panduan perilaku: meningkatkan kompetensi diri, membantu orang lain belajar, dan melaksanakan tugas dengan kualitas terbaik.",
+      "tags": ["akhlak", "bumn"]
+    },
+    {
+      "module": "akhlak",
+      "subtopic": "Adaptif & Kolaboratif",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Tim Anda diminta mengadopsi alur otomatisasi baru untuk pelaporan bulanan yang semula dilakukan manual. Tindakan paling selaras dengan nilai Adaptif adalah...",
+      "options": [
+        { "key": "A", "text": "Menunggu rekan lain mencoba lebih dulu sampai sistem benar-benar stabil", "score": 0 },
+        { "key": "B", "text": "Cepat menyesuaikan diri, mempelajari alat baru tersebut, dan mengusulkan perbaikan alur kerja", "score": 5 },
+        { "key": "C", "text": "Tetap menggunakan Excel manual sebagai laporan utama karena lebih aman", "score": 0 },
+        { "key": "D", "text": "Mengikuti pelatihan hanya karena diwajibkan oleh manajer", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Panduan perilaku Adaptif meliputi cepat menyesuaikan diri menghadapi perubahan, terus berinovasi, dan bertindak proaktif.",
+      "tags": ["akhlak", "adaptif"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Learning Agility",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Dua hari sebelum peluncuran fitur baru, tim legal meminta penyesuaian alur persetujuan data nasabah yang berdampak pada timeline. Apa langkah paling efektif?",
+      "options": [
+        { "key": "A", "text": "Menolak perubahan karena sprint sudah dikunci sejak awal bulan", "score": 0 },
+        { "key": "B", "text": "Melakukan rapat singkat lintas tim (IT, Produk, Legal) untuk memetakan dampak, memprioritaskan requirement wajib, dan menyusun opsi rilis bertahap", "score": 5 },
+        { "key": "C", "text": "Langsung meluncurkan fitur lama dan menunda masukan legal sampai kuartal depan", "score": 0 },
+        { "key": "D", "text": "Mengirim email keberatan ke seluruh divisi agar tanggung jawab berpindah ke tim legal", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Kolaborasi cepat berbasis risiko memungkinkan kepatuhan regulasi terjaga sambil meminimalkan gangguan jadwal rilis.",
+      "tags": ["sjt", "agility"]
+    },
+    {
+      "module": "sjt-agility",
+      "subtopic": "Prioritas & Konflik Tim",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Anda menerima umpan balik kritis dari pimpinan saat presentasi karena data grafik kurang tajam. Bagaimana respons yang menunjukkan growth mindset?",
+      "options": [
+        { "key": "A", "text": "Membela diri bahwa waktu persiapan yang diberikan terlalu singkat", "score": 0 },
+        { "key": "B", "text": "Mencatat poin spesifik yang perlu diperbaiki, meminta contoh ekspektasi yang jelas, dan merevisi visualisasi sebelum rapat berikutnya", "score": 5 },
+        { "key": "C", "text": "Menghindari menjadi presenter pada pertemuan tim selanjutnya", "score": 0 },
+        { "key": "D", "text": "Menyalahkan tim data yang memasok angka mentah", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Growth mindset dan feedback agility tampak dari penerimaan masukan secara objektif lalu menindaklanjutinya dengan aksi terukur.",
+      "tags": ["sjt", "feedback"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Rasio Kesehatan Bank",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Rasio NPL (Non-Performing Loan) dalam perbankan digunakan untuk mengukur...",
+      "options": [
+        { "key": "A", "text": "Proporsi kredit bermasalah terhadap total kredit yang disalurkan", "score": 5 },
+        { "key": "B", "text": "Perbandingan dana pihak ketiga terhadap total aset tetap bank", "score": 0 },
+        { "key": "C", "text": "Laba bersih bank dibagi jumlah cabang operasional", "score": 0 },
+        { "key": "D", "text": "Rasio kecukupan modal minimum terhadap aset tertimbang risiko", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "NPL mengukur persentase kredit kurang lancar, diragukan, dan macet dibandingkan total portofolio kredit bank.",
+      "tags": ["perbankan", "npl"]
+    },
+    {
+      "module": "banking-tkt",
+      "subtopic": "Likuiditas & Regulasi",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Lembaga di Indonesia yang memiliki kewenangan utama mengawasi kegiatan operasional dan kesehatan perbankan serta industri jasa keuangan adalah...",
+      "options": [
+        { "key": "A", "text": "Kementerian Perdagangan", "score": 0 },
+        { "key": "B", "text": "Otoritas Jasa Keuangan (OJK)", "score": 5 },
+        { "key": "C", "text": "Lembaga Penjamin Simpanan (LPS) saja", "score": 0 },
+        { "key": "D", "text": "Badan Pemeriksa Keuangan (BPK)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "OJK menjalankan fungsi pengaturan dan pengawasan mikroprudensial sektor jasa keuangan termasuk perbankan, sementara BI fokus pada kebijakan moneter & makroprudensial.",
+      "tags": ["perbankan", "ojk"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Inversion",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "Not only _____ the core banking upgrade ahead of schedule, but the team also reduced batch processing time by 30 percent.",
+      "options": [
+        { "key": "A", "text": "the engineers completed", "score": 0 },
+        { "key": "B", "text": "did the engineers complete", "score": 5 },
+        { "key": "C", "text": "completed the engineers", "score": 0 },
+        { "key": "D", "text": "were the engineers complete", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Ekspresi negatif 'Not only' di awal kalimat mewajibkan inversi: auxiliary + subject + verb.",
+      "tags": ["toefl", "inversion"]
+    },
+    {
+      "module": "toefl-structure",
+      "subtopic": "Subject-Verb Agreement",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "The collection of quarterly risk reports stored in the archive _____ reviewed by the compliance committee every Friday.",
+      "options": [
+        { "key": "A", "text": "are", "score": 0 },
+        { "key": "B", "text": "is", "score": 5 },
+        { "key": "C", "text": "were", "score": 0 },
+        { "key": "D", "text": "have been", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Subjek inti adalah 'The collection' (singular), bukan 'reports', sehingga kata kerja present tense yang tepat adalah 'is'.",
+      "tags": ["toefl", "sva"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_bank_digital",
+      "subtopic": "Factual Detail",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "According to the passage, why do most major banks avoid a \"rip-and-replace\" strategy?",
+      "options": [
+        { "key": "A", "text": "Because mainframe hardware is no longer manufactured", "score": 0 },
+        { "key": "B", "text": "Because replacing legacy core systems overnight carries high risk", "score": 5 },
+        { "key": "C", "text": "Because customers prefer slower batch processing", "score": 0 },
+        { "key": "D", "text": "Because API gateways are prohibited by regulators", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Teks menyatakan mengganti core system semalam adalah langkah berisiko tinggi (high-risk move).",
+      "tags": ["toefl", "reading"]
+    },
+    {
+      "module": "toefl-reading",
+      "passage_id": "toefl_bank_digital",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "In the passage, the word \"preserve\" is closest in meaning to...",
+      "options": [
+        { "key": "A", "text": "maintain", "score": 5 },
+        { "key": "B", "text": "abandon", "score": 0 },
+        { "key": "C", "text": "delay", "score": 0 },
+        { "key": "D", "text": "duplicate", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "'Preserve transaction integrity' berarti menjaga atau mempertahankan integritas transaksi (maintain).",
+      "tags": ["toefl", "vocabulary"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Short Conversation",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "audio_script": "Woman: Have you submitted the updated budget spreadsheet to Sarah yet? Man: I finished the calculations, but I'm waiting for the IT department to confirm the final cloud hosting quote before I email it to her.",
+      "prompt": "What does the man mean?",
+      "options": [
+        { "key": "A", "text": "He has already emailed the final spreadsheet to Sarah", "score": 0 },
+        { "key": "B", "text": "He needs one more cost figure from IT before sending the file", "score": 5 },
+        { "key": "C", "text": "The IT department canceled the budget meeting", "score": 0 },
+        { "key": "D", "text": "He wants Sarah to do the calculations herself", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pria tersebut masih menunggu konfirmasi biaya cloud hosting dari departemen IT sebelum mengirimkan spreadsheet ke Sarah.",
+      "tags": ["toefl", "listening"]
+    },
+    {
+      "module": "toefl-listening",
+      "subtopic": "Campus & Workplace Mini-Talk",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "audio_script": "Speaker: Welcome to today's cybersecurity briefing. Beginning next Monday, all employees will be required to rotate their VPN tokens every 30 days. If your token expires over the weekend, please submit a reset ticket through the internal help desk portal before 8 AM so IT can clear the lock automatically.",
+      "prompt": "What should an employee do if their VPN token expires on Sunday?",
+      "options": [
+        { "key": "A", "text": "Wait until the following month for an automatic update", "score": 0 },
+        { "key": "B", "text": "Submit a reset ticket via the internal help desk portal before 8 AM", "score": 5 },
+        { "key": "C", "text": "Disable the VPN requirement completely", "score": 0 },
+        { "key": "D", "text": "Call the building security desk directly", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Pembicara menginstruksikan pegawai mengajukan tiket reset melalui portal help desk internal sebelum jam 8 pagi.",
+      "tags": ["toefl", "listening", "mini-talk"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_urban_heat",
+      "subtopic": "True / False / Not Given",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "TRUE, FALSE, or NOT GIVEN: \"Jakarta allocated a larger municipal budget for green corridors than Singapore.\"",
+      "options": [
+        { "key": "A", "text": "TRUE", "score": 0 },
+        { "key": "B", "text": "FALSE", "score": 0 },
+        { "key": "C", "text": "NOT GIVEN", "score": 5 }
+      ],
+      "correct_key": "C",
+      "explanation": "NOT GIVEN — kedua kota disebut menjalankan pilot project, namun perbandingan anggaran tidak dibahas di teks.",
+      "tags": ["ielts", "tfng"]
+    },
+    {
+      "module": "ielts-reading",
+      "passage_id": "ielts_urban_heat",
+      "subtopic": "Short Answer Completion",
+      "difficulty": "medium",
+      "question_type": "short_answer",
+      "source_batch": "builtin-v2",
+      "prompt": "According to the passage, what is the MAXIMUM number of years it typically takes for reduced air-conditioning demand to offset installation costs? (Write one word or number)",
+      "options": [],
+      "correct_key": null,
+      "answer_meta": {
+        "acceptedTexts": ["seven", "7", "seven years", "7 years"]
+      },
+      "explanation": "Teks menyebut 'within five to seven years', sehingga batas maksimum yang disebut adalah seven (7) years.",
+      "tags": ["ielts", "short-answer"]
+    },
+    {
+      "module": "toeic-business",
+      "passage_id": "toeic_memo_q1",
+      "subtopic": "Reading Business Memo",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Which banking service will remain unaffected during the maintenance window?",
+      "options": [
+        { "key": "A", "text": "Interbank transfers", "score": 0 },
+        { "key": "B", "text": "ATM cash withdrawals within the bank's own network", "score": 5 },
+        { "key": "C", "text": "Regional payment gateway settlement", "score": 0 },
+        { "key": "D", "text": "Shift supervisor scheduling", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Memo menyatakan penarikan tunai ATM di jaringan internal bank tetap beroperasi penuh (fully operational).",
+      "tags": ["toeic", "memo"]
+    },
+    {
+      "module": "toeic-business",
+      "subtopic": "Business Grammar",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Ms. Rahmawati will submit the finalized vendor proposal _____ she finishes reviewing the legal clauses this afternoon.",
+      "options": [
+        { "key": "A", "text": "as soon as", "score": 5 },
+        { "key": "B", "text": "despite", "score": 0 },
+        { "key": "C", "text": "during", "score": 0 },
+        { "key": "D", "text": "because of", "score": 0 }
+      ],
+      "correct_key": "A",
+      "explanation": "'as soon as' adalah konjungsi waktu yang diikuti klausa lengkap (subject + verb).",
+      "tags": ["toeic", "grammar"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "JOIN & Aggregations",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "code_snippet": "SELECT c.nama, COUNT(t.id) AS jml_trx\nFROM nasabah c\nLEFT JOIN transaksi t ON c.id = t.nasabah_id\nGROUP BY c.nama;",
+      "prompt": "Apa yang akan terjadi pada nasabah yang BELUM pernah melakukan transaksi sama sekali saat query di atas dijalankan?",
+      "options": [
+        { "key": "A", "text": "Nasabah tersebut tidak muncul di hasil query", "score": 0 },
+        { "key": "B", "text": "Nasabah tetap muncul dengan nilai jml_trx = 0", "score": 5 },
+        { "key": "C", "text": "Query menghasilkan error NULL division", "score": 0 },
+        { "key": "D", "text": "Nasabah muncul dengan jml_trx = NULL", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "LEFT JOIN mempertahankan seluruh baris tabel kiri dan COUNT(t.id) menghitung non-NULL sehingga menghasilkan 0.",
+      "tags": ["sql", "left-join"]
+    },
+    {
+      "module": "it-sql",
+      "subtopic": "Transaksi ACID",
+      "difficulty": "medium",
+      "question_type": "multi_select",
+      "source_batch": "builtin-v2",
+      "prompt": "Pilih DUA pernyataan yang benar mengenai properti ACID pada transaksi perbankan di RDBMS:",
+      "options": [
+        { "key": "A", "text": "Atomicity memastikan seluruh operasi transfer berhasil semua atau di-rollback semua", "score": 0 },
+        { "key": "B", "text": "Durability menjamin data yang sudah COMMIT tetap bertahan meski server mati mendadak", "score": 0 },
+        { "key": "C", "text": "Isolation berarti data boleh langsung dilihat transaksi lain sebelum COMMIT", "score": 0 },
+        { "key": "D", "text": "Consistency meniadakan kebutuhan foreign key dan constraint", "score": 0 }
+      ],
+      "correct_key": null,
+      "answer_meta": {
+        "acceptedKeys": ["A", "B"]
+      },
+      "explanation": "Atomicity (all-or-nothing) dan Durability (persisten pasca commit) adalah definisi benar dari sifat ACID.",
+      "tags": ["sql", "acid", "multi-select"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "OWASP & Keamanan Aplikasi",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Langkah mitigasi paling efektif untuk mencegah serangan SQL Injection pada aplikasi backend adalah...",
+      "options": [
+        { "key": "A", "text": "Menyembunyikan nama tabel di komentar HTML", "score": 0 },
+        { "key": "B", "text": "Menggunakan Parameterized Query / Prepared Statement", "score": 5 },
+        { "key": "C", "text": "Mengubah port database dari 5432 ke 5433", "score": 0 },
+        { "key": "D", "text": "Menghapus autentikasi pada endpoint internal", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Prepared Statement memisahkan struktur perintah SQL dari input pengguna sehingga input tidak dieksekusi sebagai kode SQL.",
+      "tags": ["security", "owasp", "sqli"]
+    },
+    {
+      "module": "it-netsec",
+      "subtopic": "HTTPS/TLS & Enkripsi",
+      "difficulty": "medium",
+      "question_type": "multi_select",
+      "source_batch": "builtin-v2",
+      "prompt": "Pilih DUA tujuan utama penggunaan protokol HTTPS/TLS pada layanan mobile banking:",
+      "options": [
+        { "key": "A", "text": "Menjaga kerahasiaan data dalam transit melalui enkripsi", "score": 0 },
+        { "key": "B", "text": "Memastikan integritas data dan autentikasi identitas server lewat sertifikat digital", "score": 0 },
+        { "key": "C", "text": "Meningkatkan kapasitas penyimpanan hard disk server", "score": 0 },
+        { "key": "D", "text": "Menggantikan kebutuhan indexing pada database", "score": 0 }
+      ],
+      "correct_key": null,
+      "answer_meta": {
+        "acceptedKeys": ["A", "B"]
+      },
+      "explanation": "TLS menyediakan confidentiality (enkripsi), integrity (MAC/AEAD), dan server authentication melalui sertifikat digital.",
+      "tags": ["network", "tls", "multi-select"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Disaster Recovery & HA",
+      "difficulty": "medium",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v1",
+      "prompt": "Dalam konteks Disaster Recovery (DR) Data Center, istilah RPO (Recovery Point Objective) mengacu pada...",
+      "options": [
+        { "key": "A", "text": "Batas maksimal waktu sistem boleh mati (downtime)", "score": 0 },
+        { "key": "B", "text": "Batas maksimal kehilangan data yang dapat ditoleransi (diukur dalam satuan waktu mundur ke backup terakhir)", "score": 5 },
+        { "key": "C", "text": "Jumlah server cadangan yang aktif di ruang produksi", "score": 0 },
+        { "key": "D", "text": "Kecepatan koneksi fiber optik antar cabang", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "RPO mengukur toleransi kehilangan data, sedangkan RTO mengukur batas maksimal waktu pemulihan layanan.",
+      "tags": ["datacenter", "rpo-rto"]
+    },
+    {
+      "module": "it-algosys",
+      "subtopic": "Kompleksitas Big-O",
+      "difficulty": "easy",
+      "question_type": "single_choice",
+      "source_batch": "builtin-v2",
+      "prompt": "Berapa kompleksitas waktu (time complexity) rata-rata algoritma Binary Search pada array terurut berukuran n?",
+      "options": [
+        { "key": "A", "text": "O(n)", "score": 0 },
+        { "key": "B", "text": "O(log n)", "score": 5 },
+        { "key": "C", "text": "O(n log n)", "score": 0 },
+        { "key": "D", "text": "O(n²)", "score": 0 }
+      ],
+      "correct_key": "B",
+      "explanation": "Setiap iterasi Binary Search memangkas ruang pencarian menjadi setengahnya sehingga kompleksitas waktunya O(log n).",
+      "tags": ["algoritma", "big-o"]
+    }
+  ]
+}
