@@ -33,6 +33,11 @@ const NON_SKD_TARGETS = new Set([
   'mandiri-odp-it',
   'rbb-bumn',
   'mnc-global',
+  'pcpm-bi',
+  'pcam-ojk',
+  'bflp-bri-it',
+  'odp-bni-it',
+  'itdp-bsi',
 ]);
 
 function aggregateModules(
@@ -234,17 +239,29 @@ export function computeScoreConversions(
         );
 
     const targetThreshold =
-      targetId === 'mandiri-odp-it' || targetId === 'mnc-global' ? 500 : 450;
+      targetId === 'itdp-bsi'
+        ? 525
+        : targetId === 'mandiri-odp-it' ||
+            targetId === 'bflp-bri-it' ||
+            targetId === 'mnc-global'
+          ? 500
+          : 450;
     const passed = totalScore >= targetThreshold;
 
     let verdictLabel = '';
-    if (totalScore >= 500) {
-      verdictLabel = 'Tembus Target Kompetitif (≥ 500)';
-    } else if (totalScore >= 450) {
+    if (totalScore >= targetThreshold) {
       verdictLabel =
-        targetThreshold === 500
-          ? `Tembus 450 • Kurang ${500 - totalScore} ke 500`
-          : 'Tembus Standar ODP & BUMN (≥ 450)';
+        targetThreshold === 525
+          ? 'Tembus Target ITDP BSI (≥ 525)'
+          : targetThreshold === 500
+            ? 'Tembus Target Kompetitif (≥ 500)'
+            : totalScore >= 500
+              ? 'Tembus Target Kompetitif (≥ 500)'
+              : 'Tembus Standar ODP & BUMN (≥ 450)';
+    } else if (totalScore >= 500) {
+      verdictLabel = `Tembus 500 • Kurang ${targetThreshold - totalScore} ke ${targetThreshold}`;
+    } else if (totalScore >= 450) {
+      verdictLabel = `Tembus 450 • Kurang ${targetThreshold - totalScore} ke ${targetThreshold}`;
     } else {
       verdictLabel = `Belum Mencapai Target ${targetThreshold} (−${targetThreshold - totalScore})`;
     }

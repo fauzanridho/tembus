@@ -11,7 +11,8 @@ export const MODULES: ModuleDefinition[] = [
   { id: 'shl-verbal', name: 'SHL Verbal', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 10, description: 'Evaluasi pernyataan Benar, Salah, atau Tidak Dapat Disimpulkan.', icon: 'file-text' },
   { id: 'akhlak', name: 'Core Values AKHLAK', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 8, description: 'Penerapan nilai Amanah, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.', icon: 'award' },
   { id: 'sjt-agility', name: 'Situational Judgement (SJT)', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 10, description: 'Pengambilan keputusan kerja dan ketangkasan belajar di situasi nyata.', icon: 'compass' },
-  { id: 'banking-tkt', name: 'Pengetahuan Perbankan (TKT)', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 10, description: 'Dasar perbankan, rasio kesehatan bank, BI, OJK, dan produk digital.', icon: 'building-2' },
+  { id: 'banking-tkt', name: 'Pengetahuan Perbankan (TKT)', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 10, description: 'Dasar perbankan konvensional & syariah (akad), rasio kesehatan bank, BI, OJK, dan produk digital.', icon: 'building-2' },
+  { id: 'regulasi-keuangan', name: 'Kebanksentralan BI, OJK & LPS', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 12, description: 'Mandat BI, kebijakan moneter, QRIS/BI-FAST, BSPI 2030, Proyek Garuda, sektor jasa keuangan OJK, dan penjaminan LPS (UU P2SK).', icon: 'landmark' },
 
   { id: 'toefl-structure', name: 'TOEFL Structure', category: 'Bahasa Inggris', scoringMode: 'binary', defaultMins: 12, description: 'Tata bahasa akademik, pelengkapan kalimat, dan analisis struktur.', icon: 'languages' },
   { id: 'toefl-reading', name: 'TOEFL Reading', category: 'Bahasa Inggris', scoringMode: 'binary', defaultMins: 15, description: 'Pemahaman bacaan akademik, ide pokok, dan kosakata konteks.', icon: 'book-marked' },
