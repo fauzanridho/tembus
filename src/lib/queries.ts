@@ -281,39 +281,62 @@ export async function getEnrichedTargets(userId: string | null): Promise<{
   return { targets, modules: enrichedModules };
 }
 
+async function getActiveUserMistakesMap(
+  userId: string
+): Promise<Map<string, { count: number; lastAt: Date }>> {
+  const rows = await db
+    .select({
+      questionId: attemptAnswers.questionId,
+      isCorrect: attemptAnswers.isCorrect,
+      createdAt: attemptAnswers.createdAt,
+    })
+    .from(attemptAnswers)
+    .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
+    .where(eq(examAttempts.userId, userId))
+    .orderBy(desc(attemptAnswers.createdAt), desc(examAttempts.createdAt));
+
+  const latestStatus = new Map<string, boolean>();
+  const wrongStats = new Map<string, { count: number; lastAt: Date }>();
+
+  for (const row of rows) {
+    // Rows are sorted newest -> oldest, so first occurrence is the latest attempt
+    if (!latestStatus.has(row.questionId)) {
+      latestStatus.set(row.questionId, row.isCorrect);
+    }
+
+    if (!row.isCorrect) {
+      const existing = wrongStats.get(row.questionId);
+      if (!existing) {
+        wrongStats.set(row.questionId, { count: 1, lastAt: row.createdAt });
+      } else {
+        existing.count += 1;
+        if (row.createdAt > existing.lastAt) existing.lastAt = row.createdAt;
+      }
+    }
+  }
+
+  const active = new Map<string, { count: number; lastAt: Date }>();
+  for (const [qId, isLatestCorrect] of latestStatus.entries()) {
+    if (isLatestCorrect) continue;
+    const stats = wrongStats.get(qId);
+    if (stats) active.set(qId, stats);
+  }
+  return active;
+}
+
 export async function getMistakeItems(
   userId: string | null
 ): Promise<MistakeItem[]> {
   if (!userId) return [];
 
-  const [wrongAnswers, allQuestions, allPassages, allModules] = await Promise.all([
-    db
-      .select({
-        questionId: attemptAnswers.questionId,
-        createdAt: attemptAnswers.createdAt,
-      })
-      .from(attemptAnswers)
-      .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
-      .where(
-        and(eq(examAttempts.userId, userId), eq(attemptAnswers.isCorrect, false))
-      ),
+  const [counts, allQuestions, allPassages, allModules] = await Promise.all([
+    getActiveUserMistakesMap(userId),
     db.select().from(questions),
     db.select().from(passages),
     db.select({ id: modules.id, name: modules.name }).from(modules),
   ]);
 
-  if (wrongAnswers.length === 0) return [];
-
-  const counts = new Map<string, { count: number; lastAt: Date }>();
-  for (const row of wrongAnswers) {
-    const existing = counts.get(row.questionId);
-    if (!existing) {
-      counts.set(row.questionId, { count: 1, lastAt: row.createdAt });
-    } else {
-      existing.count += 1;
-      if (row.createdAt > existing.lastAt) existing.lastAt = row.createdAt;
-    }
-  }
+  if (counts.size === 0) return [];
 
   const passageMap = new Map(allPassages.map((p) => [p.id, p]));
   const moduleNameMap = new Map(allModules.map((m) => [m.id, m.name]));
@@ -372,14 +395,8 @@ export async function getMistakeItems(
 
 export async function getMistakeCount(userId: string | null): Promise<number> {
   if (!userId) return 0;
-  const rows = await db
-    .select({ questionId: attemptAnswers.questionId })
-    .from(attemptAnswers)
-    .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
-    .where(
-      and(eq(examAttempts.userId, userId), eq(attemptAnswers.isCorrect, false))
-    );
-  return new Set(rows.map((r) => r.questionId)).size;
+  const active = await getActiveUserMistakesMap(userId);
+  return active.size;
 }
 
 export async function getAnalyticsSummary(userId: string | null) {

@@ -47,6 +47,8 @@ export function TargetHubClient({
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'order' | 'questions' | 'accuracy' | 'name'>('order');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [sessionLimit, setSessionLimit] = useState<number>(30);
+  const [shuffleQuestions, setShuffleQuestions] = useState<boolean>(true);
 
   const activeTarget = useMemo(
     () => targets.find((t) => t.id === activeTargetId) ?? targets[0],
@@ -133,18 +135,25 @@ export function TargetHubClient({
 
   const totalCount = filteredModules.length + filteredSimulators.length;
   const totalMins = targetModules.reduce((acc, m) => acc + m.defaultMins, 0);
+  const effectiveMins =
+    sessionLimit > 0 && activeTarget && sessionLimit < activeTarget.totalQuestions
+      ? Math.max(5, Math.ceil(sessionLimit * 1.2))
+      : totalMins;
+  const sessionExtraParams = `${sessionLimit > 0 ? `&limit=${sessionLimit}` : ''}${
+    shuffleQuestions ? '&shuffle=1' : ''
+  }`;
   const targetColor = getTargetColor(activeTarget?.color);
   const combinedModulesQuery = activeTarget?.moduleIds.join(',') ?? '';
   const combinedStudyHref = `/exam/${activeTarget?.id ?? 'gabungan'}?modules=${encodeURIComponent(
     combinedModulesQuery
   )}&mode=study&title=${encodeURIComponent(
     `Latihan Gabungan — ${activeTarget?.name ?? 'Tembus'}`
-  )}&mins=${totalMins}&targetId=${activeTarget?.id ?? ''}`;
+  )}&mins=${effectiveMins}&targetId=${activeTarget?.id ?? ''}${sessionExtraParams}`;
   const fullTryoutHref = `/exam/${activeTarget?.id ?? 'paket'}?modules=${encodeURIComponent(
     combinedModulesQuery
   )}&mode=tryout&title=${encodeURIComponent(
     `Simulasi Full Paket — ${activeTarget?.name ?? 'Tembus'}`
-  )}&mins=${totalMins}&targetId=${activeTarget?.id ?? ''}`;
+  )}&mins=${effectiveMins}&targetId=${activeTarget?.id ?? ''}${sessionExtraParams}`;
 
   const tabs = [
     { id: 'all', label: 'Semua' },
@@ -282,7 +291,35 @@ export function TargetHubClient({
             ) : null}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#EAECF0] bg-white text-[12px] text-[#344054]">
+              <span className="text-[#667085]">Sesi:</span>
+              <select
+                value={sessionLimit}
+                onChange={(e) => setSessionLimit(Number(e.target.value))}
+                className="bg-transparent focus:outline-none text-[12px] font-medium cursor-pointer"
+                aria-label="Jumlah soal per sesi"
+              >
+                <option value={15}>15 soal</option>
+                <option value={30}>30 soal</option>
+                <option value={50}>50 soal</option>
+                <option value={100}>100 soal</option>
+                <option value={0}>Semua</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShuffleQuestions((v) => !v)}
+              className={`inline-flex items-center px-2.5 py-1.5 rounded-lg border text-[12px] font-medium transition-colors ${
+                shuffleQuestions
+                  ? 'bg-[#F4F3FF] border-[#E0DEFF] text-[#4C3EE8]'
+                  : 'bg-white border-[#EAECF0] text-[#475467] hover:bg-[#F9FAFB]'
+              }`}
+            >
+              {shuffleQuestions ? 'Acak Aktif' : 'Urut Modul'}
+            </button>
+
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#EAECF0] bg-white text-[12px] text-[#344054]">
               <ArrowUpDown className="w-3.5 h-3.5 text-[#667085]" />
               <select

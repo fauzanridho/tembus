@@ -22,7 +22,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
   if (targetId) queryBase.set('targetId', targetId);
 
   const studyHref = `/exam/${mod.id}?${queryBase.toString()}&mode=study`;
-  const tryoutHref = `/exam/${mod.id}?${queryBase.toString()}&mode=tryout`;
+  const tryoutHref = `/exam/${mod.id}?${queryBase.toString()}&mode=tryout&limit=25&shuffle=1`;
   const hasQuestions = mod.questionCount > 0;
 
   if (viewMode === 'list') {

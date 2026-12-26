@@ -47,6 +47,8 @@ export function BuilderClient({
   const [description, setDescription] = useState('');
   const [passingNote, setPassingNote] = useState('');
   const [durationMins, setDurationMins] = useState(30);
+  const [questionLimit, setQuestionLimit] = useState(30);
+  const [shuffleQuestions, setShuffleQuestions] = useState(true);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; msg: string } | null>(
     null
@@ -161,6 +163,8 @@ export function BuilderClient({
       title: groupName.trim() || 'Custom Tryout Tembus',
       mins: String(Math.max(1, durationMins)),
     });
+    if (questionLimit > 0) qs.set('limit', String(questionLimit));
+    if (shuffleQuestions) qs.set('shuffle', '1');
     router.push(`/exam/custom?${qs.toString()}`);
   };
 
@@ -349,6 +353,34 @@ export function BuilderClient({
                       />
                     </div>
                   </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 items-end">
+                  <div>
+                    <label className="block text-[12px] font-medium text-[#344054] mb-1">
+                      Jumlah Soal
+                    </label>
+                    <select
+                      value={questionLimit}
+                      onChange={(e) => setQuestionLimit(Number(e.target.value))}
+                      className="w-full px-3 py-2 text-[13px] bg-white border border-[#D0D5DD] rounded-lg focus:outline-none focus:border-[#4C3EE8]"
+                    >
+                      <option value={0}>Semua Soal</option>
+                      <option value={15}>15 Soal</option>
+                      <option value={30}>30 Soal</option>
+                      <option value={50}>50 Soal</option>
+                      <option value={100}>100 Soal</option>
+                    </select>
+                  </div>
+                  <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#EAECF0] bg-white text-[12.5px] font-medium text-[#344054] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={shuffleQuestions}
+                      onChange={(e) => setShuffleQuestions(e.target.checked)}
+                      className="rounded accent-[#4C3EE8]"
+                    />
+                    <span>Acak urutan soal</span>
+                  </label>
                 </div>
 
                 <div>
