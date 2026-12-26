@@ -30,12 +30,25 @@ interface SeedFileData {
 }
 
 function collectSeedFiles(): Array<{ name: string; fullPath: string }> {
-  const files: Array<{ name: string; fullPath: string }> = [
-    {
+  const cliArgs = process.argv.slice(2).filter(Boolean);
+  if (cliArgs.length > 0) {
+    return cliArgs.map((arg) => {
+      const fullPath = path.isAbsolute(arg) ? arg : path.resolve(process.cwd(), arg);
+      if (!fs.existsSync(fullPath)) {
+        throw new Error(`File seed tidak ditemukan: ${fullPath}`);
+      }
+      return { name: path.relative(process.cwd(), fullPath), fullPath };
+    });
+  }
+
+  const files: Array<{ name: string; fullPath: string }> = [];
+  const seedQuestionsPath = path.join(process.cwd(), 'src/data/seed-questions.json');
+  if (fs.existsSync(seedQuestionsPath)) {
+    files.push({
       name: 'seed-questions.json',
-      fullPath: path.join(process.cwd(), 'src/data/seed-questions.json'),
-    },
-  ];
+      fullPath: seedQuestionsPath,
+    });
+  }
 
   const banksDir = path.join(process.cwd(), 'src/data/banks');
   if (fs.existsSync(banksDir)) {
@@ -122,14 +135,24 @@ async function seed() {
     }
   }
 
-  // 3. Collect Passages & Questions from seed-questions.json + src/data/banks/*.json
+  // 3. Collect Passages & Questions from CLI args or local JSON files if present
   const files = collectSeedFiles();
+  if (files.length === 0) {
+    console.log(
+      `Seed selesai! (${MODULES.length} modul & ${PRESET_TARGETS.length} target disinkronkan; tidak ada file JSON soal lokal baru yang ditemukan).`
+    );
+    return;
+  }
+
   const allPassages: NonNullable<SeedFileData['passages']> = [];
   const allQuestions: Array<{ file: string; q: ImportQuestionPayload }> = [];
 
   for (const file of files) {
     const raw = fs.readFileSync(file.fullPath, 'utf-8');
-    const data = JSON.parse(raw) as SeedFileData;
+    const parsed = JSON.parse(raw) as SeedFileData | ImportQuestionPayload[];
+    const data: SeedFileData = Array.isArray(parsed)
+      ? { questions: parsed }
+      : parsed;
     for (const p of data.passages ?? []) {
       allPassages.push(p);
     }

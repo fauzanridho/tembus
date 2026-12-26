@@ -1,11 +1,11 @@
 import type { ModuleDefinition, SimulatorDefinition } from '../lib/types';
 
 export const MODULES: ModuleDefinition[] = [
-  { id: 'twk', name: 'Wawasan Kebangsaan (TWK)', category: 'CPNS', scoringMode: 'binary', defaultMins: 10, description: 'Pancasila, UUD 1945, pilar kebangsaan, dan integritas ASN.', icon: 'landmark' },
-  { id: 'tiu-verbal', name: 'Penalaran Verbal (TIU)', category: 'Kognitif & CPNS', scoringMode: 'binary', defaultMins: 10, description: 'Sinonim, antonim, analogi kata, dan penarikan simpulan.', icon: 'book-open' },
-  { id: 'tiu-numerik', name: 'Penalaran Numerik (TIU)', category: 'Kognitif & CPNS', scoringMode: 'binary', defaultMins: 12, description: 'Deret angka, berhitung cepat, dan perbandingan kuantitatif.', icon: 'calculator' },
-  { id: 'tiu-figural', name: 'Penalaran Figural (TIU)', category: 'Kognitif & CPNS', scoringMode: 'binary', defaultMins: 10, description: 'Pola rotasi, deret gambar, dan logika spasial.', icon: 'shapes' },
-  { id: 'tkp', name: 'Karakteristik Pribadi (TKP)', category: 'CPNS', scoringMode: 'weighted', defaultMins: 10, description: 'Pelayanan publik, profesionalisme, dan jejaring kerja skala 1–5.', icon: 'heart-handshake' },
+  { id: 'twk', name: 'Wawasan Kebangsaan (TWK)', category: 'CPNS', scoringMode: 'binary', defaultMins: 10, description: 'Nasionalisme, integritas, bela negara, empat konsensus kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), dan Bahasa Indonesia.', icon: 'landmark' },
+  { id: 'tiu-verbal', name: 'Penalaran Verbal (TIU)', category: 'Kognitif & CPNS', scoringMode: 'binary', defaultMins: 10, description: 'Silogisme (deduktif), penalaran induktif (pola & generalisasi), serta penalaran analitis berbasis syarat dan batasan.', icon: 'book-open' },
+  { id: 'tiu-numerik', name: 'Penalaran Numerik (TIU)', category: 'Kognitif & CPNS', scoringMode: 'binary', defaultMins: 12, description: 'Berhitung, deret angka, perbandingan kuantitatif (2–3 data), dan soal cerita.', icon: 'calculator' },
+  { id: 'tiu-figural', name: 'Penalaran Figural (TIU)', category: 'Kognitif & CPNS', scoringMode: 'binary', defaultMins: 10, description: 'Serial (deret gambar), analogi hubungan antar-gambar, dan penalaran matriks multi-perspektif.', icon: 'shapes' },
+  { id: 'tkp', name: 'Karakteristik Pribadi (TKP)', category: 'CPNS', scoringMode: 'weighted', defaultMins: 10, description: 'Pelayanan publik, jejaring kerja, sosial budaya, adaptasi TIK secara etis, profesionalisme, dan anti radikalisme (skala 1–5).', icon: 'heart-handshake' },
 
   { id: 'shl-numerical', name: 'SHL Numerik', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 12, description: 'Analisis tabel bisnis, rasio keuangan, dan pertumbuhan data.', icon: 'bar-chart-3' },
   { id: 'shl-verbal', name: 'SHL Verbal', category: 'Corporate & BUMN', scoringMode: 'binary', defaultMins: 10, description: 'Evaluasi pernyataan Benar, Salah, atau Tidak Dapat Disimpulkan.', icon: 'file-text' },
