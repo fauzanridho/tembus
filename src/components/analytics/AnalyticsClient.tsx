@@ -23,6 +23,7 @@ import { AppShell } from '@/components/shell/AppShell';
 import { ProgressRing } from '@/components/cards/ProgressRing';
 import type { EnrichedTarget, MistakeItem, WeaknessSubtopic } from '@/lib/queries';
 import {
+  EXAM_MODE_LABELS,
   formatShortDate,
   formatTimer,
   SIMULATOR_TYPE_LABELS,
@@ -82,19 +83,19 @@ export function AnalyticsClient({
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>
             <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">
-              Analitik Progres & Bank Kesalahan
+              Progres Belajar
             </h1>
             <p className="text-[13px] text-[#667085] mt-0.5">
-              Pantau akurasi per modul, deteksi subtopik terlemah, dan ulangi soal yang pernah salah dijawab.
+              Pantau perkembangan akurasi, temukan topik yang perlu diperkuat, dan ulangi soal yang keliru.
             </p>
           </div>
           {mistakes.length > 0 ? (
             <Link
-              href="/exam/mistakes?mode=mistake_drill&title=Drill%20Bank%20Kesalahan"
+              href="/exam/mistakes?mode=mistake_drill&title=Ulang%20Soal%20Salah"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Latih Ulang Soal Salah ({mistakes.length})
+              Ulang Soal Salah ({mistakes.length})
             </Link>
           ) : null}
         </header>
@@ -103,7 +104,7 @@ export function AnalyticsClient({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="rounded-2xl border border-[#EAECF0] bg-white p-4">
             <div className="flex items-center justify-between text-[12px] text-[#667085]">
-              <span>Total Sesi Ujian</span>
+              <span>Sesi Selesai</span>
               <FileCheck2 className="w-4 h-4 text-[#98A2B3]" />
             </div>
             <div className="text-[26px] font-bold text-[#101828] mt-2 tabular-nums">
@@ -113,7 +114,7 @@ export function AnalyticsClient({
 
           <div className="rounded-2xl border border-[#EAECF0] bg-white p-4">
             <div className="flex items-center justify-between text-[12px] text-[#667085]">
-              <span>Soal Dikerjakan</span>
+              <span>Total Soal</span>
               <BarChart2 className="w-4 h-4 text-[#98A2B3]" />
             </div>
             <div className="text-[26px] font-bold text-[#101828] mt-2 tabular-nums">
@@ -123,7 +124,7 @@ export function AnalyticsClient({
 
           <div className="rounded-2xl border border-[#EAECF0] bg-white p-4 flex items-center justify-between">
             <div>
-              <div className="text-[12px] text-[#667085]">Rata-rata Akurasi</div>
+              <div className="text-[12px] text-[#667085]">Akurasi Rata-rata</div>
               <div className="text-[26px] font-bold text-[#101828] mt-2 tabular-nums">
                 {kpis.totalAnswered > 0 ? `${kpis.avgAccuracyPct}%` : '—'}
               </div>
@@ -138,7 +139,7 @@ export function AnalyticsClient({
 
           <div className="rounded-2xl border border-[#EAECF0] bg-white p-4">
             <div className="flex items-center justify-between text-[12px] text-[#667085]">
-              <span>Bank Kesalahan</span>
+              <span>Perlu Diulang</span>
               <AlertTriangle className="w-4 h-4 text-amber-500" />
             </div>
             <div className="text-[26px] font-bold text-amber-600 mt-2 tabular-nums">
@@ -195,14 +196,14 @@ export function AnalyticsClient({
 
           <div className="lg:col-span-5 rounded-2xl border border-[#EAECF0] bg-white p-5">
             <h2 className="text-[15px] font-bold text-[#101828] mb-1">
-              Weakness Radar (Subtopik)
+              Topik yang Perlu Ditingkatkan
             </h2>
             <p className="text-[12px] text-[#667085] mb-4">
-              Diurutkan dari akurasi terendah agar fokus belajarmu tepat sasaran.
+              Diurutkan dari akurasi terendah agar belajarmu lebih tepat sasaran.
             </p>
             {weaknesses.length === 0 ? (
               <div className="h-[210px] flex items-center justify-center text-[13px] text-[#667085] bg-[#F9FAFB] rounded-xl border border-dashed border-[#D0D5DD]">
-                Kerjakan beberapa soal untuk memetakan subtopik terlemah.
+                Selesaikan satu sesi untuk melihat pemetaan topik terlemahmu.
               </div>
             ) : (
               <div className="space-y-3 max-h-[260px] overflow-y-auto pr-1">
@@ -257,26 +258,26 @@ export function AnalyticsClient({
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 className="text-[15px] font-bold text-[#101828]">
-                Bank Kesalahan (Mistake Bank)
+                Evaluasi Soal Salah
               </h2>
               <p className="text-[12px] text-[#667085]">
-                Soal yang pernah salah dijawab atau belum mencapai bobot maksimal.
+                Kumpulan soal yang masih keliru atau belum mencapai skor maksimal.
               </p>
             </div>
             {mistakes.length > 0 ? (
               <Link
-                href="/exam/mistakes?mode=mistake_drill&title=Drill%20Bank%20Kesalahan"
+                href="/exam/mistakes?mode=mistake_drill&title=Ulang%20Soal%20Salah"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E0DEFF] bg-[#F4F3FF] text-[#4C3EE8] text-[12px] font-semibold hover:bg-[#EAE8FF]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Latih Ulang Semua
+                Ulang Semua
               </Link>
             ) : null}
           </div>
 
           {mistakes.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[#D0D5DD] bg-[#F9FAFB] p-6 text-center text-[13px] text-[#667085]">
-              Tidak ada soal salah tercatat saat ini. Kerja bagus!
+              Belum ada soal salah yang tercatat.
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -323,11 +324,11 @@ export function AnalyticsClient({
           <div className="lg:col-span-7 rounded-2xl border border-[#EAECF0] bg-white p-5">
             <h2 className="text-[15px] font-bold text-[#101828] mb-3 flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#667085]" />
-              Riwayat Sesi Terbaru
+              Riwayat Latihan
             </h2>
             {recentAttempts.length === 0 ? (
               <p className="text-[13px] text-[#667085] py-4">
-                Belum ada riwayat sesi ujian.
+                Belum ada sesi yang diselesaikan.
               </p>
             ) : (
               <div className="divide-y divide-[#F2F4F7]">
@@ -343,7 +344,7 @@ export function AnalyticsClient({
                       <div className="text-[11px] text-[#667085]">
                         {formatShortDate(att.createdAt)} •{' '}
                         <span className="font-mono">{formatTimer(att.durationSec)}</span> •{' '}
-                        {att.mode}
+                        {EXAM_MODE_LABELS[att.mode] ?? att.mode}
                       </div>
                     </div>
                     <div className="text-right shrink-0">
@@ -363,7 +364,7 @@ export function AnalyticsClient({
           <div className="lg:col-span-5 rounded-2xl border border-[#EAECF0] bg-white p-5">
             <h2 className="text-[15px] font-bold text-[#101828] mb-3 flex items-center gap-2">
               <Gamepad2 className="w-4 h-4 text-[#667085]" />
-              Log Simulator Terbaru
+              Riwayat Simulator
             </h2>
             {recentSimulatorLogs.length === 0 ? (
               <p className="text-[13px] text-[#667085] py-4">

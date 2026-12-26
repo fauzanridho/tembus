@@ -15,10 +15,10 @@ export default async function SimulatorsHubPage() {
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="pb-5 border-b border-[#EAECF0]">
           <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">
-            Arena Simulator Interaktif
+            Simulator Psikotes & Wawancara
           </h1>
           <p className="text-[13px] text-[#667085] mt-0.5">
-            Latihan psikotes dan asesmen khusus yang tidak berbentuk pilihan ganda — skor otomatis tersimpan ke riwayat.
+            Latih kecepatan hitung, daya ingat pola, prioritas kerja, hingga esai dan wawancara berwaktu.
           </p>
         </header>
 

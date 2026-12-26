@@ -229,10 +229,10 @@ export function KraepelinClient({
             className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#667085] hover:text-[#101828] mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Kembali ke Arena Simulator
+            Kembali ke Simulator
           </Link>
           <h1 className="text-[20px] font-bold text-[#101828]">
-            Kraepelin / Pauli Digital
+            Tes Koran Kraepelin
           </h1>
           <p className="text-[13px] text-[#667085]">
             Jumlahkan dua angka berurutan dari bawah ke atas, lalu ketik digit satuannya saja (mis. 7 + 8 = 15 → tekan <span className="font-mono font-semibold text-[#101828]">5</span>).
@@ -390,7 +390,7 @@ export function KraepelinClient({
                 onClick={() => finishSession(histRef.current)}
                 className="w-full py-2 rounded-lg text-[12px] font-medium text-[#667085] hover:text-red-600"
               >
-                Akhiri lebih awal
+                Selesai Lebih Awal
               </button>
             </div>
           </div>
@@ -403,7 +403,7 @@ export function KraepelinClient({
                 <div>
                   <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-2">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    {savedId ? 'Hasil tersimpan ke database' : 'Sesi selesai'}
+                    {savedId ? 'Hasil latihan tersimpan' : 'Sesi selesai'}
                   </div>
                   <h2 className="text-[18px] font-bold text-[#101828]">
                     Kurva Kecepatan vs Ketelitian
@@ -439,7 +439,7 @@ export function KraepelinClient({
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#F9FAFB] border border-[#EAECF0] p-3.5">
-                  <div className="text-[11px] text-[#667085]">Rentang Janker</div>
+                  <div className="text-[11px] text-[#667085]">Stabilitas (Janker)</div>
                   <div className="text-[20px] font-bold text-[#101828] tabular-nums">
                     {summary.range}
                   </div>

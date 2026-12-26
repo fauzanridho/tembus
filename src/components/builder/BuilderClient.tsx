@@ -121,7 +121,7 @@ export function BuilderClient({
       setPassingNote('');
       setFeedback({
         type: 'ok',
-        msg: `Grup "${json.name}" berhasil disimpan dan muncul di sidebar.`,
+        msg: `Paket "${json.name}" berhasil disimpan ke daftar jalur seleksi.`,
       });
     } catch {
       setFeedback({ type: 'err', msg: 'Terjadi kesalahan jaringan.' });
@@ -159,10 +159,10 @@ export function BuilderClient({
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="pb-5 border-b border-[#EAECF0]">
           <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">
-            Custom Group & Tryout Builder
+            Susun Paket Latihan
           </h1>
           <p className="text-[13px] text-[#667085] mt-0.5">
-            Kombinasikan modul & simulator pilihanmu. Jalankan tryout instan atau simpan permanen ke sidebar sebagai target instansi.
+            Kombinasikan modul dan simulator pilihanmu. Langsung mulai kerjakan atau simpan ke daftar jalur seleksi.
           </p>
         </header>
 
@@ -299,13 +299,13 @@ export function BuilderClient({
               <div className="space-y-3 pt-1">
                 <div>
                   <label className="block text-[12px] font-medium text-[#344054] mb-1">
-                    Nama Grup / Sesi
+                    Nama Paket
                   </label>
                   <input
                     type="text"
                     value={groupName}
                     onChange={(e) => setGroupName(e.target.value)}
-                    placeholder="cth. Bank BNI ODP IT 2027"
+                    placeholder="Misal: Persiapan ODP IT Bank BNI"
                     className="w-full px-3 py-2 text-[13px] bg-white border border-[#D0D5DD] rounded-lg focus:outline-none focus:border-[#4C3EE8]"
                   />
                 </div>
@@ -313,13 +313,13 @@ export function BuilderClient({
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <label className="block text-[12px] font-medium text-[#344054] mb-1">
-                      Badge
+                      Label
                     </label>
                     <input
                       type="text"
                       value={badge}
                       onChange={(e) => setBadge(e.target.value)}
-                      placeholder="Custom Grup"
+                      placeholder="Paket Kustom"
                       className="w-full px-3 py-2 text-[13px] bg-white border border-[#D0D5DD] rounded-lg focus:outline-none focus:border-[#4C3EE8]"
                     />
                   </div>
@@ -366,13 +366,13 @@ export function BuilderClient({
 
                 <div>
                   <label className="block text-[12px] font-medium text-[#344054] mb-1">
-                    Catatan Passing Grade (opsional)
+                    Target Skor (opsional)
                   </label>
                   <input
                     type="text"
                     value={passingNote}
                     onChange={(e) => setPassingNote(e.target.value)}
-                    placeholder="cth. Kejar akurasi ≥ 80%"
+                    placeholder="Misal: Kejar akurasi minimal 80%"
                     className="w-full px-3 py-2 text-[13px] bg-white border border-[#D0D5DD] rounded-lg focus:outline-none focus:border-[#4C3EE8]"
                   />
                 </div>
@@ -397,7 +397,7 @@ export function BuilderClient({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold transition-colors"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  Mulai Tryout Instan
+                  Mulai Tryout Sekarang
                 </button>
                 <button
                   type="button"
@@ -405,7 +405,7 @@ export function BuilderClient({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-[13px] font-medium transition-colors"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  Mulai Mode Belajar
+                  Latihan Mode Belajar
                 </button>
                 <button
                   type="button"
@@ -414,7 +414,7 @@ export function BuilderClient({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[#E0DEFF] bg-[#F4F3FF] hover:bg-[#EAE8FF] text-[#4C3EE8] text-[13px] font-semibold transition-colors disabled:opacity-60"
                 >
                   <Save className="w-3.5 h-3.5" />
-                  {saving ? 'Menyimpan...' : 'Simpan Grup Permanen'}
+                  {saving ? 'Menyimpan...' : 'Simpan ke Daftar Target'}
                 </button>
               </div>
             </div>
@@ -424,11 +424,11 @@ export function BuilderClient({
         {/* Saved Custom Targets */}
         <section className="mt-10 pt-6 border-t border-[#EAECF0]">
           <h2 className="text-[15px] font-bold text-[#101828] mb-3">
-            Grup Kustom Tersimpan ({customTargets.length})
+            Paket Tersimpan ({customTargets.length})
           </h2>
           {customTargets.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[#D0D5DD] bg-[#F9FAFB] p-6 text-center text-[13px] text-[#667085]">
-              Belum ada grup kustom. Buat satu di atas agar langsung muncul di sidebar Hub Target.
+              Belum ada paket kustom yang disimpan. Susun satu di atas agar langsung muncul di daftar jalur seleksi.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

@@ -83,19 +83,25 @@ export function formatTimer(totalSec: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
+export const EXAM_MODE_LABELS: Record<string, string> = {
+  study: 'Mode Belajar',
+  tryout: 'Tryout',
+  mistake_drill: 'Ulang Soal Salah',
+};
+
 export function formatRelativeTime(isoDate: string | Date | null | undefined): string {
-  if (!isoDate) return 'Belum dicoba';
+  if (!isoDate) return 'Belum dikerjakan';
   const date = typeof isoDate === 'string' ? new Date(isoDate) : isoDate;
-  if (Number.isNaN(date.getTime())) return 'Belum dicoba';
+  if (Number.isNaN(date.getTime())) return 'Belum dikerjakan';
 
   const diffMs = Date.now() - date.getTime();
   const diffMin = Math.floor(diffMs / 60000);
   if (diffMin < 1) return 'Baru saja';
-  if (diffMin < 60) return `${diffMin}m lalu`;
+  if (diffMin < 60) return `${diffMin} menit lalu`;
   const diffHr = Math.floor(diffMin / 60);
-  if (diffHr < 24) return `${diffHr}j lalu`;
+  if (diffHr < 24) return `${diffHr} jam lalu`;
   const diffDay = Math.floor(diffHr / 24);
-  if (diffDay < 30) return `${diffDay}h lalu`;
+  if (diffDay < 30) return `${diffDay} hari lalu`;
   return date.toLocaleDateString('id-ID', {
     day: 'numeric',
     month: 'short',
@@ -124,10 +130,10 @@ export function slugifyTargetId(name: string): string {
 }
 
 export const SIMULATOR_TYPE_LABELS: Record<string, string> = {
-  kraepelin: 'Kraepelin / Pauli',
-  ielts_writing: 'IELTS Writing Studio',
-  ielts_speaking: 'Speaking / HireVue',
-  gba_memory: 'GBA Memory Matrix',
-  gba_stroop: 'GBA Stroop Test',
-  intray: 'In-Tray Case Simulator',
+  kraepelin: 'Tes Koran Kraepelin',
+  ielts_writing: 'Studio Writing IELTS',
+  ielts_speaking: 'Simulasi Wawancara & Speaking',
+  gba_memory: 'Tes Kognitif: Memori Pola',
+  gba_stroop: 'Tes Kognitif: Reaksi Stroop',
+  intray: 'Studi Kasus In-Tray',
 };

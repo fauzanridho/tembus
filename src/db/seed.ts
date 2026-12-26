@@ -23,7 +23,7 @@ async function seed() {
 
   console.log('Seeding Tembus database...');
 
-  // 1. Seed Modules
+  // 1. Seed Modules (upsert copywriting & metadata without touching relations)
   for (const m of MODULES) {
     await db
       .insert(modules)
@@ -36,7 +36,17 @@ async function seed() {
         description: m.description,
         icon: m.icon,
       })
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: modules.id,
+        set: {
+          name: m.name,
+          category: m.category,
+          scoringMode: m.scoringMode,
+          defaultMins: m.defaultMins,
+          description: m.description,
+          icon: m.icon,
+        },
+      });
   }
 
   // 2. Seed Preset Target Profiles & Target-Module Relations
@@ -53,7 +63,17 @@ async function seed() {
         isCustom: false,
         simulatorsJson: t.simulators,
       })
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: targetProfiles.id,
+        set: {
+          name: t.name,
+          badge: t.badge,
+          color: t.color,
+          description: t.description,
+          passingNote: t.passingNote,
+          simulatorsJson: t.simulators,
+        },
+      });
 
     for (let i = 0; i < t.modules.length; i++) {
       await db

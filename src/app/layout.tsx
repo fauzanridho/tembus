@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Tembus — All-in-One Career & Recruitment Exam Prep',
+  title: 'Tembus — Persiapan Seleksi CPNS, BUMN, ODP & Karier',
   description:
-    'Platform latihan terpadu untuk seleksi ODP BUMN/Perbankan, CPNS SKD/SKB IT, RBB BUMN, TOEFL/IELTS/TOEIC, SHL/SJT, dan simulator psikotes interaktif.',
+    'Platform latihan soal terstruktur, tryout berwaktu, dan simulator psikotes interaktif untuk persiapan ODP Perbankan, CPNS, RBB BUMN, TOEFL/IELTS, dan MNC.',
 };
 
 export default function RootLayout({

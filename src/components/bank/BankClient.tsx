@@ -274,10 +274,10 @@ export function BankClient({
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>
             <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">
-              Manajer Bank Soal
+              Bank Soal
             </h1>
             <p className="text-[13px] text-[#667085] mt-0.5">
-              Satu bank soal terpusat ({items.length} total) dengan deduplikasi SHA-256 otomatis saat bulk import JSON.
+              Kelola {items.length} soal latihan, atur status tayang, atau impor sekaligus dari file JSON tanpa duplikasi.
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -291,7 +291,7 @@ export function BankClient({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-[13px] font-medium"
             >
               <Upload className="w-3.5 h-3.5" />
-              Bulk Import JSON
+              Impor JSON
             </button>
             <button
               type="button"
@@ -349,8 +349,8 @@ export function BankClient({
             className="px-3 py-1.5 text-[12px] font-medium border border-[#EAECF0] rounded-lg bg-white text-[#344054]"
           >
             <option value="all">Semua Status</option>
-            <option value="published">Published</option>
-            <option value="draft">Draft</option>
+            <option value="published">Aktif</option>
+            <option value="draft">Draf</option>
           </select>
 
           <span className="text-[12px] font-semibold text-[#667085] ml-auto">
@@ -406,7 +406,7 @@ export function BankClient({
                             : 'bg-[#F2F4F7] border-[#D0D5DD] text-[#475467] hover:bg-[#EAECF0]'
                         }`}
                       >
-                        {q.status}
+                        {q.status === 'published' ? 'Aktif' : 'Draf'}
                       </button>
                     </td>
                     <td className="py-3 px-3 text-right whitespace-nowrap">
@@ -434,10 +434,10 @@ export function BankClient({
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-[17px] font-bold text-[#101828]">
-                  Bulk Import JSON (Anti-Duplikat)
+                  Impor Soal dari JSON
                 </h2>
                 <p className="text-[12px] text-[#667085]">
-                  Sistem menghitung SHA-256 content_hash dari modul + teks soal untuk menolak duplikat otomatis.
+                  Soal yang sama akan otomatis dilewati agar bank soal tetap bersih.
                 </p>
               </div>
               <button
@@ -518,7 +518,7 @@ export function BankClient({
                 disabled={importing}
                 className="px-4 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold disabled:opacity-60"
               >
-                {importing ? 'Memproses...' : 'Jalankan Import'}
+                {importing ? 'Memproses...' : 'Impor Sekarang'}
               </button>
             </div>
           </div>

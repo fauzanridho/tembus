@@ -45,7 +45,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
             </span>
             {mod.scoringMode === 'weighted' ? (
               <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F4F3FF] text-[#4C3EE8] border border-[#E0DEFF]">
-                Bobot 1–5
+                Skala 1–5
               </span>
             ) : null}
           </div>
@@ -65,7 +65,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
         <div className="flex items-center gap-5 shrink-0">
           <div className="hidden md:flex items-center gap-4 pr-3 border-r border-[#EAECF0]">
             <ProgressRing value={mod.avgAccuracyPct} label="Akurasi" size={26} />
-            <ProgressRing value={mod.completionPct} label="Selesai" size={26} />
+            <ProgressRing value={mod.completionPct} label="Tuntas" size={26} />
           </div>
           <div className="flex items-center gap-2">
             {hasQuestions ? (
@@ -90,7 +90,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
                 href="/bank"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dashed border-[#D0D5DD] text-[#667085] hover:text-[#101828] text-[12px] font-medium"
               >
-                + Tambah Soal
+                Tambah Soal
               </Link>
             )}
           </div>
@@ -111,7 +111,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
           </span>
           {!hasQuestions ? (
             <span className="inline-flex items-center bg-white/90 text-[#475467] text-[11px] font-medium px-2 py-0.5 rounded-md">
-              Kosong
+              Belum Ada Soal
             </span>
           ) : null}
         </div>
@@ -128,7 +128,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
           <ProgressRing value={mod.avgAccuracyPct} label="Akurasi" />
         </div>
         <div className="pl-3">
-          <ProgressRing value={mod.completionPct} label="Selesai" />
+          <ProgressRing value={mod.completionPct} label="Tuntas" />
         </div>
       </div>
 
@@ -145,7 +145,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
                 : 'bg-[#F2F4F7] text-[#475467]'
             }`}
           >
-            {mod.scoringMode === 'weighted' ? 'Bobot 1–5' : 'Biner'}
+            {mod.scoringMode === 'weighted' ? 'Skala 1–5' : 'Skor Tetap'}
           </span>
         </div>
 
@@ -172,7 +172,7 @@ export function ModuleCard({ mod, viewMode = 'grid', targetId }: ModuleCardProps
               href="/bank"
               className="text-[11px] font-medium px-2 py-1 rounded-lg border border-dashed border-[#D0D5DD] text-[#667085] hover:text-[#101828]"
             >
-              Isi Soal
+              Tambah Soal
             </Link>
           )}
         </div>

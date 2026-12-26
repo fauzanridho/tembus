@@ -7,10 +7,10 @@ import {
   BookOpen,
   LayoutGrid,
   List,
+  Play,
   Plus,
   Search,
   SlidersHorizontal,
-  Upload,
   X,
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
@@ -135,7 +135,7 @@ export function TargetHubClient({
 
   const tabs = [
     { id: 'all', label: 'Semua' },
-    { id: 'modules', label: `Modul Tes` },
+    { id: 'modules', label: 'Modul' },
     ...(targetSimulators.length > 0 ? [{ id: 'simulators', label: 'Simulator' }] : []),
     ...categoriesInTarget.map((cat) => ({ id: cat, label: cat })),
   ];
@@ -160,7 +160,7 @@ export function TargetHubClient({
             <div className="min-w-0">
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-[20px] font-bold text-[#101828] tracking-tight truncate">
-                  {activeTarget?.name ?? 'Hub Target Tembus'}
+                  {activeTarget?.name ?? 'Pilih Jalur Seleksi'}
                 </h1>
                 {activeTarget ? (
                   <span
@@ -171,7 +171,7 @@ export function TargetHubClient({
                 ) : null}
                 <Link
                   href="/builder"
-                  title="Buat target grup kustom baru"
+                  title="Susun paket latihan baru"
                   className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-dashed border-[#D0D5DD] text-[#667085] hover:border-[#4C3EE8] hover:text-[#4C3EE8] transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -187,25 +187,18 @@ export function TargetHubClient({
 
           <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
             <Link
-              href="/bank?import=1"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-[13px] font-medium transition-colors"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span>Import Soal</span>
-            </Link>
-            <Link
               href={combinedStudyHref}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-[13px] font-medium transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Latihan Gabungan</span>
+              <span>Mode Belajar</span>
             </Link>
             <Link
               href={fullTryoutHref}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold transition-colors"
             >
-              <Plus className="w-4 h-4" />
-              <span>Simulasi Full Paket</span>
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>Mulai Tryout</span>
             </Link>
           </div>
         </header>
@@ -239,7 +232,7 @@ export function TargetHubClient({
             {activeTarget ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F4F3FF] border border-[#E0DEFF] text-[#4C3EE8] text-[12px] font-medium">
                 <span>
-                  Target: {activeTarget.totalQuestions} Soal • {totalMins} mnt
+                  {activeTarget.totalQuestions} soal • Estimasi {totalMins} menit
                 </span>
               </span>
             ) : null}
@@ -250,7 +243,7 @@ export function TargetHubClient({
                 onClick={() => setOnlyWithQuestions(false)}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F4F3FF] border border-[#E0DEFF] text-[#4C3EE8] text-[12px] font-medium hover:bg-[#EAE8FF]"
               >
-                <span>Ada Soal</span>
+                <span>Hanya yang tersedia</span>
                 <X className="w-3 h-3" />
               </button>
             ) : (
@@ -260,7 +253,7 @@ export function TargetHubClient({
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-transparent hover:bg-[#F2F4F7] text-[#344054] text-[12px] font-medium"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#667085]" />
-                <span>Filter Ada Soal</span>
+                <span>Hanya yang tersedia</span>
               </button>
             )}
 
@@ -270,7 +263,7 @@ export function TargetHubClient({
                 onClick={resetFilters}
                 className="text-[12px] font-medium text-[#4C3EE8] hover:underline px-1.5"
               >
-                Reset
+                Atur ulang
               </button>
             ) : null}
           </div>
@@ -323,7 +316,7 @@ export function TargetHubClient({
         {/* Count & Inline Search */}
         <div className="flex items-center gap-4 pb-4">
           <span className="text-[13px] font-semibold text-[#101828] whitespace-nowrap">
-            {totalCount} konten
+            {totalCount} materi
           </span>
           <div className="relative flex-1 max-w-xs">
             <Search className="w-3.5 h-3.5 text-[#98A2B3] absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -341,17 +334,17 @@ export function TargetHubClient({
         {totalCount === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#D0D5DD] bg-[#F9FAFB] py-14 px-6 text-center">
             <p className="text-[14px] font-semibold text-[#101828]">
-              Tidak ada modul atau simulator yang cocok
+              Materi tidak ditemukan
             </p>
             <p className="text-[12px] text-[#667085] mt-1">
-              Coba hapus kata kunci pencarian atau tekan tombol Reset filter.
+              Coba kata kunci lain atau kembalikan pengaturan filter.
             </p>
             <button
               type="button"
               onClick={resetFilters}
               className="mt-4 inline-flex items-center px-3.5 py-2 rounded-lg bg-[#4C3EE8] text-white text-[12px] font-medium hover:bg-[#4032D4]"
             >
-              Reset Filter
+              Atur Ulang Filter
             </button>
           </div>
         ) : (

@@ -196,23 +196,23 @@ export function ExamEngineClient({
             <AlertTriangle className="w-6 h-6" />
           </div>
           <h1 className="text-[18px] font-bold text-[#101828]">
-            Belum Ada Soal pada Sesi Ini
+            Belum ada soal tersedia
           </h1>
           <p className="text-[13px] text-[#667085] mt-2">
-            Modul yang dipilih belum memiliki soal berstatus published, atau Bank Kesalahan kamu masih kosong.
+            Tambahkan soal ke modul ini terlebih dahulu, atau pilih modul lain untuk mulai berlatih.
           </p>
           <div className="mt-6 flex items-center justify-center gap-2.5">
             <Link
               href="/modules"
               className="px-4 py-2 rounded-lg border border-[#D0D5DD] text-[#344054] text-[13px] font-medium hover:bg-[#F9FAFB]"
             >
-              Kembali ke Modul
+              Pilih Modul Lain
             </Link>
             <Link
               href="/bank?import=1"
               className="px-4 py-2 rounded-lg bg-[#4C3EE8] text-white text-[13px] font-semibold hover:bg-[#4032D4]"
             >
-              Import Soal
+              Impor Soal
             </Link>
           </div>
         </div>
@@ -232,16 +232,16 @@ export function ExamEngineClient({
               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#475467] hover:text-[#101828]"
             >
               <ArrowLeft className="w-4 h-4" />
-              Kembali ke Hub
+              Beranda
             </Link>
             <span className="text-[13px] font-semibold text-[#101828]">
-              Hasil Sesi
+              Ringkasan Hasil
             </span>
             <Link
               href="/analytics"
               className="text-[13px] font-semibold text-[#4C3EE8] hover:underline"
             >
-              Buka Analitik
+              Lihat Progres
             </Link>
           </div>
         </header>
@@ -252,11 +252,11 @@ export function ExamEngineClient({
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F3FF] text-[#4C3EE8] border border-[#E0DEFF]">
-                  {isTryout ? 'Mode Tryout' : mode === 'mistake_drill' ? 'Drill Kesalahan' : 'Mode Belajar'}
+                  {isTryout ? 'Tryout' : mode === 'mistake_drill' ? 'Ulang Soal Salah' : 'Mode Belajar'}
                 </span>
                 <h1 className="text-[22px] font-bold text-[#101828] mt-2">{title}</h1>
                 <p className="text-[13px] text-[#667085] mt-1">
-                  Selesai dalam <span className="font-mono font-medium text-[#101828]">{formatTimer(elapsedSec)}</span> • Hasil telah disimpan ke riwayat & Bank Kesalahan.
+                  Selesai dalam <span className="font-mono font-medium text-[#101828]">{formatTimer(elapsedSec)}</span> • Progres dan hasil evaluasi sudah tersimpan otomatis.
                 </p>
               </div>
               <div className="flex items-center gap-6">
@@ -339,7 +339,7 @@ export function ExamEngineClient({
                 href="/analytics"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-[13px] font-medium"
               >
-                Lihat Analitik & Radar Kelemahan
+                Lihat Progres Belajar
               </Link>
             </div>
           </div>
@@ -398,7 +398,7 @@ export function ExamEngineClient({
                     </span>
                     {q.correctKey ? (
                       <span>
-                        Kunci Terbaik:{' '}
+                        Jawaban Terbaik:{' '}
                         <strong className="text-emerald-700">{q.correctKey}</strong>
                       </span>
                     ) : null}
@@ -464,7 +464,7 @@ export function ExamEngineClient({
                       : 'bg-[#F4F3FF] text-[#4C3EE8] border-[#E0DEFF]'
                   }`}
                 >
-                  {isTryout ? 'Mode Tryout' : mode === 'mistake_drill' ? 'Mistake Drill' : 'Mode Belajar'}
+                  {isTryout ? 'Tryout' : mode === 'mistake_drill' ? 'Ulang Soal Salah' : 'Mode Belajar'}
                 </span>
               </div>
               <div className="text-[11px] text-[#667085]">
@@ -490,7 +490,7 @@ export function ExamEngineClient({
               disabled={submitting}
               className="px-3.5 py-1.5 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold transition-colors disabled:opacity-60"
             >
-              {submitting ? 'Menilai...' : 'Selesai & Nilai'}
+              {submitting ? 'Menilai...' : 'Kumpulkan'}
             </button>
           </div>
         </div>
@@ -546,7 +546,7 @@ export function ExamEngineClient({
                   }`}
                 >
                   <Flag className="w-3.5 h-3.5" />
-                  Ragu
+                  Tandai Ragu
                 </button>
               </div>
 
@@ -768,7 +768,7 @@ export function ExamEngineClient({
                     ) : (
                       <>
                         <XCircle className="w-4 h-4 text-amber-600" />
-                        {liveScore.earnedPoints}/{liveScore.maxPoints} poin — Cek Pembahasan
+                        {liveScore.earnedPoints}/{liveScore.maxPoints} poin — Periksa Pembahasan
                       </>
                     )}
                   </div>
@@ -815,7 +815,7 @@ export function ExamEngineClient({
         <aside className="lg:col-span-3">
           <div className="sticky top-20 rounded-2xl border border-[#EAECF0] bg-white p-4 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-[13px] font-bold text-[#101828]">Navigasi Soal</h2>
+              <h2 className="text-[13px] font-bold text-[#101828]">Daftar Soal</h2>
               <span className="text-[11px] font-medium text-[#667085] tabular-nums">
                 {answeredCount}/{questions.length}
               </span>

@@ -179,10 +179,10 @@ export function IntrayClient({
               className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#667085] hover:text-[#101828] mb-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Kembali ke Arena Simulator
+              Kembali ke Simulator
             </Link>
             <h1 className="text-[20px] font-bold text-[#101828]">
-              In-Tray / Business Case Simulator
+              Studi Kasus In-Tray
             </h1>
             <p className="text-[13px] text-[#667085]">
               Tentukan prioritas (Eisenhower Matrix) dan keputusan tindakan terbaik untuk setiap email masuk.
@@ -206,7 +206,7 @@ export function IntrayClient({
                 disabled={completedCount < EMAIL_CASES.length}
                 className="px-4 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold disabled:opacity-50"
               >
-                Evaluasi ({completedCount}/{EMAIL_CASES.length})
+                Evaluasi Keputusan ({completedCount}/{EMAIL_CASES.length})
               </button>
             )}
           </div>
@@ -221,7 +221,7 @@ export function IntrayClient({
                   Skor Prioritas & Keputusan: {score.pct}% ({score.earned}/{score.max} poin)
                 </div>
                 <div className="text-[12px] text-emerald-800">
-                  {saved ? 'Hasil tersimpan ke database.' : 'Klik tiap email di kiri untuk membaca debrief manajerial.'}
+                  {saved ? 'Hasil latihan tersimpan. Pilih email di kiri untuk membaca pembahasan.' : 'Pilih tiap email di kiri untuk membaca pembahasan.'}
                 </div>
               </div>
             </div>
@@ -363,7 +363,7 @@ export function IntrayClient({
 
             {submitted ? (
               <div className="rounded-xl bg-[#F9FAFB] border border-[#EAECF0] p-4 text-[13px] text-[#344054]">
-                <strong className="text-[#101828]">Debrief Manajerial: </strong>
+                <strong className="text-[#101828]">Ringkasan Pembahasan: </strong>
                 {activeEmail.debrief}
               </div>
             ) : null}

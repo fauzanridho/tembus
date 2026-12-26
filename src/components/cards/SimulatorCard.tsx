@@ -55,7 +55,7 @@ export function SimulatorCard({
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[12px] font-medium shrink-0 transition-colors"
         >
           <Play className="w-3 h-3 fill-current" />
-          Mulai Arena
+          Mulai Latihan
         </Link>
       </div>
     );
@@ -71,7 +71,7 @@ export function SimulatorCard({
           </span>
           {(sim.sessionsCount ?? 0) > 0 ? (
             <span className="bg-white/90 text-[#101828] text-[11px] font-medium px-2 py-0.5 rounded-md">
-              {sim.sessionsCount}× main
+              {sim.sessionsCount} sesi
             </span>
           ) : null}
         </div>
@@ -101,7 +101,7 @@ export function SimulatorCard({
           href={href}
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[12px] font-medium transition-colors"
         >
-          Buka
+          Mulai
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </div>

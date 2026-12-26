@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpDown, LayoutGrid, List, Plus, Search, Upload } from 'lucide-react';
+import { ArrowUpDown, LayoutGrid, List, Plus, Search } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import { ModuleCard } from '@/components/cards/ModuleCard';
 import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
@@ -66,26 +66,19 @@ export function ModulesCatalogClient({
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
           <div>
             <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">
-              Katalog Semua Modul
+              Semua Modul Latihan
             </h1>
             <p className="text-[13px] text-[#667085] mt-0.5">
-              Fokus satuan lintas 18 modul tes CPNS, BUMN, Perbankan, Bahasa Inggris, dan Teknis IT.
+              Pilih satu materi untuk berlatih secara terfokus dalam mode belajar atau tryout berwaktu.
             </p>
           </div>
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/bank?import=1"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-[13px] font-medium"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              Import Soal
-            </Link>
             <Link
               href="/builder"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[13px] font-semibold"
             >
               <Plus className="w-4 h-4" />
-              Gabung Modul
+              Susun Paket
             </Link>
           </div>
         </header>

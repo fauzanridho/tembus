@@ -35,11 +35,11 @@ interface AppShellProps {
 }
 
 const RAIL_LINKS = [
-  { href: '/', label: 'Hub Target', icon: Home },
-  { href: '/modules', label: 'Katalog Modul', icon: BookOpen },
-  { href: '/builder', label: 'Custom Builder', icon: SlidersHorizontal },
-  { href: '/simulators', label: 'Arena Simulator', icon: Gamepad2 },
-  { href: '/analytics', label: 'Analitik & Progres', icon: BarChart2 },
+  { href: '/', label: 'Beranda', icon: Home },
+  { href: '/modules', label: 'Semua Modul', icon: BookOpen },
+  { href: '/builder', label: 'Susun Paket', icon: SlidersHorizontal },
+  { href: '/simulators', label: 'Simulator', icon: Gamepad2 },
+  { href: '/analytics', label: 'Progres', icon: BarChart2 },
   { href: '/bank', label: 'Bank Soal', icon: Database },
 ];
 
@@ -98,7 +98,7 @@ export function AppShell({
         <span className="truncate flex-1">{t.name.replace('Fokus Paket: ', '').replace('Fokus ', '')}</span>
         {t.isCustom ? (
           <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F4F3FF] text-[#4C3EE8]">
-            C
+            Kustom
           </span>
         ) : null}
       </>
@@ -129,7 +129,7 @@ export function AppShell({
       {/* Header */}
       <div className="h-14 px-4 flex items-center justify-between border-b border-transparent">
         <span className="text-[15px] font-bold text-[#101828] tracking-tight">
-          Tembus Hub
+          Tembus
         </span>
         <button
           type="button"
@@ -175,7 +175,7 @@ export function AppShell({
           >
             <span className="flex items-center gap-2.5">
               <AlertTriangle className="w-4 h-4 text-[#667085]" />
-              <span>Bank Kesalahan</span>
+              <span>Soal Salah</span>
             </span>
             {mistakeCount > 0 ? (
               <span className="text-[11px] font-semibold px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800">
@@ -193,7 +193,7 @@ export function AppShell({
             }`}
           >
             <Gamepad2 className="w-4 h-4 text-[#667085]" />
-            <span>Arena Simulator</span>
+            <span>Simulator</span>
           </Link>
           <Link
             href="/bank"
@@ -205,7 +205,7 @@ export function AppShell({
             }`}
           >
             <Database className="w-4 h-4 text-[#667085]" />
-            <span>Manajer Bank Soal</span>
+            <span>Bank Soal</span>
           </Link>
         </nav>
 
@@ -218,7 +218,7 @@ export function AppShell({
               className="w-full flex items-center justify-between px-2.5 mb-1.5 text-[12px] font-semibold text-[#101828]"
             >
               <span className="flex items-center gap-1.5">
-                <span>Paket Fokus</span>
+                <span>Fokus Materi</span>
                 <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#EAECF0] text-[#475467]">
                   {focusPackages.length}
                 </span>
@@ -241,14 +241,14 @@ export function AppShell({
         <div>
           <div className="flex items-center justify-between px-2.5 mb-1.5">
             <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#101828]">
-              <span>Target Instansi</span>
+              <span>Jalur Seleksi</span>
               <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#EAECF0] text-[#475467]">
                 {instansiTargets.length}
               </span>
             </span>
             <Link
               href="/builder"
-              title="Buat grup target kustom"
+              title="Susun paket latihan sendiri"
               className="inline-flex items-center justify-center w-5 h-5 rounded-md text-[#667085] hover:bg-[#EAECF0] hover:text-[#101828] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -267,22 +267,22 @@ export function AppShell({
             <Zap className="w-4 h-4" />
           </div>
           <div className="text-[13px] font-semibold text-[#101828]">
-            {mistakeCount > 0 ? `${mistakeCount} Soal Perlu Diulang` : 'Bank Kesalahan Bersih'}
+            {mistakeCount > 0 ? `${mistakeCount} Soal Perlu Diulang` : 'Siap Mulai Berlatih?'}
           </div>
           <p className="text-[11px] text-[#667085] mt-1 leading-relaxed">
             {mistakeCount > 0
-              ? 'Latih ulang soal yang pernah salah dijawab untuk mengunci skor.'
-              : 'Kerjakan tryout atau latihan agar soal salah otomatis terkumpul di sini.'}
+              ? 'Tinjau ulang soal yang masih keliru agar lebih siap saat tes.'
+              : 'Pilih jalur seleksi atau mulai dari satu modul untuk mengukur kemampuan awalmu.'}
           </p>
           <Link
             href={
               mistakeCount > 0
-                ? '/exam/mistakes?mode=mistake_drill&title=Drill%20Bank%20Kesalahan'
+                ? '/exam/mistakes?mode=mistake_drill&title=Ulang%20Soal%20Salah'
                 : '/modules'
             }
             className="mt-3 w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#101828] text-[12px] font-medium transition-colors"
           >
-            <span>{mistakeCount > 0 ? 'Latih Ulang' : 'Mulai Latihan'}</span>
+            <span>{mistakeCount > 0 ? 'Ulang Sekarang' : 'Lihat Modul'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -337,14 +337,14 @@ export function AppShell({
         <div className="flex flex-col items-center gap-2.5">
           <Link
             href="/builder"
-            title="Buat Custom Group / Tryout"
+            title="Susun paket latihan"
             className="w-9 h-9 rounded-full bg-[#4C3EE8] hover:bg-[#4032D4] text-white flex items-center justify-center transition-colors shadow-xs"
           >
             <Plus className="w-4 h-4" strokeWidth={2.4} />
           </Link>
           <Link
-            href="/exam/mistakes?mode=mistake_drill&title=Drill%20Bank%20Kesalahan"
-            title="Mistake Drill Cepat"
+            href="/exam/mistakes?mode=mistake_drill&title=Ulang%20Soal%20Salah"
+            title="Ulang soal salah"
             className="w-9 h-9 rounded-full bg-amber-400 hover:bg-amber-500 text-white flex items-center justify-center transition-colors"
           >
             <Zap className="w-4 h-4 fill-current" />

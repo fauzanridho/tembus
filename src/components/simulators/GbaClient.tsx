@@ -188,13 +188,13 @@ export function GbaClient({
             className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#667085] hover:text-[#101828] mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Kembali ke Arena Simulator
+            Kembali ke Simulator
           </Link>
           <h1 className="text-[20px] font-bold text-[#101828]">
-            Game-Based Assessment (GBA)
+            Tes Kognitif Interaktif (GBA)
           </h1>
           <p className="text-[13px] text-[#667085]">
-            Uji memori kerja spasial dan fleksibilitas kognitif seperti pada seleksi MT/MNC modern.
+            Latih memori pola spasial dan kecepatan respons warna seperti pada asesmen korporat modern.
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export function GbaClient({
             }`}
           >
             <Grid3x3 className="w-3.5 h-3.5" />
-            Memory Sequence Matrix
+            Memori Pola
           </button>
           <button
             type="button"
@@ -221,7 +221,7 @@ export function GbaClient({
             }`}
           >
             <Palette className="w-3.5 h-3.5" />
-            Stroop Reaction Speed
+            Kecepatan Reaksi Stroop
           </button>
         </div>
 
@@ -349,7 +349,7 @@ export function GbaClient({
                 {stroopSaved ? (
                   <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Hasil tersimpan ke database
+                    Hasil latihan tersimpan
                   </span>
                 ) : null}
                 <div className="grid grid-cols-2 gap-3">
