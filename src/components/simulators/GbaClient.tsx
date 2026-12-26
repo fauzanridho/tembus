@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Grid3x3, Palette, Play, RotateCcw } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import type { EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 
 const STROOP_COLORS = [
   { key: 'MERAH', hex: '#EF4444' },
@@ -14,9 +15,11 @@ const STROOP_COLORS = [
 ];
 
 export function GbaClient({
+  user,
   targets,
   mistakeCount,
 }: {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
 }) {
@@ -180,7 +183,7 @@ export function GbaClient({
       : 0;
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-6">
         <div className="mb-5">
           <Link

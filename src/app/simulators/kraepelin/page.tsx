@@ -4,6 +4,6 @@ import { getShellData } from '@/lib/queries';
 export const dynamic = 'force-dynamic';
 
 export default async function KraepelinPage() {
-  const { targets, mistakeCount } = await getShellData();
-  return <KraepelinClient targets={targets} mistakeCount={mistakeCount} />;
+  const { user, targets, mistakeCount } = await getShellData();
+  return <KraepelinClient user={user} targets={targets} mistakeCount={mistakeCount} />;
 }

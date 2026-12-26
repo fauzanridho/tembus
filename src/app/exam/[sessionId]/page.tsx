@@ -2,6 +2,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { db } from '@/db';
 import { modules, passages, questions, targetModules } from '@/db/schema';
 import { getMistakeItems, type QuestionWithPassage } from '@/lib/queries';
+import { getCurrentUser } from '@/lib/session';
 import { ExamEngineClient } from '@/components/exam/ExamEngineClient';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,11 @@ export default async function ExamSessionPage({
     targetId?: string;
   }>;
 }) {
-  const [{ sessionId }, sp] = await Promise.all([params, searchParams]);
+  const [{ sessionId }, sp, user] = await Promise.all([
+    params,
+    searchParams,
+    getCurrentUser(),
+  ]);
 
   const rawMode = sp.mode;
   const mode: 'study' | 'tryout' | 'mistake_drill' =
@@ -38,7 +43,7 @@ export default async function ExamSessionPage({
   let durationMins = Number(sp.mins) > 0 ? Number(sp.mins) : 15;
 
   if (mode === 'mistake_drill') {
-    const mistakes = await getMistakeItems();
+    const mistakes = await getMistakeItems(user?.id ?? null);
     sessionQuestions = mistakes.map((m) => m.question);
     durationMins = Math.max(10, Math.ceil(sessionQuestions.length * 1.5));
   } else {
@@ -128,11 +133,12 @@ export default async function ExamSessionPage({
   const title =
     sp.title?.trim() ||
     (mode === 'mistake_drill'
-      ? 'Drill Bank Kesalahan'
+      ? 'Ulang Soal Salah'
       : `Latihan ${moduleNames[sessionId] ?? sessionId}`);
 
   return (
     <ExamEngineClient
+      user={user}
       questions={sessionQuestions}
       moduleNames={moduleNames}
       title={title}

@@ -14,10 +14,12 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { SIMULATORS } from '@/data/modules';
 import { TARGET_COLOR_STYLES, getTargetColor } from '@/lib/format';
 
 interface BuilderClientProps {
+  user: CurrentUser | null;
   initialTargets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
@@ -26,6 +28,7 @@ interface BuilderClientProps {
 const COLOR_OPTIONS = Object.keys(TARGET_COLOR_STYLES);
 
 export function BuilderClient({
+  user,
   initialTargets,
   modules,
   mistakeCount,
@@ -82,6 +85,13 @@ export function BuilderClient({
 
   const handleSave = async () => {
     setFeedback(null);
+    if (!user) {
+      setFeedback({
+        type: 'err',
+        msg: 'Masuk ke akun terlebih dahulu untuk menyimpan paket ke daftar target.',
+      });
+      return;
+    }
     if (!groupName.trim()) {
       setFeedback({ type: 'err', msg: 'Isi nama grup target terlebih dahulu.' });
       return;
@@ -155,7 +165,7 @@ export function BuilderClient({
   };
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="pb-5 border-b border-[#EAECF0]">
           <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">

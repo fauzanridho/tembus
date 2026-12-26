@@ -1,17 +1,19 @@
 import { AppShell } from '@/components/shell/AppShell';
 import { SimulatorCard } from '@/components/cards/SimulatorCard';
 import { getShellData, getSimulatorOverview } from '@/lib/queries';
+import { getCurrentUser } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
 export default async function SimulatorsHubPage() {
+  const user = await getCurrentUser();
   const [{ targets, mistakeCount }, sims] = await Promise.all([
-    getShellData(),
-    getSimulatorOverview(),
+    getShellData(user),
+    getSimulatorOverview(user?.id ?? null),
   ]);
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="pb-5 border-b border-[#EAECF0]">
           <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">

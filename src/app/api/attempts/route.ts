@@ -1,15 +1,23 @@
 import { NextResponse } from 'next/server';
-import { desc, inArray } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
+import { inArray } from 'drizzle-orm';
 import { db } from '@/db';
 import { attemptAnswers, examAttempts, questions } from '@/db/schema';
 import { generateId } from '@/lib/hash';
 import { evaluateExamSession } from '@/lib/scoring';
+import { getCurrentUser } from '@/lib/session';
 
 export async function GET() {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ attempts: [] });
+    }
+
     const rows = await db
       .select()
       .from(examAttempts)
+      .where(eq(examAttempts.userId, user.id))
       .orderBy(desc(examAttempts.createdAt))
       .limit(50);
 
@@ -30,6 +38,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const user = await getCurrentUser();
     const body = (await req.json()) as {
       targetId?: string | null;
       title?: string;
@@ -60,12 +69,25 @@ export async function POST(req: Request) {
 
     if (dbQuestions.length === 0) {
       return NextResponse.json(
-        { error: 'Soal tidak ditemukan di database.' },
+        { error: 'Soal tidak ditemukan.' },
         { status: 404 }
       );
     }
 
     const evaluation = evaluateExamSession(dbQuestions, answers);
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          attemptId: null,
+          saved: false,
+          requiresAuth: true,
+          ...evaluation,
+        },
+        { status: 200 }
+      );
+    }
+
     const attemptId = generateId('att');
     const moduleIds =
       Array.isArray(body.moduleIds) && body.moduleIds.length > 0
@@ -74,7 +96,7 @@ export async function POST(req: Request) {
 
     const attemptInsert = db.insert(examAttempts).values({
       id: attemptId,
-      userId: 'default-user',
+      userId: user.id,
       targetId: body.targetId || null,
       title: body.title?.trim() || 'Sesi Latihan Tembus',
       mode: body.mode || 'study',
@@ -111,6 +133,8 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         attemptId,
+        saved: true,
+        requiresAuth: false,
         ...evaluation,
       },
       { status: 201 }

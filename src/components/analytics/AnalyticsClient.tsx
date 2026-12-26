@@ -22,6 +22,7 @@ import {
 import { AppShell } from '@/components/shell/AppShell';
 import { ProgressRing } from '@/components/cards/ProgressRing';
 import type { EnrichedTarget, MistakeItem, WeaknessSubtopic } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import {
   EXAM_MODE_LABELS,
   formatShortDate,
@@ -30,6 +31,7 @@ import {
 } from '@/lib/format';
 
 interface AnalyticsClientProps {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
   summary: {
@@ -70,6 +72,7 @@ interface AnalyticsClientProps {
 }
 
 export function AnalyticsClient({
+  user,
   targets,
   mistakeCount,
   summary,
@@ -78,8 +81,34 @@ export function AnalyticsClient({
     summary;
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6 space-y-6">
+        {!user ? (
+          <div className="rounded-2xl border border-[#E0DEFF] bg-[#F4F3FF] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-[14px] font-bold text-[#101828]">
+                Masuk untuk merekam progres belajarmu
+              </div>
+              <p className="text-[12.5px] text-[#475467] mt-0.5">
+                Saat ini kamu melihat mode tamu. Buat akun gratis agar skor, topik lemah, dan soal salah tersimpan pribadi.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/login?next=/analytics"
+                className="px-3.5 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[12.5px] font-semibold"
+              >
+                Masuk
+              </Link>
+              <Link
+                href="/register?next=/analytics"
+                className="px-3.5 py-2 rounded-lg border border-[#D0D5DD] bg-white text-[#344054] text-[12.5px] font-medium"
+              >
+                Daftar
+              </Link>
+            </div>
+          </div>
+        ) : null}
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>
             <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">

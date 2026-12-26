@@ -10,11 +10,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Flag,
+  NotebookPen,
   RotateCcw,
+  Save,
   Timer,
+  X,
   XCircle,
 } from 'lucide-react';
 import type { QuestionWithPassage } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { scoreQuestion } from '@/lib/scoring';
 import type { PerModuleStats } from '@/lib/types';
 import { formatTimer, QUESTION_TYPE_LABELS } from '@/lib/format';
@@ -24,6 +28,7 @@ import { AudioPlayer } from './AudioPlayer';
 import { ProgressRing } from '@/components/cards/ProgressRing';
 
 interface ExamEngineClientProps {
+  user: CurrentUser | null;
   questions: QuestionWithPassage[];
   moduleNames: Record<string, string>;
   title: string;
@@ -33,7 +38,9 @@ interface ExamEngineClientProps {
 }
 
 interface SubmittedResult {
-  attemptId: string;
+  attemptId: string | null;
+  saved?: boolean;
+  requiresAuth?: boolean;
   earnedScore: number;
   maxScore: number;
   correctCount: number;
@@ -43,6 +50,7 @@ interface SubmittedResult {
 }
 
 export function ExamEngineClient({
+  user,
   questions,
   moduleNames,
   title,
@@ -60,6 +68,10 @@ export function ExamEngineClient({
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<SubmittedResult | null>(null);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [noteText, setNoteText] = useState('');
+  const [noteSaving, setNoteSaving] = useState(false);
+  const [noteSavedMsg, setNoteSavedMsg] = useState<string | null>(null);
 
   const timePerQRef = useRef<Record<string, number>>({});
   const lastSwitchRef = useRef<number>(Date.now());
@@ -220,6 +232,34 @@ export function ExamEngineClient({
     );
   }
 
+  const handleSaveQuickNote = async () => {
+    if (!currentQ || !noteText.trim()) return;
+    setNoteSaving(true);
+    setNoteSavedMsg(null);
+    try {
+      const res = await fetch('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: `${moduleNames[currentQ.moduleId] ?? currentQ.moduleId} — ${currentQ.subtopic || 'Catatan Soal'}`,
+          content: noteText.trim(),
+          moduleId: currentQ.moduleId,
+          questionId: currentQ.id,
+        }),
+      });
+      if (res.ok) {
+        setNoteText('');
+        setNoteSavedMsg('Catatan tersimpan di menu Catatan.');
+      } else {
+        setNoteSavedMsg('Masuk akun untuk menyimpan catatan.');
+      }
+    } catch {
+      setNoteSavedMsg('Gagal menyimpan catatan.');
+    } finally {
+      setNoteSaving(false);
+    }
+  };
+
   // Scorecard Review Screen
   if (result) {
     const wrongCount = result.totalQuestions - result.correctCount;
@@ -256,8 +296,19 @@ export function ExamEngineClient({
                 </span>
                 <h1 className="text-[22px] font-bold text-[#101828] mt-2">{title}</h1>
                 <p className="text-[13px] text-[#667085] mt-1">
-                  Selesai dalam <span className="font-mono font-medium text-[#101828]">{formatTimer(elapsedSec)}</span> • Progres dan hasil evaluasi sudah tersimpan otomatis.
+                  Selesai dalam <span className="font-mono font-medium text-[#101828]">{formatTimer(elapsedSec)}</span> •{' '}
+                  {result.saved === false
+                    ? 'Mode tamu: hasil ini belum disimpan ke akun.'
+                    : 'Progres dan hasil evaluasi sudah tersimpan otomatis.'}
                 </p>
+                {result.saved === false ? (
+                  <Link
+                    href="/login"
+                    className="mt-2 inline-flex items-center text-[12px] font-semibold text-[#4C3EE8] hover:underline"
+                  >
+                    Masuk untuk menyimpan progres sesi berikutnya →
+                  </Link>
+                ) : null}
               </div>
               <div className="flex items-center gap-6">
                 <ProgressRing
@@ -531,24 +582,90 @@ export function ExamEngineClient({
                     <span className="text-[11px] text-[#667085]">{currentQ.subtopic}</span>
                   ) : null}
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFlagged((prev) => ({
-                      ...prev,
-                      [currentQ.id]: !prev[currentQ.id],
-                    }))
-                  }
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[12px] font-medium transition-colors ${
-                    flagged[currentQ.id]
-                      ? 'bg-amber-50 border-amber-300 text-amber-800'
-                      : 'bg-white border-[#EAECF0] text-[#475467] hover:bg-[#F9FAFB]'
-                  }`}
-                >
-                  <Flag className="w-3.5 h-3.5" />
-                  Tandai Ragu
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNoteOpen((v) => !v);
+                      setNoteSavedMsg(null);
+                    }}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[12px] font-medium transition-colors ${
+                      noteOpen
+                        ? 'bg-[#F4F3FF] border-[#C7C2FD] text-[#4C3EE8]'
+                        : 'bg-white border-[#EAECF0] text-[#475467] hover:bg-[#F9FAFB]'
+                    }`}
+                  >
+                    <NotebookPen className="w-3.5 h-3.5" />
+                    Catat
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFlagged((prev) => ({
+                        ...prev,
+                        [currentQ.id]: !prev[currentQ.id],
+                      }))
+                    }
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[12px] font-medium transition-colors ${
+                      flagged[currentQ.id]
+                        ? 'bg-amber-50 border-amber-300 text-amber-800'
+                        : 'bg-white border-[#EAECF0] text-[#475467] hover:bg-[#F9FAFB]'
+                    }`}
+                  >
+                    <Flag className="w-3.5 h-3.5" />
+                    Tandai Ragu
+                  </button>
+                </div>
               </div>
+
+              {noteOpen ? (
+                <div className="mb-4 rounded-xl border border-[#E0DEFF] bg-[#F4F3FF]/50 p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[12px] font-semibold text-[#101828]">
+                      Catatan Cepat untuk Soal Ini
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setNoteOpen(false)}
+                      className="text-[#667085] hover:text-[#101828]"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  {user ? (
+                    <>
+                      <textarea
+                        rows={2}
+                        value={noteText}
+                        onChange={(e) => setNoteText(e.target.value)}
+                        placeholder="Tulis rumus atau poin penting dari soal ini..."
+                        className="w-full px-3 py-2 text-[12.5px] rounded-lg border border-[#D0D5DD] bg-white focus:outline-none focus:border-[#4C3EE8]"
+                      />
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] text-[#4C3EE8] font-medium">
+                          {noteSavedMsg || ''}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleSaveQuickNote}
+                          disabled={noteSaving || !noteText.trim()}
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[12px] font-semibold disabled:opacity-50"
+                        >
+                          <Save className="w-3 h-3" />
+                          {noteSaving ? 'Menyimpan...' : 'Simpan'}
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="text-[12px] text-[#475467]">
+                      <Link href="/login" className="font-semibold text-[#4C3EE8] hover:underline">
+                        Masuk ke akun
+                      </Link>{' '}
+                      untuk mencatat dan menyimpan poin penting dari soal ini.
+                    </p>
+                  )}
+                </div>
+              ) : null}
 
               {/* Audio Player */}
               <AudioPlayer

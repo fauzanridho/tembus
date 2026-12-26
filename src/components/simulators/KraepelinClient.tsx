@@ -15,6 +15,7 @@ import {
 } from 'recharts';
 import { AppShell } from '@/components/shell/AppShell';
 import type { EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { formatTimer } from '@/lib/format';
 
 interface ColumnStats {
@@ -33,9 +34,11 @@ function generateGrid(cols: number): number[][] {
 }
 
 export function KraepelinClient({
+  user,
   targets,
   mistakeCount,
 }: {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
 }) {
@@ -88,7 +91,7 @@ export function KraepelinClient({
       });
       if (res.ok) {
         const json = await res.json();
-        setSavedId(json.id);
+        setSavedId(json.saved ? json.id : null);
       }
     } catch {
       // ignore offline
@@ -221,7 +224,7 @@ export function KraepelinClient({
   const activeTopIdx = activeBottomIdx - 1;
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-6">
         <div className="mb-5">
           <Link

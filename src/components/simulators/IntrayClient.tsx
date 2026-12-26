@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Inbox, Mail, RotateCcw } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import type { EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 
 type PriorityLevel = 'urgent_important' | 'schedule' | 'delegate' | 'low';
 
@@ -105,9 +106,11 @@ const EMAIL_CASES: EmailCase[] = [
 ];
 
 export function IntrayClient({
+  user,
   targets,
   mistakeCount,
 }: {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
 }) {
@@ -170,7 +173,7 @@ export function IntrayClient({
   const score = submitted ? calculateScore() : null;
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8 py-6">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>

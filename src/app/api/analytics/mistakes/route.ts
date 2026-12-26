@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getMistakeItems } from '@/lib/queries';
+import { getCurrentUser } from '@/lib/session';
 
 export async function GET() {
   try {
-    const mistakes = await getMistakeItems();
+    const user = await getCurrentUser();
+    const mistakes = await getMistakeItems(user?.id ?? null);
     return NextResponse.json({
       mistakes,
       total: mistakes.length,
@@ -11,7 +13,7 @@ export async function GET() {
   } catch (err) {
     console.error('GET /api/analytics/mistakes error:', err);
     return NextResponse.json(
-      { error: 'Gagal memuat bank kesalahan.' },
+      { error: 'Gagal memuat daftar soal salah.' },
       { status: 500 }
     );
   }

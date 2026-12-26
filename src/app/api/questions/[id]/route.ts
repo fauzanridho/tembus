@@ -2,12 +2,24 @@ import { NextResponse } from 'next/server';
 import { eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { questions } from '@/db/schema';
+import { getCurrentUser } from '@/lib/session';
 
 export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ error: 'Silakan masuk terlebih dahulu.' }, { status: 401 });
+    }
+    if (user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Hanya admin yang dapat mengelola bank soal.' },
+        { status: 403 }
+      );
+    }
+
     const { id } = await context.params;
     const body = (await req.json()) as { status?: string };
 
@@ -43,6 +55,17 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ error: 'Silakan masuk terlebih dahulu.' }, { status: 401 });
+    }
+    if (user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Hanya admin yang dapat mengelola bank soal.' },
+        { status: 403 }
+      );
+    }
+
     const { id } = await context.params;
     const deleted = await db
       .delete(questions)

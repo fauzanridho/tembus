@@ -3,10 +3,12 @@ import { db } from '@/db';
 import { modules, targetModules, targetProfiles } from '@/db/schema';
 import { slugifyTargetId } from '@/lib/format';
 import { getEnrichedTargets } from '@/lib/queries';
+import { getCurrentUser } from '@/lib/session';
 
 export async function GET() {
   try {
-    const data = await getEnrichedTargets();
+    const user = await getCurrentUser();
+    const data = await getEnrichedTargets(user?.id ?? null);
     return NextResponse.json(data);
   } catch (err) {
     console.error('GET /api/targets error:', err);
@@ -19,6 +21,14 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: 'Silakan masuk terlebih dahulu untuk menyimpan paket kustom.' },
+        { status: 401 }
+      );
+    }
+
     const body = (await req.json()) as {
       name?: string;
       badge?: string;
@@ -35,11 +45,11 @@ export async function POST(req: Request) {
       : [];
 
     if (!name) {
-      return NextResponse.json({ error: 'Nama grup target wajib diisi.' }, { status: 400 });
+      return NextResponse.json({ error: 'Nama paket wajib diisi.' }, { status: 400 });
     }
     if (selectedModules.length === 0) {
       return NextResponse.json(
-        { error: 'Pilih minimal 1 modul untuk membuat grup target.' },
+        { error: 'Pilih minimal 1 modul untuk menyimpan paket.' },
         { status: 400 }
       );
     }
@@ -62,9 +72,9 @@ export async function POST(req: Request) {
     const id = slugifyTargetId(name);
     const targetInsert = db.insert(targetProfiles).values({
       id,
-      userId: 'default-user',
+      userId: user.id,
       name,
-      badge: body.badge?.trim() || 'Custom Grup',
+      badge: body.badge?.trim() || 'Paket Kustom',
       color: body.color?.trim() || 'indigo',
       description:
         body.description?.trim() ||
@@ -88,7 +98,7 @@ export async function POST(req: Request) {
       {
         id,
         name,
-        badge: body.badge?.trim() || 'Custom Grup',
+        badge: body.badge?.trim() || 'Paket Kustom',
         color: body.color?.trim() || 'indigo',
         moduleIds: filteredModules,
         simulators,
@@ -99,7 +109,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error('POST /api/targets error:', err);
     return NextResponse.json(
-      { error: 'Gagal menyimpan grup target kustom.' },
+      { error: 'Gagal menyimpan paket kustom.' },
       { status: 500 }
     );
   }

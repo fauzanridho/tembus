@@ -1,5 +1,5 @@
 import { TargetHubClient } from '@/components/hub/TargetHubClient';
-import { getEnrichedTargets, getMistakeCount } from '@/lib/queries';
+import { getShellData } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,14 +8,12 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ target?: string }>;
 }) {
-  const [{ target }, { targets, modules }, mistakeCount] = await Promise.all([
-    searchParams,
-    getEnrichedTargets(),
-    getMistakeCount(),
-  ]);
+  const [{ target }, { user, targets, modules, mistakeCount }] =
+    await Promise.all([searchParams, getShellData()]);
 
   return (
     <TargetHubClient
+      user={user}
       targets={targets}
       modules={modules}
       mistakeCount={mistakeCount}

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -14,7 +14,10 @@ import {
   Gamepad2,
   Home,
   Layers,
+  LogIn,
+  LogOut,
   Menu,
+  NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
@@ -24,9 +27,12 @@ import {
   Zap,
 } from 'lucide-react';
 import type { EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { getTargetColor } from '@/lib/format';
+import { authClient } from '@/lib/auth-client';
 
 interface AppShellProps {
+  user?: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
   activeTargetId?: string;
@@ -34,16 +40,15 @@ interface AppShellProps {
   children: React.ReactNode;
 }
 
-const RAIL_LINKS = [
-  { href: '/', label: 'Beranda', icon: Home },
-  { href: '/modules', label: 'Semua Modul', icon: BookOpen },
-  { href: '/builder', label: 'Susun Paket', icon: SlidersHorizontal },
-  { href: '/simulators', label: 'Simulator', icon: Gamepad2 },
-  { href: '/analytics', label: 'Progres', icon: BarChart2 },
-  { href: '/bank', label: 'Bank Soal', icon: Database },
-];
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'TB';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+}
 
 export function AppShell({
+  user = null,
   targets,
   mistakeCount,
   activeTargetId,
@@ -51,16 +56,40 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [focusOpen, setFocusOpen] = useState(true);
+  const [signingOut, setSigningOut] = useState(false);
 
+  const isAdmin = user?.role === 'admin';
   const focusPackages = targets.filter((t) => t.badge === 'Paket Fokus');
   const instansiTargets = targets.filter((t) => t.badge !== 'Paket Fokus');
+
+  const railLinks = [
+    { href: '/', label: 'Beranda', icon: Home },
+    { href: '/modules', label: 'Semua Modul', icon: BookOpen },
+    { href: '/builder', label: 'Susun Paket', icon: SlidersHorizontal },
+    { href: '/simulators', label: 'Simulator', icon: Gamepad2 },
+    { href: '/notes', label: 'Catatan', icon: NotebookPen },
+    { href: '/analytics', label: 'Progres', icon: BarChart2 },
+    ...(isAdmin ? [{ href: '/bank', label: 'Bank Soal', icon: Database }] : []),
+  ];
 
   const isRouteActive = (href: string) => {
     if (href === '/') return pathname === '/';
     return pathname.startsWith(href);
+  };
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await authClient.signOut();
+      router.push('/');
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   const renderTargetLink = (t: EnrichedTarget, isFocusStyle = false) => {
@@ -95,7 +124,9 @@ export function AppShell({
             aria-hidden="true"
           />
         )}
-        <span className="truncate flex-1">{t.name.replace('Fokus Paket: ', '').replace('Fokus ', '')}</span>
+        <span className="truncate flex-1">
+          {t.name.replace('Fokus Paket: ', '').replace('Fokus ', '')}
+        </span>
         {t.isCustom ? (
           <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F4F3FF] text-[#4C3EE8]">
             Kustom
@@ -165,6 +196,18 @@ export function AppShell({
             <span>Semua Modul</span>
           </Link>
           <Link
+            href="/notes"
+            onClick={() => setMobileOpen(false)}
+            className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
+              pathname === '/notes'
+                ? 'bg-[#EFEFF5] text-[#101828] font-semibold'
+                : 'text-[#475467] hover:bg-[#F2F4F7] font-medium'
+            }`}
+          >
+            <NotebookPen className="w-4 h-4 text-[#667085]" />
+            <span>Catatan</span>
+          </Link>
+          <Link
             href="/analytics#mistakes"
             onClick={() => setMobileOpen(false)}
             className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
@@ -195,21 +238,23 @@ export function AppShell({
             <Gamepad2 className="w-4 h-4 text-[#667085]" />
             <span>Simulator</span>
           </Link>
-          <Link
-            href="/bank"
-            onClick={() => setMobileOpen(false)}
-            className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
-              pathname === '/bank'
-                ? 'bg-[#EFEFF5] text-[#101828] font-semibold'
-                : 'text-[#475467] hover:bg-[#F2F4F7] font-medium'
-            }`}
-          >
-            <Database className="w-4 h-4 text-[#667085]" />
-            <span>Bank Soal</span>
-          </Link>
+          {isAdmin ? (
+            <Link
+              href="/bank"
+              onClick={() => setMobileOpen(false)}
+              className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
+                pathname === '/bank'
+                  ? 'bg-[#EFEFF5] text-[#101828] font-semibold'
+                  : 'text-[#475467] hover:bg-[#F2F4F7] font-medium'
+              }`}
+            >
+              <Database className="w-4 h-4 text-[#667085]" />
+              <span>Bank Soal</span>
+            </Link>
+          ) : null}
         </nav>
 
-        {/* Paket Fokus (Favorites-style section) */}
+        {/* Fokus Materi */}
         {focusPackages.length > 0 ? (
           <div>
             <button
@@ -237,7 +282,7 @@ export function AppShell({
           </div>
         ) : null}
 
-        {/* Target Instansi (Projects-style section) */}
+        {/* Jalur Seleksi */}
         <div>
           <div className="flex items-center justify-between px-2.5 mb-1.5">
             <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#101828]">
@@ -260,32 +305,92 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Bottom Compact Mistake Drill Card */}
-      <div className="p-3">
-        <div className="rounded-xl border border-[#EAECF0] bg-white p-3.5">
-          <div className="w-8 h-8 rounded-lg bg-[#F4F3FF] text-[#4C3EE8] flex items-center justify-center mb-2.5">
-            <Zap className="w-4 h-4" />
+      {/* Bottom User Card / Auth Prompt */}
+      <div className="p-3 space-y-2.5">
+        {user ? (
+          <>
+            <div className="rounded-xl border border-[#EAECF0] bg-white p-3">
+              <div className="text-[12.5px] font-semibold text-[#101828]">
+                {mistakeCount > 0 ? `${mistakeCount} Soal Perlu Diulang` : 'Progres Aktif'}
+              </div>
+              <p className="text-[11px] text-[#667085] mt-0.5 leading-relaxed">
+                {mistakeCount > 0
+                  ? 'Tinjau ulang soal yang masih keliru agar lebih siap saat tes.'
+                  : 'Semua hasil tryout dan catatan belajarmu tersimpan otomatis.'}
+              </p>
+              <Link
+                href={
+                  mistakeCount > 0
+                    ? '/exam/mistakes?mode=mistake_drill&title=Ulang%20Soal%20Salah'
+                    : '/notes'
+                }
+                className="mt-2.5 w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#101828] text-[12px] font-medium transition-colors"
+              >
+                <span>{mistakeCount > 0 ? 'Ulang Sekarang' : 'Buka Catatan'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="rounded-xl border border-[#EAECF0] bg-white px-3 py-2.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-[#FEF08A] text-[#713F12] text-[11px] font-bold flex items-center justify-center shrink-0 border border-[#FDE047]">
+                  {getInitials(user.name)}
+                </div>
+                <div className="min-w-0 leading-tight">
+                  <div className="text-[12px] font-semibold text-[#101828] truncate">
+                    {user.name}
+                  </div>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <span
+                      className={`text-[10px] font-semibold px-1.5 py-0.2 rounded ${
+                        isAdmin
+                          ? 'bg-[#F4F3FF] text-[#4C3EE8]'
+                          : 'bg-[#F2F4F7] text-[#475467]'
+                      }`}
+                    >
+                      {isAdmin ? 'Admin' : 'Peserta'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                disabled={signingOut}
+                title="Keluar akun"
+                className="p-1.5 rounded-lg text-[#667085] hover:bg-red-50 hover:text-red-600 transition-colors shrink-0"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="rounded-xl border border-[#EAECF0] bg-white p-3.5">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F3FF] text-[#4C3EE8] flex items-center justify-center mb-2.5">
+              <Zap className="w-4 h-4" />
+            </div>
+            <div className="text-[13px] font-semibold text-[#101828]">
+              Simpan Progres Belajarmu
+            </div>
+            <p className="text-[11px] text-[#667085] mt-1 leading-relaxed">
+              Masuk atau buat akun agar skor tryout, catatan belajar, dan paket kustom tersimpan rapi.
+            </p>
+            <div className="mt-3 flex items-center gap-1.5">
+              <Link
+                href="/login"
+                className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[12px] font-semibold transition-colors"
+              >
+                Masuk
+              </Link>
+              <Link
+                href="/register"
+                className="flex-1 inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#101828] text-[12px] font-medium transition-colors"
+              >
+                Daftar
+              </Link>
+            </div>
           </div>
-          <div className="text-[13px] font-semibold text-[#101828]">
-            {mistakeCount > 0 ? `${mistakeCount} Soal Perlu Diulang` : 'Siap Mulai Berlatih?'}
-          </div>
-          <p className="text-[11px] text-[#667085] mt-1 leading-relaxed">
-            {mistakeCount > 0
-              ? 'Tinjau ulang soal yang masih keliru agar lebih siap saat tes.'
-              : 'Pilih jalur seleksi atau mulai dari satu modul untuk mengukur kemampuan awalmu.'}
-          </p>
-          <Link
-            href={
-              mistakeCount > 0
-                ? '/exam/mistakes?mode=mistake_drill&title=Ulang%20Soal%20Salah'
-                : '/modules'
-            }
-            className="mt-3 w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#101828] text-[12px] font-medium transition-colors"
-          >
-            <span>{mistakeCount > 0 ? 'Ulang Sekarang' : 'Lihat Modul'}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+        )}
       </div>
     </div>
   );
@@ -310,7 +415,7 @@ export function AppShell({
           </Link>
 
           <nav className="flex flex-col items-center gap-1.5 w-full">
-            {RAIL_LINKS.map((item) => {
+            {railLinks.map((item) => {
               const Icon = item.icon;
               const active = isRouteActive(item.href);
               return (
@@ -349,12 +454,23 @@ export function AppShell({
           >
             <Zap className="w-4 h-4 fill-current" />
           </Link>
-          <div
-            title="Peserta Tembus"
-            className="w-9 h-9 rounded-full bg-[#FEF08A] text-[#713F12] text-[12px] font-bold flex items-center justify-center border border-[#FDE047]"
-          >
-            TB
-          </div>
+          {user ? (
+            <Link
+              href="/notes"
+              title={`${user.name} (${isAdmin ? 'Admin' : 'Peserta'})`}
+              className="w-9 h-9 rounded-full bg-[#FEF08A] text-[#713F12] text-[12px] font-bold flex items-center justify-center border border-[#FDE047]"
+            >
+              {getInitials(user.name)}
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              title="Masuk akun"
+              className="w-9 h-9 rounded-full bg-[#F2F4F7] hover:bg-[#EAECF0] text-[#475467] flex items-center justify-center border border-[#EAECF0]"
+            >
+              <LogIn className="w-4 h-4" />
+            </Link>
+          )}
         </div>
       </aside>
 
@@ -407,11 +523,11 @@ export function AppShell({
             </Link>
           </div>
           <Link
-            href="/modules"
+            href={user ? '/notes' : '/login'}
             className="inline-flex items-center gap-1 text-[12px] font-medium text-[#475467] hover:text-[#101828]"
           >
-            <Search className="w-3.5 h-3.5" />
-            <span>Modul</span>
+            <Search className="w-3.5 h-3.5 hidden" />
+            <span>{user ? 'Catatan' : 'Masuk'}</span>
           </Link>
         </div>
 

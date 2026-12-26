@@ -6,8 +6,10 @@ import { ArrowUpDown, LayoutGrid, List, Plus, Search } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import { ModuleCard } from '@/components/cards/ModuleCard';
 import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 
 interface ModulesCatalogClientProps {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
@@ -23,6 +25,7 @@ const CATEGORIES = [
 ];
 
 export function ModulesCatalogClient({
+  user,
   targets,
   modules,
   mistakeCount,
@@ -61,7 +64,7 @@ export function ModulesCatalogClient({
   }, [modules, category, search, sortBy]);
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
           <div>

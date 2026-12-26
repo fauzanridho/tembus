@@ -3,6 +3,7 @@ import { and, desc, eq, ilike, inArray, or } from 'drizzle-orm';
 import { db } from '@/db';
 import { modules, passages, questions } from '@/db/schema';
 import { computeQuestionHash, generateId } from '@/lib/hash';
+import { getCurrentUser } from '@/lib/session';
 import type { ImportQuestionPayload } from '@/lib/types';
 
 export async function GET(req: Request) {
@@ -117,6 +118,17 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ error: 'Silakan masuk terlebih dahulu.' }, { status: 401 });
+    }
+    if (user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Hanya admin yang dapat mengelola bank soal.' },
+        { status: 403 }
+      );
+    }
+
     const q = (await req.json()) as ImportQuestionPayload;
 
     if (!q.module?.trim() || !q.prompt?.trim() || !q.explanation?.trim()) {

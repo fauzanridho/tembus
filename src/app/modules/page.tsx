@@ -1,16 +1,14 @@
 import { ModulesCatalogClient } from '@/components/modules/ModulesCatalogClient';
-import { getEnrichedTargets, getMistakeCount } from '@/lib/queries';
+import { getShellData } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ModulesPage() {
-  const [{ targets, modules }, mistakeCount] = await Promise.all([
-    getEnrichedTargets(),
-    getMistakeCount(),
-  ]);
+  const { user, targets, modules, mistakeCount } = await getShellData();
 
   return (
     <ModulesCatalogClient
+      user={user}
       targets={targets}
       modules={modules}
       mistakeCount={mistakeCount}

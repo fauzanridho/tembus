@@ -1,16 +1,14 @@
 import { BuilderClient } from '@/components/builder/BuilderClient';
-import { getEnrichedTargets, getMistakeCount } from '@/lib/queries';
+import { getShellData } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BuilderPage() {
-  const [{ targets, modules }, mistakeCount] = await Promise.all([
-    getEnrichedTargets(),
-    getMistakeCount(),
-  ]);
+  const { user, targets, modules, mistakeCount } = await getShellData();
 
   return (
     <BuilderClient
+      user={user}
       initialTargets={targets}
       modules={modules}
       mistakeCount={mistakeCount}

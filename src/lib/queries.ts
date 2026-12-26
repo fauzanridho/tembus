@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq, or } from 'drizzle-orm';
 import { db } from '@/db';
 import {
   attemptAnswers,
@@ -7,11 +7,13 @@ import {
   passages,
   questions,
   simulatorLogs,
+  studyNotes,
   targetModules,
   targetProfiles,
 } from '@/db/schema';
 import { SIMULATORS } from '@/data/modules';
 import type { AnswerMeta, QuestionOption, QuestionType } from './types';
+import { getCurrentUser, type CurrentUser } from './session';
 
 export interface EnrichedModule {
   id: string;
@@ -95,7 +97,19 @@ export interface WeaknessSubtopic {
   accuracyPct: number;
 }
 
-export async function getEnrichedModules(): Promise<EnrichedModule[]> {
+export interface StudyNoteItem {
+  id: string;
+  moduleId: string | null;
+  questionId: string | null;
+  title: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export async function getEnrichedModules(
+  userId: string | null
+): Promise<EnrichedModule[]> {
   const [moduleRows, questionRows, answerRows] = await Promise.all([
     db.select().from(modules),
     db
@@ -105,15 +119,19 @@ export async function getEnrichedModules(): Promise<EnrichedModule[]> {
         status: questions.status,
       })
       .from(questions),
-    db
-      .select({
-        questionId: attemptAnswers.questionId,
-        moduleId: attemptAnswers.moduleId,
-        earnedPoints: attemptAnswers.earnedPoints,
-        maxPoints: attemptAnswers.maxPoints,
-        createdAt: attemptAnswers.createdAt,
-      })
-      .from(attemptAnswers),
+    userId
+      ? db
+          .select({
+            questionId: attemptAnswers.questionId,
+            moduleId: attemptAnswers.moduleId,
+            earnedPoints: attemptAnswers.earnedPoints,
+            maxPoints: attemptAnswers.maxPoints,
+            createdAt: attemptAnswers.createdAt,
+          })
+          .from(attemptAnswers)
+          .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
+          .where(eq(examAttempts.userId, userId))
+      : Promise.resolve([]),
   ]);
 
   const pubCount = new Map<string, number>();
@@ -185,14 +203,32 @@ export async function getEnrichedModules(): Promise<EnrichedModule[]> {
   });
 }
 
-export async function getEnrichedTargets(): Promise<{
+export async function getEnrichedTargets(userId: string | null): Promise<{
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
 }> {
   const [targetRows, relationRows, enrichedModules] = await Promise.all([
-    db.select().from(targetProfiles).orderBy(targetProfiles.isCustom, targetProfiles.createdAt),
+    userId
+      ? db
+          .select()
+          .from(targetProfiles)
+          .where(
+            or(
+              eq(targetProfiles.isCustom, false),
+              and(
+                eq(targetProfiles.isCustom, true),
+                eq(targetProfiles.userId, userId)
+              )
+            )
+          )
+          .orderBy(targetProfiles.isCustom, targetProfiles.createdAt)
+      : db
+          .select()
+          .from(targetProfiles)
+          .where(eq(targetProfiles.isCustom, false))
+          .orderBy(targetProfiles.createdAt),
     db.select().from(targetModules).orderBy(targetModules.stageOrder),
-    getEnrichedModules(),
+    getEnrichedModules(userId),
   ]);
 
   const moduleMap = new Map(enrichedModules.map((m) => [m.id, m]));
@@ -245,7 +281,11 @@ export async function getEnrichedTargets(): Promise<{
   return { targets, modules: enrichedModules };
 }
 
-export async function getMistakeItems(): Promise<MistakeItem[]> {
+export async function getMistakeItems(
+  userId: string | null
+): Promise<MistakeItem[]> {
+  if (!userId) return [];
+
   const [wrongAnswers, allQuestions, allPassages, allModules] = await Promise.all([
     db
       .select({
@@ -253,7 +293,10 @@ export async function getMistakeItems(): Promise<MistakeItem[]> {
         createdAt: attemptAnswers.createdAt,
       })
       .from(attemptAnswers)
-      .where(eq(attemptAnswers.isCorrect, false)),
+      .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
+      .where(
+        and(eq(examAttempts.userId, userId), eq(attemptAnswers.isCorrect, false))
+      ),
     db.select().from(questions),
     db.select().from(passages),
     db.select({ id: modules.id, name: modules.name }).from(modules),
@@ -327,31 +370,64 @@ export async function getMistakeItems(): Promise<MistakeItem[]> {
   );
 }
 
-export async function getMistakeCount(): Promise<number> {
+export async function getMistakeCount(userId: string | null): Promise<number> {
+  if (!userId) return 0;
   const rows = await db
     .select({ questionId: attemptAnswers.questionId })
     .from(attemptAnswers)
-    .where(eq(attemptAnswers.isCorrect, false));
+    .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
+    .where(
+      and(eq(examAttempts.userId, userId), eq(attemptAnswers.isCorrect, false))
+    );
   return new Set(rows.map((r) => r.questionId)).size;
 }
 
-export async function getAnalyticsSummary() {
-  const [attempts, answers, enrichedModules, simLogs, mistakes] = await Promise.all([
-    db.select().from(examAttempts).orderBy(desc(examAttempts.createdAt)).limit(30),
-    db
-      .select({
-        questionId: attemptAnswers.questionId,
-        moduleId: attemptAnswers.moduleId,
-        subtopic: attemptAnswers.subtopic,
-        earnedPoints: attemptAnswers.earnedPoints,
-        maxPoints: attemptAnswers.maxPoints,
-        isCorrect: attemptAnswers.isCorrect,
-      })
-      .from(attemptAnswers),
-    getEnrichedModules(),
-    db.select().from(simulatorLogs).orderBy(desc(simulatorLogs.createdAt)).limit(20),
-    getMistakeItems(),
-  ]);
+export async function getAnalyticsSummary(userId: string | null) {
+  if (!userId) {
+    return {
+      kpis: {
+        totalSessions: 0,
+        totalAnswered: 0,
+        avgAccuracyPct: 0,
+        totalMistakes: 0,
+      },
+      moduleStats: [],
+      weaknesses: [],
+      recentAttempts: [],
+      recentSimulatorLogs: [],
+      mistakes: [],
+    };
+  }
+
+  const [attempts, answers, enrichedModules, simLogs, mistakes] =
+    await Promise.all([
+      db
+        .select()
+        .from(examAttempts)
+        .where(eq(examAttempts.userId, userId))
+        .orderBy(desc(examAttempts.createdAt))
+        .limit(30),
+      db
+        .select({
+          questionId: attemptAnswers.questionId,
+          moduleId: attemptAnswers.moduleId,
+          subtopic: attemptAnswers.subtopic,
+          earnedPoints: attemptAnswers.earnedPoints,
+          maxPoints: attemptAnswers.maxPoints,
+          isCorrect: attemptAnswers.isCorrect,
+        })
+        .from(attemptAnswers)
+        .innerJoin(examAttempts, eq(attemptAnswers.attemptId, examAttempts.id))
+        .where(eq(examAttempts.userId, userId)),
+      getEnrichedModules(userId),
+      db
+        .select()
+        .from(simulatorLogs)
+        .where(eq(simulatorLogs.userId, userId))
+        .orderBy(desc(simulatorLogs.createdAt))
+        .limit(20),
+      getMistakeItems(userId),
+    ]);
 
   const moduleNameMap = new Map(enrichedModules.map((m) => [m.id, m.name]));
 
@@ -400,7 +476,7 @@ export async function getAnalyticsSummary() {
       .map((m) => ({
         id: m.id,
         name: m.name,
-        shortName: m.name.split('(')[0].replace('Teknis IT: ', '').trim().slice(0, 18),
+        shortName: m.name.split('(')[0].trim().slice(0, 18),
         category: m.category,
         accuracyPct: m.avgAccuracyPct ?? 0,
         completionPct: m.completionPct ?? 0,
@@ -419,20 +495,28 @@ export async function getAnalyticsSummary() {
   };
 }
 
-export async function getSimulatorOverview() {
-  const logs = await db
-    .select()
-    .from(simulatorLogs)
-    .orderBy(desc(simulatorLogs.createdAt))
-    .limit(100);
+export async function getSimulatorOverview(userId: string | null) {
+  const logs = userId
+    ? await db
+        .select()
+        .from(simulatorLogs)
+        .where(eq(simulatorLogs.userId, userId))
+        .orderBy(desc(simulatorLogs.createdAt))
+        .limit(100)
+    : [];
 
   return SIMULATORS.map((sim) => {
     const matching = logs.filter((l) => {
       if (sim.id === 'kraepelin') return l.simulatorType === 'kraepelin';
       if (sim.id === 'ielts-ws')
-        return l.simulatorType === 'ielts_writing' || l.simulatorType === 'ielts_speaking';
+        return (
+          l.simulatorType === 'ielts_writing' ||
+          l.simulatorType === 'ielts_speaking'
+        );
       if (sim.id === 'gba')
-        return l.simulatorType === 'gba_memory' || l.simulatorType === 'gba_stroop';
+        return (
+          l.simulatorType === 'gba_memory' || l.simulatorType === 'gba_stroop'
+        );
       return l.simulatorType === 'intray';
     });
 
@@ -450,10 +534,48 @@ export async function getSimulatorOverview() {
   });
 }
 
-export async function getShellData() {
-  const [{ targets }, mistakeCount] = await Promise.all([
-    getEnrichedTargets(),
-    getMistakeCount(),
-  ]);
-  return { targets, mistakeCount };
+export async function getStudyNotes(
+  userId: string | null
+): Promise<StudyNoteItem[]> {
+  if (!userId) return [];
+  const rows = await db
+    .select()
+    .from(studyNotes)
+    .where(eq(studyNotes.userId, userId))
+    .orderBy(desc(studyNotes.updatedAt));
+
+  return rows.map((n) => ({
+    id: n.id,
+    moduleId: n.moduleId,
+    questionId: n.questionId,
+    title: n.title,
+    content: n.content,
+    createdAt: n.createdAt.toISOString(),
+    updatedAt: n.updatedAt.toISOString(),
+  }));
+}
+
+export async function getShellData(explicitUser?: CurrentUser | null) {
+  const user =
+    explicitUser !== undefined ? explicitUser : await getCurrentUser();
+  const userId = user?.id ?? null;
+  const [{ targets, modules: enrichedModules }, mistakeCount, notes] =
+    await Promise.all([
+      getEnrichedTargets(userId),
+      getMistakeCount(userId),
+      userId
+        ? db
+            .select({ id: studyNotes.id })
+            .from(studyNotes)
+            .where(eq(studyNotes.userId, userId))
+        : Promise.resolve([]),
+    ]);
+
+  return {
+    user,
+    targets,
+    modules: enrichedModules,
+    mistakeCount,
+    notesCount: notes.length,
+  };
 }

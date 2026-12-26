@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Mic, PenTool, Play, RotateCcw, Save } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import type { EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { formatTimer } from '@/lib/format';
 
 const WRITING_PROMPTS = [
@@ -42,9 +43,11 @@ const SPEAKING_PROMPTS = [
 ];
 
 export function IeltsStudioClient({
+  user,
   targets,
   mistakeCount,
 }: {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
 }) {
@@ -121,14 +124,21 @@ export function IeltsStudioClient({
           },
         }),
       });
-      if (res.ok) setSavedMsg('Esai dan catatan rubrik sudah tersimpan.');
+      if (res.ok) {
+        const json = await res.json();
+        setSavedMsg(
+          json.saved
+            ? 'Esai dan catatan rubrik sudah tersimpan.'
+            : 'Masuk ke akun untuk menyimpan esai ke riwayatmu.'
+        );
+      }
     } catch {
       setSavedMsg('Gagal menyimpan esai.');
     }
   };
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-6">
         <div className="mb-5">
           <Link

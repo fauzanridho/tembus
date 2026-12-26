@@ -11,9 +11,11 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import type { EnrichedModule, EnrichedTarget, QuestionWithPassage } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { DIFFICULTY_LABELS, QUESTION_TYPE_LABELS } from '@/lib/format';
 
 interface BankClientProps {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
@@ -40,6 +42,7 @@ const SAMPLE_JSON = `[
 ]`;
 
 export function BankClient({
+  user,
   targets,
   modules,
   mistakeCount,
@@ -269,7 +272,7 @@ export function BankClient({
   };
 
   return (
-    <AppShell targets={targets} mistakeCount={mistakeCount}>
+    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>

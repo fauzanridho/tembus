@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { modules, passages, questions } from '@/db/schema';
 import { computeQuestionHash } from '@/lib/hash';
+import { getCurrentUser } from '@/lib/session';
 import type { ImportQuestionPayload } from '@/lib/types';
 
 interface ImportPassageInput {
@@ -16,6 +17,17 @@ interface ImportPassageInput {
 
 export async function POST(req: Request) {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ error: 'Silakan masuk terlebih dahulu.' }, { status: 401 });
+    }
+    if (user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Hanya admin yang dapat mengelola bank soal.' },
+        { status: 403 }
+      );
+    }
+
     const body = (await req.json()) as
       | ImportQuestionPayload[]
       | { passages?: ImportPassageInput[]; questions?: ImportQuestionPayload[]; source_batch?: string };

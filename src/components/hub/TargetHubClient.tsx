@@ -17,10 +17,12 @@ import { AppShell } from '@/components/shell/AppShell';
 import { ModuleCard } from '@/components/cards/ModuleCard';
 import { SimulatorCard } from '@/components/cards/SimulatorCard';
 import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
+import type { CurrentUser } from '@/lib/session';
 import { SIMULATORS } from '@/data/modules';
 import { getTargetColor } from '@/lib/format';
 
 interface TargetHubClientProps {
+  user: CurrentUser | null;
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
@@ -28,13 +30,17 @@ interface TargetHubClientProps {
 }
 
 export function TargetHubClient({
+  user,
   targets,
   modules,
   mistakeCount,
   initialTargetId,
 }: TargetHubClientProps) {
   const defaultTargetId =
-    targets.find((t) => t.id === initialTargetId)?.id ?? targets[0]?.id ?? '';
+    targets.find((t) => t.id === initialTargetId)?.id ??
+    targets.find((t) => t.id === user?.activeTargetId)?.id ??
+    targets[0]?.id ??
+    '';
   const [activeTargetId, setActiveTargetId] = useState(defaultTargetId);
   const [activeTab, setActiveTab] = useState<string>('all');
   const [onlyWithQuestions, setOnlyWithQuestions] = useState(false);
@@ -109,6 +115,13 @@ export function TargetHubClient({
   const handleSelectTarget = (id: string) => {
     setActiveTargetId(id);
     setActiveTab('all');
+    if (user) {
+      fetch('/api/profile/target', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetId: id }),
+      }).catch(() => {});
+    }
   };
 
   const resetFilters = () => {
@@ -142,6 +155,7 @@ export function TargetHubClient({
 
   return (
     <AppShell
+      user={user}
       targets={targets}
       mistakeCount={mistakeCount}
       activeTargetId={activeTargetId}
