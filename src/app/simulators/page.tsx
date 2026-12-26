@@ -7,13 +7,18 @@ export const dynamic = 'force-dynamic';
 
 export default async function SimulatorsHubPage() {
   const user = await getCurrentUser();
-  const [{ targets, mistakeCount }, sims] = await Promise.all([
+  const [{ targets, mistakeCount, streak }, sims] = await Promise.all([
     getShellData(user),
     getSimulatorOverview(user?.id ?? null),
   ]);
 
   return (
-    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+    <AppShell
+      user={user}
+      targets={targets}
+      mistakeCount={mistakeCount}
+      streak={streak}
+    >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="pb-5 border-b border-[#EAECF0]">
           <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">

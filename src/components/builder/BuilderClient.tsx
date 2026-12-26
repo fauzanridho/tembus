@@ -13,7 +13,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
-import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
+import type { EnrichedModule, EnrichedTarget, UserStreak } from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
 import { SIMULATORS } from '@/data/modules';
 import { TARGET_COLOR_STYLES, getTargetColor } from '@/lib/format';
@@ -23,6 +23,7 @@ interface BuilderClientProps {
   initialTargets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
+  streak?: UserStreak;
 }
 
 const COLOR_OPTIONS = Object.keys(TARGET_COLOR_STYLES);
@@ -32,6 +33,7 @@ export function BuilderClient({
   initialTargets,
   modules,
   mistakeCount,
+  streak,
 }: BuilderClientProps) {
   const router = useRouter();
   const [targets, setTargets] = useState(initialTargets);
@@ -169,7 +171,12 @@ export function BuilderClient({
   };
 
   return (
-    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+    <AppShell
+      user={user}
+      targets={targets}
+      mistakeCount={mistakeCount}
+      streak={streak}
+    >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="pb-5 border-b border-[#EAECF0]">
           <h1 className="text-[20px] font-bold text-[#101828] tracking-tight">

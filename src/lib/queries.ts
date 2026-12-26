@@ -107,6 +107,96 @@ export interface StudyNoteItem {
   updatedAt: string;
 }
 
+export interface UserStreak {
+  currentStreak: number;
+  longestStreak: number;
+  activeToday: boolean;
+  totalActiveDays: number;
+}
+
+const EMPTY_STREAK: UserStreak = {
+  currentStreak: 0,
+  longestStreak: 0,
+  activeToday: false,
+  totalActiveDays: 0,
+};
+
+const jakartaDateFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+function toJakartaDateKey(date: Date): string {
+  return jakartaDateFormatter.format(date);
+}
+
+function stepDateKey(dateKey: string, deltaDays: number): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const utc = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  const yy = utc.getUTCFullYear();
+  const mm = String(utc.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(utc.getUTCDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+export async function getUserStreak(userId: string | null): Promise<UserStreak> {
+  if (!userId) return EMPTY_STREAK;
+
+  const [attemptDates, simDates] = await Promise.all([
+    db
+      .select({ createdAt: examAttempts.createdAt })
+      .from(examAttempts)
+      .where(eq(examAttempts.userId, userId)),
+    db
+      .select({ createdAt: simulatorLogs.createdAt })
+      .from(simulatorLogs)
+      .where(eq(simulatorLogs.userId, userId)),
+  ]);
+
+  const activeSet = new Set<string>();
+  for (const row of attemptDates) activeSet.add(toJakartaDateKey(row.createdAt));
+  for (const row of simDates) activeSet.add(toJakartaDateKey(row.createdAt));
+
+  if (activeSet.size === 0) return EMPTY_STREAK;
+
+  const todayKey = toJakartaDateKey(new Date());
+  const yesterdayKey = stepDateKey(todayKey, -1);
+  const activeToday = activeSet.has(todayKey);
+
+  let currentStreak = 0;
+  let cursor = activeToday
+    ? todayKey
+    : activeSet.has(yesterdayKey)
+      ? yesterdayKey
+      : null;
+
+  while (cursor && activeSet.has(cursor)) {
+    currentStreak += 1;
+    cursor = stepDateKey(cursor, -1);
+  }
+
+  const sortedDays = Array.from(activeSet).sort();
+  let longestStreak = 1;
+  let run = 1;
+  for (let i = 1; i < sortedDays.length; i++) {
+    if (sortedDays[i] === stepDateKey(sortedDays[i - 1], 1)) {
+      run += 1;
+      if (run > longestStreak) longestStreak = run;
+    } else {
+      run = 1;
+    }
+  }
+
+  return {
+    currentStreak,
+    longestStreak,
+    activeToday,
+    totalActiveDays: activeSet.size,
+  };
+}
+
 export async function getEnrichedModules(
   userId: string | null
 ): Promise<EnrichedModule[]> {
@@ -408,6 +498,7 @@ export async function getAnalyticsSummary(userId: string | null) {
         avgAccuracyPct: 0,
         totalMistakes: 0,
       },
+      streak: EMPTY_STREAK,
       moduleStats: [],
       weaknesses: [],
       recentAttempts: [],
@@ -416,7 +507,7 @@ export async function getAnalyticsSummary(userId: string | null) {
     };
   }
 
-  const [attempts, answers, enrichedModules, simLogs, mistakes] =
+  const [attempts, answers, enrichedModules, simLogs, mistakes, streak] =
     await Promise.all([
       db
         .select()
@@ -444,6 +535,7 @@ export async function getAnalyticsSummary(userId: string | null) {
         .orderBy(desc(simulatorLogs.createdAt))
         .limit(20),
       getMistakeItems(userId),
+      getUserStreak(userId),
     ]);
 
   const moduleNameMap = new Map(enrichedModules.map((m) => [m.id, m.name]));
@@ -488,6 +580,7 @@ export async function getAnalyticsSummary(userId: string | null) {
       avgAccuracyPct: totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0,
       totalMistakes: mistakes.length,
     },
+    streak,
     moduleStats: enrichedModules
       .filter((m) => m.totalAnswers > 0)
       .map((m) => ({
@@ -576,7 +669,7 @@ export async function getShellData(explicitUser?: CurrentUser | null) {
   const user =
     explicitUser !== undefined ? explicitUser : await getCurrentUser();
   const userId = user?.id ?? null;
-  const [{ targets, modules: enrichedModules }, mistakeCount, notes] =
+  const [{ targets, modules: enrichedModules }, mistakeCount, notes, streak] =
     await Promise.all([
       getEnrichedTargets(userId),
       getMistakeCount(userId),
@@ -586,6 +679,7 @@ export async function getShellData(explicitUser?: CurrentUser | null) {
             .from(studyNotes)
             .where(eq(studyNotes.userId, userId))
         : Promise.resolve([]),
+      getUserStreak(userId),
     ]);
 
   return {
@@ -594,5 +688,6 @@ export async function getShellData(explicitUser?: CurrentUser | null) {
     modules: enrichedModules,
     mistakeCount,
     notesCount: notes.length,
+    streak,
   };
 }

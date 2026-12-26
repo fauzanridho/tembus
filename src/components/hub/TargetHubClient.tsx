@@ -5,18 +5,21 @@ import Link from 'next/link';
 import {
   ArrowUpDown,
   BookOpen,
+  CheckCircle2,
+  Flame,
   LayoutGrid,
   List,
   Play,
   Plus,
   Search,
   SlidersHorizontal,
+  Timer,
   X,
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import { ModuleCard } from '@/components/cards/ModuleCard';
 import { SimulatorCard } from '@/components/cards/SimulatorCard';
-import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
+import type { EnrichedModule, EnrichedTarget, UserStreak } from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
 import { SIMULATORS } from '@/data/modules';
 import { getTargetColor } from '@/lib/format';
@@ -26,6 +29,7 @@ interface TargetHubClientProps {
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
+  streak?: UserStreak;
   initialTargetId?: string;
 }
 
@@ -34,6 +38,7 @@ export function TargetHubClient({
   targets,
   modules,
   mistakeCount,
+  streak,
   initialTargetId,
 }: TargetHubClientProps) {
   const defaultTargetId =
@@ -167,6 +172,7 @@ export function TargetHubClient({
       user={user}
       targets={targets}
       mistakeCount={mistakeCount}
+      streak={streak}
       activeTargetId={activeTargetId}
       onSelectTarget={handleSelectTarget}
     >
@@ -225,6 +231,61 @@ export function TargetHubClient({
             </Link>
           </div>
         </header>
+
+        {/* Quick Daily Drill Banner */}
+        <section className="mb-5 rounded-2xl border border-[#EAECF0] bg-[#F9FAFB] px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white border border-[#EAECF0] flex items-center justify-center shrink-0">
+              {streak?.activeToday ? (
+                <CheckCircle2 className="w-4.5 h-4.5 text-emerald-600" />
+              ) : (
+                <Flame className="w-4.5 h-4.5 text-amber-500" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 className="text-[13.5px] font-bold text-[#101828]">
+                  Latihan Harian 15 Menit
+                </h2>
+                <span
+                  className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                    streak?.activeToday
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-white text-[#475467] border-[#EAECF0]'
+                  }`}
+                >
+                  {streak?.activeToday ? 'Selesai hari ini' : '18 soal campuran'}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 tabular-nums">
+                  <Flame className="w-3 h-3 text-amber-500" />
+                  {streak?.currentStreak ?? 0} hari beruntun
+                </span>
+              </div>
+              <p className="text-[12px] text-[#667085] mt-0.5">
+                {user
+                  ? 'Racikan otomatis 50% topik terlemah & soal salah + 50% materi baru di jalur pilihanmu.'
+                  : 'Paket ringkas 18 soal lintas modul untuk latihan cepat setiap hari.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <Link
+              href={`/exam/daily-drill?mode=tryout&mins=15&limit=18&targetId=${activeTarget?.id ?? ''}`}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D0D5DD] bg-white hover:bg-[#F2F4F7] text-[#344054] text-[12.5px] font-medium transition-colors"
+            >
+              <Timer className="w-3.5 h-3.5" />
+              <span>Timer 15 Menit</span>
+            </Link>
+            <Link
+              href={`/exam/daily-drill?mode=study&mins=15&limit=18&targetId=${activeTarget?.id ?? ''}`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4C3EE8] hover:bg-[#4032D4] text-white text-[12.5px] font-semibold transition-colors"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>Mulai Latihan</span>
+            </Link>
+          </div>
+        </section>
 
         {/* Horizontal Underline Tabs */}
         <div className="border-b border-[#EAECF0] overflow-x-auto">

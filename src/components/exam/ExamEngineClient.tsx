@@ -20,6 +20,7 @@ import {
 import type { QuestionWithPassage } from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
 import { scoreQuestion } from '@/lib/scoring';
+import { computeScoreConversions } from '@/lib/score-conversion';
 import type { PerModuleStats } from '@/lib/types';
 import { formatTimer, QUESTION_TYPE_LABELS } from '@/lib/format';
 import { sanitizeSvg } from '@/lib/sanitize-svg';
@@ -263,6 +264,7 @@ export function ExamEngineClient({
   // Scorecard Review Screen
   if (result) {
     const wrongCount = result.totalQuestions - result.correctCount;
+    const conversions = computeScoreConversions(result.perModule, targetId);
     return (
       <div className="min-h-screen bg-[#F9FAFB]">
         <header className="bg-white border-b border-[#EAECF0] sticky top-0 z-20">
@@ -337,6 +339,110 @@ export function ExamEngineClient({
                 </div>
               </div>
             </div>
+
+            {/* Score Conversion & Passing Grade */}
+            {conversions.length > 0 ? (
+              <div className="mt-6 pt-5 border-t border-[#F2F4F7] space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h2 className="text-[13px] font-semibold text-[#101828]">
+                    Konversi Skor & Indikator Kelulusan
+                  </h2>
+                  <span className="text-[11px] text-[#667085]">
+                    Estimasi otomatis berdasarkan standar seleksi
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {conversions.map((conv) => (
+                    <div
+                      key={conv.id}
+                      className="rounded-xl border border-[#EAECF0] bg-[#F9FAFB] p-4 space-y-3"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-[13px] font-bold text-[#101828]">
+                              {conv.title}
+                            </span>
+                            <span
+                              className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                                conv.passed
+                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  : 'bg-amber-50 text-amber-800 border-amber-200'
+                              }`}
+                            >
+                              {conv.passed ? (
+                                <CheckCircle2 className="w-3 h-3" />
+                              ) : (
+                                <AlertTriangle className="w-3 h-3" />
+                              )}
+                              {conv.verdictLabel}
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] text-[#667085] mt-0.5">
+                            {conv.subtitle}
+                          </p>
+                        </div>
+                        <div className="sm:text-right shrink-0">
+                          <div className="text-[11px] font-medium text-[#667085]">
+                            {conv.headlineLabel}
+                          </div>
+                          <div
+                            className={`text-[20px] font-bold tabular-nums leading-tight ${
+                              conv.passed ? 'text-emerald-700' : 'text-[#101828]'
+                            }`}
+                          >
+                            {conv.headlineValue}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        {conv.subtests.map((sub) => (
+                          <div
+                            key={sub.id}
+                            className="rounded-lg border border-[#EAECF0] bg-white px-3 py-2.5 flex items-center justify-between gap-2"
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[12px] font-semibold text-[#101828] truncate">
+                                  {sub.label}
+                                </span>
+                                <span
+                                  className={`text-[10px] font-semibold px-1.5 py-0.2 rounded ${
+                                    sub.passed
+                                      ? 'bg-emerald-50 text-emerald-700'
+                                      : 'bg-red-50 text-red-700'
+                                  }`}
+                                >
+                                  {sub.passed ? 'Lolos' : 'Belum'}
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-[#667085] truncate mt-0.5">
+                                {sub.rawText}
+                              </div>
+                            </div>
+                            <div className="text-right shrink-0">
+                              <div className="text-[13px] font-bold text-[#101828] tabular-nums">
+                                {sub.scaledText}
+                              </div>
+                              <div className="text-[10px] text-[#667085] tabular-nums">
+                                {sub.thresholdText}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {conv.footnote ? (
+                        <p className="text-[11px] text-[#667085]">
+                          {conv.footnote}
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             {/* Per-Module Breakdown */}
             <div className="mt-6 pt-5 border-t border-[#F2F4F7]">

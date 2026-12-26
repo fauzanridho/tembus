@@ -10,7 +10,12 @@ import {
   X,
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
-import type { EnrichedModule, EnrichedTarget, QuestionWithPassage } from '@/lib/queries';
+import type {
+  EnrichedModule,
+  EnrichedTarget,
+  QuestionWithPassage,
+  UserStreak,
+} from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
 import { DIFFICULTY_LABELS, QUESTION_TYPE_LABELS } from '@/lib/format';
 
@@ -19,6 +24,7 @@ interface BankClientProps {
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
+  streak?: UserStreak;
   initialQuestions: QuestionWithPassage[];
   openImportInitially?: boolean;
 }
@@ -46,6 +52,7 @@ export function BankClient({
   targets,
   modules,
   mistakeCount,
+  streak,
   initialQuestions,
   openImportInitially = false,
 }: BankClientProps) {
@@ -272,7 +279,12 @@ export function BankClient({
   };
 
   return (
-    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+    <AppShell
+      user={user}
+      targets={targets}
+      mistakeCount={mistakeCount}
+      streak={streak}
+    >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>

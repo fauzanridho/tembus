@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpDown, LayoutGrid, List, Plus, Search } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import { ModuleCard } from '@/components/cards/ModuleCard';
-import type { EnrichedModule, EnrichedTarget } from '@/lib/queries';
+import type { EnrichedModule, EnrichedTarget, UserStreak } from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
 
 interface ModulesCatalogClientProps {
@@ -13,6 +13,7 @@ interface ModulesCatalogClientProps {
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
+  streak?: UserStreak;
 }
 
 const CATEGORIES = [
@@ -29,6 +30,7 @@ export function ModulesCatalogClient({
   targets,
   modules,
   mistakeCount,
+  streak,
 }: ModulesCatalogClientProps) {
   const [category, setCategory] = useState('Semua');
   const [search, setSearch] = useState('');
@@ -64,7 +66,12 @@ export function ModulesCatalogClient({
   }, [modules, category, search, sortBy]);
 
   return (
-    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+    <AppShell
+      user={user}
+      targets={targets}
+      mistakeCount={mistakeCount}
+      streak={streak}
+    >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
           <div>

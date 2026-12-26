@@ -8,7 +8,7 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ target?: string }>;
 }) {
-  const [{ target }, { user, targets, modules, mistakeCount }] =
+  const [{ target }, { user, targets, modules, mistakeCount, streak }] =
     await Promise.all([searchParams, getShellData()]);
 
   return (
@@ -17,6 +17,7 @@ export default async function HomePage({
       targets={targets}
       modules={modules}
       mistakeCount={mistakeCount}
+      streak={streak}
       initialTargetId={target}
     />
   );

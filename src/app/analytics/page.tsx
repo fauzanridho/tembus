@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function AnalyticsPage() {
   const user = await getCurrentUser();
-  const [{ targets, mistakeCount }, summary] = await Promise.all([
+  const [{ targets, mistakeCount, streak }, summary] = await Promise.all([
     getShellData(user),
     getAnalyticsSummary(user?.id ?? null),
   ]);
@@ -16,6 +16,7 @@ export default async function AnalyticsPage() {
       user={user}
       targets={targets}
       mistakeCount={mistakeCount}
+      streak={streak}
       summary={summary}
     />
   );

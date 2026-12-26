@@ -7,6 +7,7 @@ import {
   BarChart2,
   Clock,
   FileCheck2,
+  Flame,
   Gamepad2,
   RotateCcw,
 } from 'lucide-react';
@@ -21,8 +22,15 @@ import {
 } from 'recharts';
 import { AppShell } from '@/components/shell/AppShell';
 import { ProgressRing } from '@/components/cards/ProgressRing';
-import type { EnrichedTarget, MistakeItem, WeaknessSubtopic } from '@/lib/queries';
+import type {
+  EnrichedTarget,
+  MistakeItem,
+  UserStreak,
+  WeaknessSubtopic,
+} from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
+import type { PerModuleStats } from '@/lib/types';
+import { getPrimaryScoreBadge } from '@/lib/score-conversion';
 import {
   EXAM_MODE_LABELS,
   formatShortDate,
@@ -34,6 +42,7 @@ interface AnalyticsClientProps {
   user: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
+  streak?: UserStreak;
   summary: {
     kpis: {
       totalSessions: number;
@@ -41,6 +50,7 @@ interface AnalyticsClientProps {
       avgAccuracyPct: number;
       totalMistakes: number;
     };
+    streak: UserStreak;
     moduleStats: Array<{
       id: string;
       name: string;
@@ -53,12 +63,14 @@ interface AnalyticsClientProps {
     weaknesses: WeaknessSubtopic[];
     recentAttempts: Array<{
       id: string;
+      targetId?: string | null;
       title: string;
       mode: string;
       earnedScore: number;
       maxScore: number;
       accuracyPct: number;
       durationSec: number;
+      perModuleJson?: Record<string, PerModuleStats>;
       createdAt: string;
     }>;
     recentSimulatorLogs: Array<{
@@ -75,13 +87,20 @@ export function AnalyticsClient({
   user,
   targets,
   mistakeCount,
+  streak,
   summary,
 }: AnalyticsClientProps) {
   const { kpis, moduleStats, weaknesses, recentAttempts, recentSimulatorLogs, mistakes } =
     summary;
+  const activeStreak = streak ?? summary.streak;
 
   return (
-    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+    <AppShell
+      user={user}
+      targets={targets}
+      mistakeCount={mistakeCount}
+      streak={activeStreak}
+    >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6 space-y-6">
         {!user ? (
           <div className="rounded-2xl border border-[#E0DEFF] bg-[#F4F3FF] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -130,7 +149,7 @@ export function AnalyticsClient({
         </header>
 
         {/* KPI Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="rounded-2xl border border-[#EAECF0] bg-white p-4">
             <div className="flex items-center justify-between text-[12px] text-[#667085]">
               <span>Sesi Selesai</span>
@@ -173,6 +192,19 @@ export function AnalyticsClient({
             </div>
             <div className="text-[26px] font-bold text-amber-600 mt-2 tabular-nums">
               {kpis.totalMistakes}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#EAECF0] bg-white p-4">
+            <div className="flex items-center justify-between text-[12px] text-[#667085]">
+              <span>Hari Beruntun</span>
+              <Flame className="w-4 h-4 text-amber-500" />
+            </div>
+            <div className="text-[26px] font-bold text-[#101828] mt-2 tabular-nums">
+              {activeStreak.currentStreak} hari
+            </div>
+            <div className="text-[11px] text-[#667085] mt-0.5 tabular-nums">
+              Rekor {activeStreak.longestStreak} hari • {activeStreak.totalActiveDays} hari aktif
             </div>
           </div>
         </div>
@@ -361,31 +393,50 @@ export function AnalyticsClient({
               </p>
             ) : (
               <div className="divide-y divide-[#F2F4F7]">
-                {recentAttempts.slice(0, 8).map((att) => (
-                  <div
-                    key={att.id}
-                    className="py-3 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-[#101828] truncate">
-                        {att.title}
+                {recentAttempts.slice(0, 8).map((att) => {
+                  const scoreBadge = getPrimaryScoreBadge(
+                    att.perModuleJson,
+                    att.targetId
+                  );
+                  return (
+                    <div
+                      key={att.id}
+                      className="py-3 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[13px] font-semibold text-[#101828] truncate">
+                            {att.title}
+                          </span>
+                          {scoreBadge ? (
+                            <span
+                              className={`text-[10.5px] font-semibold px-1.5 py-0.5 rounded border whitespace-nowrap ${
+                                scoreBadge.passed
+                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  : 'bg-amber-50 text-amber-700 border-amber-200'
+                              }`}
+                            >
+                              {scoreBadge.label}
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className="text-[11px] text-[#667085] mt-0.5">
+                          {formatShortDate(att.createdAt)} •{' '}
+                          <span className="font-mono">{formatTimer(att.durationSec)}</span> •{' '}
+                          {EXAM_MODE_LABELS[att.mode] ?? att.mode}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-[#667085]">
-                        {formatShortDate(att.createdAt)} •{' '}
-                        <span className="font-mono">{formatTimer(att.durationSec)}</span> •{' '}
-                        {EXAM_MODE_LABELS[att.mode] ?? att.mode}
+                      <div className="text-right shrink-0">
+                        <div className="text-[14px] font-bold text-[#101828] tabular-nums">
+                          {att.accuracyPct}%
+                        </div>
+                        <div className="text-[11px] text-[#667085] tabular-nums">
+                          {att.earnedScore}/{att.maxScore}
+                        </div>
                       </div>
                     </div>
-                    <div className="text-right shrink-0">
-                      <div className="text-[14px] font-bold text-[#101828] tabular-nums">
-                        {att.accuracyPct}%
-                      </div>
-                      <div className="text-[11px] text-[#667085] tabular-nums">
-                        {att.earnedScore}/{att.maxScore}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

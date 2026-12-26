@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronRight,
   Database,
+  Flame,
   Gamepad2,
   Home,
   Layers,
@@ -26,7 +27,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import type { EnrichedTarget } from '@/lib/queries';
+import type { EnrichedTarget, UserStreak } from '@/lib/queries';
 import type { CurrentUser } from '@/lib/session';
 import { getTargetColor } from '@/lib/format';
 import { authClient } from '@/lib/auth-client';
@@ -35,6 +36,7 @@ interface AppShellProps {
   user?: CurrentUser | null;
   targets: EnrichedTarget[];
   mistakeCount: number;
+  streak?: UserStreak;
   activeTargetId?: string;
   onSelectTarget?: (targetId: string) => void;
   children: React.ReactNode;
@@ -51,6 +53,7 @@ export function AppShell({
   user = null,
   targets,
   mistakeCount,
+  streak,
   activeTargetId,
   onSelectTarget,
   children,
@@ -183,6 +186,21 @@ export function AppShell({
       <div className="flex-1 overflow-y-auto px-3 pb-3 space-y-5">
         {/* Quick Navigation */}
         <nav className="space-y-0.5">
+          <Link
+            href={`/exam/daily-drill?mode=study&mins=15&limit=18${activeTargetId ? `&targetId=${activeTargetId}` : ''}`}
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] font-medium"
+          >
+            <span className="flex items-center gap-2.5">
+              <Flame className="w-4 h-4 text-amber-500" />
+              <span>Latihan Harian</span>
+            </span>
+            {streak && streak.currentStreak > 0 ? (
+              <span className="text-[11px] font-semibold px-1.5 py-0.2 rounded-md bg-amber-50 text-amber-700 border border-amber-200 tabular-nums">
+                {streak.currentStreak} hr
+              </span>
+            ) : null}
+          </Link>
           <Link
             href="/modules"
             onClick={() => setMobileOpen(false)}
@@ -340,7 +358,7 @@ export function AppShell({
                   <div className="text-[12px] font-semibold text-[#101828] truncate">
                     {user.name}
                   </div>
-                  <div className="flex items-center gap-1 mt-0.5">
+                  <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                     <span
                       className={`text-[10px] font-semibold px-1.5 py-0.2 rounded ${
                         isAdmin
@@ -349,6 +367,10 @@ export function AppShell({
                       }`}
                     >
                       {isAdmin ? 'Admin' : 'Peserta'}
+                    </span>
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 tabular-nums">
+                      <Flame className="w-2.5 h-2.5 text-amber-500" />
+                      {streak?.currentStreak ?? 0} hari
                     </span>
                   </div>
                 </div>

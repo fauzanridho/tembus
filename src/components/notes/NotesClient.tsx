@@ -12,7 +12,12 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/shell/AppShell';
 import type { CurrentUser } from '@/lib/session';
-import type { EnrichedModule, EnrichedTarget, StudyNoteItem } from '@/lib/queries';
+import type {
+  EnrichedModule,
+  EnrichedTarget,
+  StudyNoteItem,
+  UserStreak,
+} from '@/lib/queries';
 import { formatRelativeTime } from '@/lib/format';
 
 interface NotesClientProps {
@@ -20,6 +25,7 @@ interface NotesClientProps {
   targets: EnrichedTarget[];
   modules: EnrichedModule[];
   mistakeCount: number;
+  streak?: UserStreak;
   initialNotes: StudyNoteItem[];
 }
 
@@ -28,6 +34,7 @@ export function NotesClient({
   targets,
   modules,
   mistakeCount,
+  streak,
   initialNotes,
 }: NotesClientProps) {
   const [notes, setNotes] = useState<StudyNoteItem[]>(initialNotes);
@@ -157,7 +164,12 @@ export function NotesClient({
 
   if (!user) {
     return (
-      <AppShell user={null} targets={targets} mistakeCount={mistakeCount}>
+      <AppShell
+        user={null}
+        targets={targets}
+        mistakeCount={mistakeCount}
+        streak={streak}
+      >
         <div className="max-w-[680px] mx-auto px-5 py-20 text-center">
           <div className="w-12 h-12 rounded-2xl bg-[#F4F3FF] text-[#4C3EE8] flex items-center justify-center mx-auto mb-4">
             <NotebookPen className="w-6 h-6" />
@@ -188,7 +200,12 @@ export function NotesClient({
   }
 
   return (
-    <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+    <AppShell
+      user={user}
+      targets={targets}
+      mistakeCount={mistakeCount}
+      streak={streak}
+    >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 py-6">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAECF0]">
           <div>

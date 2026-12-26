@@ -16,11 +16,16 @@ export default async function BankPage({
   searchParams: Promise<{ import?: string }>;
 }) {
   const user = await getCurrentUser();
-  const { targets, modules, mistakeCount } = await getShellData(user);
+  const { targets, modules, mistakeCount, streak } = await getShellData(user);
 
   if (!user || user.role !== 'admin') {
     return (
-      <AppShell user={user} targets={targets} mistakeCount={mistakeCount}>
+      <AppShell
+        user={user}
+        targets={targets}
+        mistakeCount={mistakeCount}
+        streak={streak}
+      >
         <div className="max-w-[540px] mx-auto px-5 py-24 text-center">
           <div className="w-12 h-12 rounded-2xl bg-[#F4F3FF] text-[#4C3EE8] flex items-center justify-center mx-auto mb-4">
             <ShieldAlert className="w-6 h-6" />
@@ -101,6 +106,7 @@ export default async function BankPage({
       targets={targets}
       modules={modules}
       mistakeCount={mistakeCount}
+      streak={streak}
       initialQuestions={initialQuestions}
       openImportInitially={sp.import === '1'}
     />
