@@ -35,6 +35,9 @@ yarn-error.log*
 # drizzle
 /drizzle
 
+# vercel
+.vercel
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
